@@ -94,6 +94,32 @@ build. Never hand-edit the generated files — edit the source and rebuild.
   become muted looping `.mp4`s with a `.jpg` poster (the pages pause them
   under reduced motion).
 
+## The research section (`/research/`)
+
+Generated too. Sources live in `research/_src/`, one `.md` per project;
+`python3 scripts/build_research.py` (stdlib only, imports the writing
+generator for the page shell) writes `research/index.html`, every
+`research/<slug>/index.html` and the `/research/` entries in `sitemap.xml`.
+Never hand-edit those pages.
+
+- **A project** is front matter (`exp`, `title`, `category`, `status`, `year`,
+  `line`, `readouts`, `links`) and a short body. A long body can live beside
+  it as `<slug>.sections.html`. Categories are `categories.json`. Experiment
+  numbers are permanent, like piece numbers.
+- **Say what does not exist.** Every project page states what is built, what
+  is measured and what is not. A status is one of the generator's `STATUS`
+  keys. "Pre-registered" means filed with a registry, not drafted.
+- **Drafts** are linked with `paper_title`, `paper_url`, `paper_note` (and
+  `paper_kind` when it is not a paper). A draft link always carries "not peer
+  reviewed". Drafts live in Google Drive or in the project's own repository,
+  never in this repo.
+- **Ouroboros and Warspite stay short.** A summary and links to what Elliot
+  has already published. No doses, no protocols, no device or synthesis
+  detail on this site.
+- **References in a draft** are checked against PubMed (title, journal, year,
+  DOI) before they go in, and a claim about a paper says only what its
+  abstract says.
+
 ## The show and the musical layer (`assets/er-show.js`)
 
 Progressive enhancement on the homepage, `/contact/`, `/writing/`, `/mind/` and
@@ -132,7 +158,8 @@ python3 -m http.server 8899
 ```
 
 Then, across `/index.html`, `/mind/`, `/portfolio/`, `/portfolio/websites/`,
-`/contact/`, `/404.html`, `/writing/` and every `/writing/<slug>/`:
+`/contact/`, `/404.html`, `/research/` and every `/research/<slug>/`,
+`/writing/` and every `/writing/<slug>/`:
 
 - no horizontal page scroll at 1280, 768, 390 and 360
   (`document.documentElement.scrollWidth <= window.innerWidth`)
