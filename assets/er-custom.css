@@ -724,6 +724,16 @@ h1, h2, h3, h4, h5, h6,
   font-family: var(--er-sans) !important;
 }
 
+/* Seven header links (Music joined in Nov 2026). Between the burger breakpoint
+   and 1000px the desktop row wrapped onto two lines; scale the links down there
+   so it stays one row. Checked at 8px steps from 786 to 1040px. */
+@media (min-width: 768px) and (max-width: 1000px) {
+  .header-nav-item a { font-size: clamp(14px, 1.75vw, 18px) !important; }
+}
+@media (min-width: 768px) and (max-width: 850px) {
+  .header-nav-item a { font-size: 13.5px !important; }
+}
+
 body,
 .sqs-html-content,
 .sqs-html-content p,
