@@ -26,6 +26,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://elliotroth.com/research/lineage-map/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://elliotroth.com/music/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
