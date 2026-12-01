@@ -1,0 +1,41 @@
+# Held back from /archive/. Fix these on elliotroth.me (or tell the site),
+# then run scripts/build_archive.py --refresh.
+press      2018  Open Bio Labs hosts conference for community-based labs  <https://www.cvilletomorrow.org/open-bio-labs-hosts-conference-for-community-based/>  -- link answered 429
+press      2019  Elliot Roth  <https://iamtranshuman.org/2019/11/23/elliot-roth/>  -- link answered 429
+build      2021  Electric Sky  <https://planethome.eco/spira-electric-sky-natural-dye-food-and-clothing-solution/>  -- link on this site answered 404
+prize      2018  Con X Tech Prize  <https://conservationxlabs.com/con-x-tech-prize>  -- link on this site answered 404
+prize      2020  NASA iTech  <https://www.nianet.org/press-releases/2020-ignite-the-night-austin-presenters/>  -- link on this site answered 404
+talk       2023  Biohack the Planet  <https://www.the-odin.com/biohack-the-planet-2023/>  -- link on this site answered 404
+site       ----  Free Radicals  <https://free-radicals.org>  -- link on this site answered nothing
+community  ----  University Innovation Fellows  <https://universityinnovation.org/wiki/Fellow:Elliot_Roth>  -- marked needsCheck on elliotroth.me
+press      2017  Bio-Hackathon progress report  <https://www.synbio.cam.ac.uk/synbiofund/Bio-Hackathon/Bio-Hackathon_progress>  -- marked needsCheck on elliotroth.me
+press      2021  Spira: Electric Sky natural dye food and clothing solution  <https://planethome.eco/spira-electric-sky-natural-dye-food-and-clothing-solution/>  -- marked needsCheck on elliotroth.me
+press      2021  Spira founder on building a sustainable and innovative product  <https://productsthatcount.com/spira-founder-on-building-a-sustainable-and-innovative-product/>  -- marked needsCheck on elliotroth.me
+press      2024  Democratizing Science through Community Biolabs with Jas Neal and Elliot Roth  <https://www.buzzsprout.com/2374138/episodes/16289090-episode-7-democratizing-science-with-jas-neal-and-elliot-roth>  -- marked needsCheck on elliotroth.me
+press      2025  Exclusive peek at Frontier Tower, where mid-market meets the singularity, sorta  <https://sfstandard.com/2025/05/18/first-look-frontier-tower-san-francisco-vertical-village/>  -- marked needsCheck on elliotroth.me
+press      2025  The first rule of Taser Knife Fight Club is…  <https://sfstandard.com/2025/10/05/san-francisco-taser-knife-fight-clubs-are-growing/>  -- marked needsCheck on elliotroth.me
+press      2025  Fighting robots, tech ventures, more animate Frontier Tower  <https://www.sfexaminer.com/news/the-city/fighting-robots-tech-ventures-more-animate-frontier-tower/article_17957561-40d5-467b-8728-e7c0afe00b66.html>  -- marked needsCheck on elliotroth.me
+press      2025  The BioPunk Revolution with Elliot Roth  <https://www.xeiavp.com/posts/the-biopunk-revolution>  -- marked needsCheck on elliotroth.me
+press      2025  Live from the BioFab Fair, London: Elliot Roth on Biodesign, BioPunk & DIY Biology  <https://www.youtube.com/watch?v=uPifLfmUvgI>  -- marked needsCheck on elliotroth.me
+press      2026  Inside the S.F. tower where biotech hackers and AI founders are trying to build our future  <https://www.sfchronicle.com/sf/article/frontier-tower-san-francisco-22253458.php>  -- marked needsCheck on elliotroth.me
+press      2026  Biohackers Attempted Neurosurgery to Control a Lobster's Nervous System and Give the Controls to OpenClaw  <https://futurism.com/artificial-intelligence/biohackers-neurosurgery-control-lobster-ai>  -- marked needsCheck on elliotroth.me
+press      2026  Episode 13 | How to Get Your First Biotech Project Funded with Primordia  <https://www.youtube.com/watch?v=LTYhzXqSpg8>  -- marked needsCheck on elliotroth.me
+press      2026  Q1 2026 is Proving DeSci Works  <https://valleydao.substack.com/p/q1-2026-is-already-proving-desci>  -- marked needsCheck on elliotroth.me
+prize      2022  BlueBio Value  <https://www.bluebiovalue.com/startups/spira/>  -- marked needsCheck on elliotroth.me
+role       2012  Stanford Epicenter + VentureWell  <https://universityinnovation.org/wiki/Fellow:Elliot_Roth>  -- marked needsCheck on elliotroth.me
+talk       2016  Technology Ventures Conference: Circular Economy  <https://www.synbio.cam.ac.uk/synbiofund/Bio-Hackathon/Bio-Hackathon_progress>  -- marked needsCheck on elliotroth.me
+talk       2016  Spira at IndieBio Demo Day  <https://www.labtube.tv/video/MTA0Mzgz>  -- marked needsCheck on elliotroth.me
+talk       2019  Speaker and mentor  <https://2019.gapsummit.com/speaker/elliot-roth/>  -- marked needsCheck on elliotroth.me
+talk       2020  Catalyst Biosecurity Conference  <https://www.eastbaybiosecurity.org/events/2020/2/22/catalyst-a-collaborative-biosecurity-summit>  -- marked needsCheck on elliotroth.me
+talk       2021  Founder pitch to student investment teams  <https://www.vcic.org/spira/>  -- marked needsCheck on elliotroth.me
+talk       2023  Super Slime Me, or: How I Learned to Stop Worrying and Live on Algae  <https://sf.nerdnite.com/2023/07/17/pirates-baby-animals-living-on-all-algae-diet/>  -- marked needsCheck on elliotroth.me
+talk       2023  Algae to Disrupt the Supply Chain  <https://www.youtube.com/watch?v=bTRiOQb1PBA>  -- marked needsCheck on elliotroth.me
+talk       2024  Superslime Me: An All Algae Analog Diet  <https://www.analog-astronaut.com/sat>  -- marked needsCheck on elliotroth.me
+talk       2025  Biopunk (un)Conference — host and organiser  <https://biopunklab.com/conference>  -- marked needsCheck on elliotroth.me
+talk       2025  Closing talk — the case for punk over biohacker  <https://londondesignfestival.com/activities/biofabricate-presents-the-biofab-fair-where-design-meets-biology-to-shape-the-future>  -- marked needsCheck on elliotroth.me
+talk       2026  Invalidated: Tales from the Biotech Trenches  <https://luma.com/bits-and-bio-event-invalid-hypotheses>  -- marked needsCheck on elliotroth.me
+teaching   ----  <code+design> web dev seminar series  <https://universityinnovation.org/wiki/Resource:How_to_bring_together_Artists_with_Engineers_and_their_STEM_peers>  -- marked needsCheck on elliotroth.me
+writing    2015  How to bring together Artists with Engineers and their STEM peers  <https://universityinnovation.org/wiki/Resource:How_to_bring_together_Artists_with_Engineers_and_their_STEM_peers>  -- marked needsCheck on elliotroth.me
+talk       ----  One Million Cups Richmond: Spira  <no link>  -- no link
+talk       ----  Presentation Party Night: Indie Lab  <no link>  -- no link
+talk       ----  Entrepreneurship Guest Lecture  <no link>  -- no link

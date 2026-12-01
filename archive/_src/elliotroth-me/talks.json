@@ -1,0 +1,278 @@
+[
+ {
+  "id": "omc-richmond",
+  "title": "One Million Cups Richmond: Spira",
+  "venue": "One Million Cups",
+  "year": null,
+  "url": null
+ },
+ {
+  "id": "presentation-party",
+  "title": "Presentation Party Night: Indie Lab",
+  "venue": "Presentation Party",
+  "year": null,
+  "url": null
+ },
+ {
+  "id": "epicenter-session",
+  "title": "Entrepreneurship Education for Engineers Session",
+  "venue": "Stanford Epicenter",
+  "year": 2015,
+  "url": "http://epicenter.stanford.edu/story/elliot-roth-virginia-commonwealth-university.html"
+ },
+ {
+  "id": "vsu-lecture",
+  "title": "Entrepreneurship Guest Lecture",
+  "venue": "Virginia State University",
+  "year": null,
+  "url": null
+ },
+ {
+  "id": "cutec-circular",
+  "title": "Technology Ventures Conference: Circular Economy",
+  "venue": "Cambridge CUTEC",
+  "year": 2016,
+  "url": "https://www.synbio.cam.ac.uk/synbiofund/Bio-Hackathon/Bio-Hackathon_progress",
+  "needsCheck": true
+ },
+ {
+  "id": "sxsw-2017",
+  "title": "Infinite Food with Microbes",
+  "venue": "SXSW, The Driskill, Austin",
+  "year": 2017,
+  "url": "https://schedule.sxsw.com/2017/events/PP64012",
+  "needsCheck": true
+ },
+ {
+  "id": "mit-biosummit",
+  "title": "MIT Biosummit",
+  "venue": "MIT Media Lab",
+  "year": 2019,
+  "years": [
+   2017,
+   2018,
+   2019
+  ],
+  "url": "https://www.biosummit.org/fellows"
+ },
+ {
+  "id": "aglanta",
+  "title": "Aglanta",
+  "venue": "Aglanta Conference",
+  "year": 2017,
+  "url": null
+ },
+ {
+  "id": "new-harvest",
+  "title": "New Harvest",
+  "venue": "New Harvest",
+  "year": 2017,
+  "url": null
+ },
+ {
+  "id": "mava-techbuzz",
+  "title": "MAVA TechBuzz Connectpreneur",
+  "venue": "MAVA",
+  "year": 2017,
+  "url": null
+ },
+ {
+  "id": "tff-summit-2017",
+  "title": "Thought For Food Summit",
+  "venue": "Thought For Food",
+  "year": 2017,
+  "url": "https://thatmre.medium.com/thought-for-food-summit-2017-f772112745a3"
+ },
+ {
+  "id": "meeting-of-minds",
+  "title": "Meeting of the Minds",
+  "venue": "Meeting of the Minds",
+  "year": 2018,
+  "url": null
+ },
+ {
+  "id": "algae-biomass",
+  "title": "Algae Biomass Summit",
+  "venue": "Algae Biomass Organization",
+  "year": 2018,
+  "url": null
+ },
+ {
+  "id": "ilsi",
+  "title": "ILSI Annual Meeting",
+  "venue": "ILSI",
+  "year": 2018,
+  "url": "https://ilsi.org/wp-content/uploads/2018/10/Roth-E.pdf",
+  "needsCheck": true
+ },
+ {
+  "id": "ffar-farm-bill",
+  "title": "Farm Bill briefing",
+  "venue": "Foundation for Food and Agriculture Research",
+  "year": 2018,
+  "url": null
+ },
+ {
+  "id": "biohack-the-planet",
+  "title": "Biohack the Planet",
+  "venue": "The ODIN",
+  "year": 2023,
+  "years": [
+   2018,
+   2023
+  ],
+  "url": "https://www.the-odin.com/biohack-the-planet-2023/"
+ },
+ {
+  "id": "nutrition-capital",
+  "title": "Nutrition Capital Network",
+  "venue": "NCN",
+  "year": 2018,
+  "url": null
+ },
+ {
+  "id": "aginnovation",
+  "title": "AgInnovation Showcase",
+  "venue": "AgInnovation",
+  "year": 2019,
+  "url": null
+ },
+ {
+  "id": "a360",
+  "title": "a360 Future of Food",
+  "venue": "Abundance 360",
+  "year": 2019,
+  "url": null
+ },
+ {
+  "id": "catalyst-biosecurity",
+  "title": "Catalyst Biosecurity Conference",
+  "venue": "East Bay Biosecurity Group",
+  "year": 2020,
+  "url": "https://www.eastbaybiosecurity.org/events/2020/2/22/catalyst-a-collaborative-biosecurity-summit",
+  "needsCheck": true
+ },
+ {
+  "id": "xprize-biohacking",
+  "title": "XPRIZE Biohacking",
+  "venue": "XPRIZE",
+  "year": 2020,
+  "url": null
+ },
+ {
+  "id": "north-houston-space",
+  "title": "Growing Edible Algae on the Moon",
+  "venue": "North Houston Space Society",
+  "year": 2020,
+  "url": "https://www.northhoustonspace.org/2020/11/09/summary-of-saturday-november-7-2020-monthly-meeting-featured-speaker-elliot-roth-growing-edible-algae-on-the-moon/"
+ },
+ {
+  "id": "sxsw-2022",
+  "title": "Open Pharma Foundation",
+  "venue": "SXSW",
+  "year": 2022,
+  "url": null
+ },
+ {
+  "id": "analog-astronaut-conf",
+  "title": "Analog Astronaut Conference",
+  "venue": "Analog Astronaut Conference",
+  "year": 2023,
+  "years": [
+   2022,
+   2023
+  ],
+  "url": "https://www.analog-astronaut.com/speakers-1"
+ },
+ {
+  "id": "nerdnite",
+  "title": "Super Slime Me, or: How I Learned to Stop Worrying and Live on Algae",
+  "venue": "Nerd Nite SF, Rickshaw Stop",
+  "year": 2023,
+  "url": "https://sf.nerdnite.com/2023/07/17/pirates-baby-animals-living-on-all-algae-diet/",
+  "needsCheck": true
+ },
+ {
+  "id": "synbiobeta-talk",
+  "title": "SynBioBeta — track chair (2024), speaker (2016)",
+  "venue": "SynBioBeta",
+  "year": 2024,
+  "years": [
+   2016,
+   2024
+  ],
+  "url": "https://www.synbiobeta.com/read/the-worlds-first-synbio-accelerator-presents-their-newest-crop-meet-indiebio-eus-class-of-2016-part-1"
+ },
+ {
+  "id": "biopunk-unconference",
+  "title": "Biopunk (un)Conference — host and organiser",
+  "venue": "Biopunk Community, San Francisco",
+  "year": 2025,
+  "url": "https://biopunklab.com/conference",
+  "needsCheck": true
+ },
+ {
+  "id": "bits-in-bio-invalidated",
+  "title": "Invalidated: Tales from the Biotech Trenches",
+  "venue": "Bits in Bio × Biopunk Community Lab, Frontier Tower SF",
+  "year": 2026,
+  "url": "https://luma.com/bits-and-bio-event-invalid-hypotheses",
+  "needsCheck": true
+ },
+ {
+  "id": "biofab-fair-closing",
+  "title": "Closing talk — the case for punk over biohacker",
+  "venue": "BioFab Fair, London Design Festival",
+  "year": 2025,
+  "url": "https://londondesignfestival.com/activities/biofabricate-presents-the-biofab-fair-where-design-meets-biology-to-shape-the-future",
+  "needsCheck": true
+ },
+ {
+  "id": "superslime-me-aac",
+  "title": "Superslime Me: An All Algae Analog Diet",
+  "venue": "Analog Astronaut Conference, Biosphere 2",
+  "year": 2024,
+  "url": "https://www.analog-astronaut.com/sat",
+  "needsCheck": true
+ },
+ {
+  "id": "seasteading-supply-chain",
+  "title": "Algae to Disrupt the Supply Chain",
+  "venue": "The Seasteading Institute",
+  "year": 2023,
+  "url": "https://www.youtube.com/watch?v=bTRiOQb1PBA",
+  "needsCheck": true
+ },
+ {
+  "id": "vcic-2021",
+  "title": "Founder pitch to student investment teams",
+  "venue": "Venture Capital Investment Competition, Silicon Valley regional",
+  "year": 2021,
+  "url": "https://www.vcic.org/spira/",
+  "needsCheck": true
+ },
+ {
+  "id": "gapsummit-2019",
+  "title": "Speaker and mentor",
+  "venue": "GapSummit, Global Biotech Revolution, Broad Institute",
+  "year": 2019,
+  "url": "https://2019.gapsummit.com/speaker/elliot-roth/",
+  "needsCheck": true
+ },
+ {
+  "id": "indiebio-demo-day",
+  "title": "Spira at IndieBio Demo Day",
+  "venue": "IndieBio / RebelBio",
+  "year": 2016,
+  "url": "https://www.labtube.tv/video/MTA0Mzgz",
+  "needsCheck": true
+ },
+ {
+  "id": "wired-next-generation",
+  "title": "Biohacking workshop",
+  "venue": "WIRED: Next Generation, London",
+  "year": null,
+  "url": "https://www.earlham.ac.uk/articles/spotlight-biohacking-elliot-roth-its-algae-time",
+  "needsCheck": true
+ }
+]

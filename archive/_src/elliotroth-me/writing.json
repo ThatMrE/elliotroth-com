@@ -1,0 +1,38 @@
+[
+ {
+  "id": "10-years-to-igem",
+  "title": "10 Years to iGEM",
+  "outlet": "Medium",
+  "url": "https://thatmre.medium.com/10-years-to-igem-abb205afbb2a",
+  "year": 2021
+ },
+ {
+  "id": "indie-lab-nutshell",
+  "title": "Indie Lab in a Nutshell",
+  "outlet": "Medium",
+  "url": "https://thatmre.medium.com/indie-lab-in-a-nutshell-30ef626f060a",
+  "year": 2015
+ },
+ {
+  "id": "game-theories",
+  "title": "Game Theories",
+  "outlet": "Medium",
+  "url": "https://thatmre.medium.com/game-theories-dd1c63334f37",
+  "year": 2015
+ },
+ {
+  "id": "tff-summit-writeup",
+  "title": "Thought For Food Summit 2017",
+  "outlet": "Medium",
+  "url": "https://thatmre.medium.com/thought-for-food-summit-2017-f772112745a3",
+  "year": 2017
+ },
+ {
+  "id": "uif-artists-engineers",
+  "title": "How to bring together Artists with Engineers and their STEM peers",
+  "outlet": "University Innovation Fellows",
+  "url": "https://universityinnovation.org/wiki/Resource:How_to_bring_together_Artists_with_Engineers_and_their_STEM_peers",
+  "year": 2015,
+  "needsCheck": true
+ }
+]
