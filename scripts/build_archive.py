@@ -99,6 +99,8 @@ def refresh():
     for f in ME_FILES:
         with urllib.request.urlopen(f'https://elliotroth.me/data/{f}.json', timeout=30) as r:
             data = json.loads(r.read().decode('utf-8'))
+        if isinstance(data, list):  # what elliotroth.me marks private never lands in this repo
+            data = [d for d in data if not isinstance(d, dict) or d.get('visibility', 'public') == 'public']
         json.dump(data, open(os.path.join(ME, f + '.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     urls = sorted({it['url'] for f in ME_FILES for it in load_me(f) if it.get('url')}
                   | {i['url'] for i in from_this_site() if i['url'].startswith('http')})
