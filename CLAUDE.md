@@ -120,6 +120,15 @@ Never hand-edit those pages.
   DOI) before they go in, and a claim about a paper says only what its
   abstract says.
 
+## Anonymous feedback (`/feedback/`)
+
+A hand-made page on the contact page's shell, posting to the Netlify form
+`feedback` (same honeypot and fetch-submit as `contact`). It asks for a note
+and an optional name, nothing else: no email field, no required name, no
+analytics on submit. The "How anonymous this is" box must stay true. Netlify
+can record the sender's IP, so the page says so and never promises more.
+Typing in this form plays no notes; the keyboard toy is for `contact` only.
+
 ## The show and the musical layer (`assets/er-show.js`)
 
 Progressive enhancement on the homepage, `/contact/`, `/writing/`, `/mind/` and
@@ -158,7 +167,7 @@ python3 -m http.server 8899
 ```
 
 Then, across `/index.html`, `/mind/`, `/portfolio/`, `/portfolio/websites/`,
-`/contact/`, `/404.html`, `/research/` and every `/research/<slug>/`,
+`/contact/`, `/feedback/`, `/404.html`, `/research/` and every `/research/<slug>/`,
 `/writing/` and every `/writing/<slug>/`:
 
 - no horizontal page scroll at 1280, 768, 390 and 360

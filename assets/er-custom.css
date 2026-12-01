@@ -4436,3 +4436,85 @@ html:not(.er-lab-live) .er-lab-showing { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .er-exp { transition: none; }
 }
+
+/* =========================================================
+   ANONYMOUS FEEDBACK (/feedback/)
+   A note box and the plain terms beside it. Netlify Forms,
+   form-name "feedback"; same honeypot as the contact form.
+   ========================================================= */
+.er-fb-grid {
+  display: grid;
+  gap: clamp(28px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: start;
+}
+@media (max-width: 860px) { .er-fb-grid { grid-template-columns: minmax(0, 1fr); } }
+.er-fb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.er-fb-field { margin: 0 0 26px; }
+.er-section .er-fb-field label {
+  display: block;
+  margin: 0 0 6px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.92rem;
+  color: var(--er-ink);
+}
+.er-section .er-fb-field label span {
+  display: inline;
+  margin-left: 8px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--er-muted);
+}
+.er-fb-hint { margin: 0 0 10px; color: var(--er-muted); font-size: 0.95rem; }
+.er-fb-field textarea,
+.er-fb-field input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 14px 16px;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--er-ink);
+  border: 2px solid var(--er-muted); /* 3:1 against the band, for a form field */
+  border-radius: 2px;
+  font: inherit;
+  line-height: 1.5;
+}
+.er-fb-field textarea { min-height: 200px; resize: vertical; }
+.er-fb-field textarea:focus,
+.er-fb-field input:focus {
+  outline: none;
+  border-color: var(--er-acid);
+  box-shadow: 4px 4px 0 var(--er-hot);
+}
+.er-fb-form .er-btn { cursor: pointer; }
+.er-fb-form .er-btn:disabled { opacity: 0.6; cursor: progress; }
+.er-fb-status { margin: 18px 0 0; font-weight: 700; }
+.er-fb-status[hidden] { display: none; }
+.er-fb-status--ok { color: var(--er-acid); }
+.er-fb-status--err { color: #ff8fb1; }
+.er-fb-terms {
+  border: 2px dashed var(--er-line);
+  padding: clamp(20px, 3vw, 28px);
+}
+.er-section .er-fb-terms-h {
+  margin: 0 0 14px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 0.92;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--er-acid);
+}
+.er-fb-terms ul { margin: 0; padding-left: 1.1em; }
+.er-fb-terms li { margin: 0 0 10px; color: var(--er-muted); }
+.er-fb-terms li:last-child { margin-bottom: 0; }
+.er-section .er-fb-terms a,
+.er-section .er-note a[href="/feedback/"] {
+  color: var(--er-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
