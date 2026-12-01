@@ -91,29 +91,50 @@ def section(page, sid):
 
 # ------------------------------------------------------------ refresh
 
+UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
+
+
+def curl(url, out='/dev/null'):
+    """HTTP status of a URL after redirects (0 when nothing answered). curl, not
+    urllib: it reads the proxy and CA settings the way a browser-ish client should,
+    and elliotroth.me refuses Python's default user agent."""
+    r = subprocess.run(['curl', '-s', '-L', '-o', out, '-m', '25', '--max-redirs', '8', '-A', UA,
+                        '-w', '%{http_code}', url], capture_output=True, text=True)
+    return int(r.stdout or 0)
+
+
 def refresh():
     """Download elliotroth.me/data/*.json and check every link in them, and
     every outbound link the homepage already carries. Needs the network."""
-    import urllib.request
+    import tempfile
+    from concurrent.futures import ThreadPoolExecutor
     os.makedirs(ME, exist_ok=True)
     for f in ME_FILES:
-        with urllib.request.urlopen(f'https://elliotroth.me/data/{f}.json', timeout=30) as r:
-            data = json.loads(r.read().decode('utf-8'))
+        with tempfile.NamedTemporaryFile(suffix='.json') as tmp:
+            code = curl(f'https://elliotroth.me/data/{f}.json', tmp.name)
+            if code != 200:
+                fail(f'elliotroth.me/data/{f}.json answered {code}; the snapshot is unchanged')
+            data = json.load(open(tmp.name, encoding='utf-8'))
         if isinstance(data, list):  # what elliotroth.me marks private never lands in this repo
             data = [d for d in data if not isinstance(d, dict) or d.get('visibility', 'public') == 'public']
         json.dump(data, open(os.path.join(ME, f + '.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     urls = sorted({it['url'] for f in ME_FILES for it in load_me(f) if it.get('url')}
                   | {i['url'] for i in from_this_site() if i['url'].startswith('http')})
-    status = {}
+    before = json.load(open(LINKS, encoding='utf-8'))['status'] if os.path.exists(LINKS) else {}
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        status = dict(zip(urls, pool.map(curl, urls)))
+    import time
+    for u in [u for u in urls if status[u] == 429]:  # rate-limited, not dead: one slow retry,
+        time.sleep(2)                                  # then the last answer we had
+        status[u] = curl(u)
+        if status[u] == 429 and before.get(u) not in (None, 429):
+            status[u] = before[u]
     for u in urls:
-        out = subprocess.run(['curl', '-s', '-L', '-o', '/dev/null', '-m', '25', '--max-redirs', '8',
-                              '-A', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
-                                    '(KHTML, like Gecko) Chrome/124 Safari/537.36',
-                              '-w', '%{http_code}', u], capture_output=True, text=True)
-        status[u] = int(out.stdout or 0)
-        print(f'  {status[u]} {u}')
+        if status[u] != 200:
+            print(f'  {status[u]} {u}')
     json.dump({'checked': date.today().isoformat(), 'status': status},
               open(LINKS, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    print(f'  checked {len(urls)} links, {sum(1 for c in status.values() if c == 200)} answered 200')
 
 
 # ------------------------------------------------------------ the sources

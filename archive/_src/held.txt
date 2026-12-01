@@ -1,7 +1,6 @@
 # Held back from /archive/. Fix these on elliotroth.me (or tell the site),
 # then run scripts/build_archive.py --refresh.
 press      2018  Open Bio Labs hosts conference for community-based labs  <https://www.cvilletomorrow.org/open-bio-labs-hosts-conference-for-community-based/>  -- link answered 429
-press      2019  Elliot Roth  <https://iamtranshuman.org/2019/11/23/elliot-roth/>  -- link answered 429
 build      2021  Electric Sky  <https://planethome.eco/spira-electric-sky-natural-dye-food-and-clothing-solution/>  -- link on this site answered 404
 prize      2018  Con X Tech Prize  <https://conservationxlabs.com/con-x-tech-prize>  -- link on this site answered 404
 prize      2020  NASA iTech  <https://www.nianet.org/press-releases/2020-ignite-the-night-austin-presenters/>  -- link on this site answered 404
