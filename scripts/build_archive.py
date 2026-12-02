@@ -198,6 +198,8 @@ def from_this_site():
 
     pieces, elsewhere, _desk, books = bw.load()
     for b in books:
+        if not b.get('published'):
+            continue  # still being written: off the archive, as it is off the mind map
         n = sum(1 for p in pieces if isinstance(p.get('book'), dict) and p['book']['key'] == b['key'])
         items.append(dict(kind='writing', year=b['published'][:4], title=b['title'], url=f'/writing/#poetry',
                           note=f'book of poems · {n} on the site', src='site'))
