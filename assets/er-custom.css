@@ -4744,3 +4744,59 @@ html:not(.er-arc-live) .er-bench-hint { display: none; }
   font-size: 0.82rem;
 }
 .er-contact-alt a { font-weight: 700; }
+/* --- press kit ------------------------------------------------------------ */
+
+.er-press-jump { margin-top: 18px; }
+.er-press-jump a {
+  display: inline-block;
+  margin: 0 14px 8px 0;
+  font-family: var(--er-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.er-press-dim {
+  font-family: var(--er-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+}
+
+.er-bio { margin: 0 0 26px; max-width: 46rem; }
+.er-bio-head { margin: 0 0 6px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.er-bio-text { margin: 0; }
+
+/* A sticker-slab button, scaled down, so copying feels like the rest of the site. */
+.er-copy {
+  font-family: var(--er-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 5px 11px;
+  border: 2px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.er-copy:hover, .er-copy:focus-visible { background: var(--er-hot); color: #fff; border-color: var(--er-hot); }
+
+.er-intro-script {
+  margin: 0 0 16px;
+  padding: 18px 20px;
+  border-left: 5px solid var(--er-hot-ink, var(--er-hot));
+  max-width: 46rem;
+}
+
+.er-press-talks { list-style: none; margin: 0 0 18px; padding: 0; max-width: 46rem; }
+.er-press-talks li { margin: 0 0 14px; }
+
+.er-press-shots { display: flex; flex-wrap: wrap; gap: 22px; margin-bottom: 18px; }
+.er-press-shot { margin: 0; width: 225px; max-width: 100%; }
+.er-press-shot img { display: block; width: 100%; height: auto; border: 2px solid currentColor; }
+.er-press-shot figcaption { margin-top: 8px; font-size: 0.86rem; }
+
+.er-press-note { max-width: 46rem; }
