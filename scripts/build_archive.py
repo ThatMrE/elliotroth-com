@@ -198,9 +198,14 @@ def from_this_site():
 
     pieces, elsewhere, _desk, books = bw.load()
     for b in books:
+        if not b.get('published'):  # still being written: no year yet, so it waits in the undated drawer
+            items.append(dict(kind='writing', year='', title=b['title'], url=b.get('site', '/writing/#books'),
+                              note=f'{b.get("kind", "book")} · {b.get("status", "in progress")}', src='site'))
+            continue
         n = sum(1 for p in pieces if isinstance(p.get('book'), dict) and p['book']['key'] == b['key'])
-        items.append(dict(kind='writing', year=b['published'][:4], title=b['title'], url=f'/writing/#poetry',
-                          note=f'book of poems · {n} on the site', src='site'))
+        note = f'book of {b.get("kind", "poems")}' + (f' · {n} on the site' if n else '')
+        items.append(dict(kind='writing', year=b['published'][:4], title=b['title'], url='/writing/#books',
+                          note=note, src='site'))
     for p in pieces:
         if isinstance(p.get('book'), dict):
             continue  # a book's poems are the book
