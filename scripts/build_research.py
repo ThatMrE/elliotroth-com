@@ -38,6 +38,7 @@ STATUS = {  # key: (label, is something running or usable today)
     'screen': ('first screen', False),
     'prototype': ('prototype', False),
     'list': ('open list', False),
+    'proposal': ('proposal', False),
 }
 REQUIRED = ('exp', 'title', 'category', 'status', 'year', 'line')
 

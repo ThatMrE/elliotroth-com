@@ -536,6 +536,41 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://elliotroth.com/research/crab-lab/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://elliotroth.com/research/probiotic-perfume/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://elliotroth.com/research/aerobic-nitrogenase/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://elliotroth.com/research/edna-bees/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://elliotroth.com/research/de-extinction-kit/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://elliotroth.com/research/coral-bioprinting/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://elliotroth.com/research/artificial-mitochondria/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://elliotroth.com/archive/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
