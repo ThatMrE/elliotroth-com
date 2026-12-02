@@ -761,7 +761,7 @@ def mind_page(pieces, elsewhere, books):
 <dl class="er-map-years">
 {chr(10).join(rows)}
 </dl>
-<div class="er-actions"><a class="er-btn" href="/writing/">The zine</a><a class="er-btn er-btn--ghost" href="/#built">The back catalog</a></div>
+<div class="er-actions"><a class="er-btn" href="/writing/">The zine</a><a class="er-btn er-btn--ghost" href="/#built">The back catalog</a><a class="er-btn er-btn--ghost" href="/archive/">The whole archive</a></div>
 </div>
 </section>'''
     desc = 'A map of everything Elliot Roth has written and built, connected by year and by kind.'

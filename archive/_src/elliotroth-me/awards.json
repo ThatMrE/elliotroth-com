@@ -1,0 +1,201 @@
+[
+ {
+  "id": "vcu-venture-creation-comp",
+  "title": "VCU Venture Creation Competition",
+  "year": 2015,
+  "url": "https://news.vcu.edu/article/venture_creation_competition_finding_the_next_big_business_idea",
+  "kind": "competition"
+ },
+ {
+  "id": "rebelbio",
+  "title": "RebelBio (IndieBio) Accelerator Program",
+  "year": 2016,
+  "url": "https://www.siliconrepublic.com/start-ups/indiebio-eu-2016-biotech-research-start-ups",
+  "kind": "accelerator"
+ },
+ {
+  "id": "lighthouse-labs",
+  "title": "Lighthouse Labs Accelerator Program",
+  "year": 2016,
+  "url": "https://entrepreneurship.vcu.edu/blog/The-Entrepreneurial-Spirit-Behind-Spira",
+  "kind": "accelerator"
+ },
+ {
+  "id": "big-launch-challenge",
+  "title": "The Big Launch Challenge",
+  "year": 2016,
+  "url": "https://www.thelaunchplace.org/big-launch-challenge",
+  "kind": "competition"
+ },
+ {
+  "id": "richmond-inno-25",
+  "title": "Richmond Inno 25 Under 25",
+  "year": 2016,
+  "url": "https://www.bizjournals.com/richmond/inno/stories/inno-insights/2018/09/18/richmond-innos-25-under-25.html",
+  "kind": "recognition"
+ },
+ {
+  "id": "wfp-innovation",
+  "title": "WFP Innovation Accelerator",
+  "year": 2017,
+  "url": "https://innovation.wfp.org/news/GIC-finalists",
+  "kind": "accelerator"
+ },
+ {
+  "id": "halcyon",
+  "title": "Halcyon Social Impact Incubator",
+  "year": 2017,
+  "url": "https://www.halcyonhouse.org/halcyon-incubator/fellows/elliott-roth/",
+  "kind": "incubator"
+ },
+ {
+  "id": "bethesda-green",
+  "title": "Bethesda Green Incubator Program",
+  "year": 2017,
+  "url": "https://bethesdagreen.org/be-green-business/innovation-center/portfolio-companies/",
+  "kind": "incubator"
+ },
+ {
+  "id": "launch-place-3rd",
+  "title": "The Launch Place Big Idea Pitch Competition — 3rd Place",
+  "year": 2017,
+  "url": "https://www.thelaunchplace.org/news/details/id/138/ideafest-2017-winners",
+  "kind": "competition"
+ },
+ {
+  "id": "launch100",
+  "title": "Launch100",
+  "year": 2017,
+  "url": "https://www.youtube.com/watch?v=aMXgvcQwOfY",
+  "kind": "competition"
+ },
+ {
+  "id": "mit-solve",
+  "title": "MIT SOLVE Finalist",
+  "year": 2017,
+  "url": "https://solve.mit.edu/challenges/sustainable-urban-communities/solutions/2609",
+  "kind": "competition"
+ },
+ {
+  "id": "mentor-capital",
+  "title": "Mentor Capital Network",
+  "year": 2018,
+  "url": "https://mentorcapitalnet.org/sandbox2/",
+  "kind": "competition"
+ },
+ {
+  "id": "conxtech",
+  "title": "Con X Tech Prize (Conservation X Labs)",
+  "year": 2018,
+  "url": "https://conservationxlabs.com/con-x-tech-prize",
+  "kind": "prize",
+  "needsCheck": true
+ },
+ {
+  "id": "vcu-10-under-10",
+  "title": "VCU 10 Under 10",
+  "year": 2019,
+  "url": "https://www.vcualumni.org/events/10-under-10/",
+  "kind": "recognition"
+ },
+ {
+  "id": "foodbytes",
+  "title": "FoodBytes! Finalist",
+  "year": 2019,
+  "url": "https://www.youtube.com/watch?app=desktop&v=Lj0fJG6bumU",
+  "kind": "competition"
+ },
+ {
+  "id": "ignite22",
+  "title": "Ignite22 Challenge — Winner",
+  "year": 2019,
+  "url": "https://www.braidtheory.com/ignite22",
+  "kind": "prize"
+ },
+ {
+  "id": "nasa-itech",
+  "title": "NASA iTech",
+  "year": 2020,
+  "url": "https://www.nianet.org/press-releases/2020-ignite-the-night-austin-presenters/",
+  "kind": "competition",
+  "needsCheck": true
+ },
+ {
+  "id": "nsf-sbir",
+  "title": "NSF Phase 1 SBIR",
+  "year": 2020,
+  "url": "https://www.sbir.gov/awards/178078",
+  "kind": "grant"
+ },
+ {
+  "id": "qb3",
+  "title": "QB3 Pitch Summit Cohort",
+  "year": 2020,
+  "url": "https://www.prnewswire.com/news-releases/qb3-congratulates-10-startups-selected-for-2020-pitch-summit-cohort-301176219.html",
+  "kind": "accelerator"
+ },
+ {
+  "id": "foodtech500",
+  "title": "FoodTech 500",
+  "year": 2021,
+  "url": "https://forwardfooding.com/foodtech500/2021/company/spira/",
+  "kind": "recognition"
+ },
+ {
+  "id": "tcs-pitch-for-purpose",
+  "title": "TCS Pitch for Purpose — Winner",
+  "year": 2021,
+  "url": "https://www.tcs.com/who-we-are/newsroom/press-release/elliot-roth-spira-founder-wins-second-annual-tcs-pitch-for-purpose-competition",
+  "kind": "prize"
+ },
+ {
+  "id": "space-f",
+  "title": "Space-F Accelerator (Batch 2)",
+  "year": 2021,
+  "url": "https://www.space-f.co/blog/space-f-batch-2-accelerator-spira",
+  "kind": "accelerator"
+ },
+ {
+  "id": "gbeta-agtech",
+  "title": "gener8tor gBETA Agtech Accelerator",
+  "year": 2021,
+  "url": "https://www.globalagtechinitiative.com/market-watch/gbeta-agtech-announces-spring-2021-companies/",
+  "kind": "accelerator"
+ },
+ {
+  "id": "bluebio-value",
+  "title": "BlueBio Value",
+  "year": 2022,
+  "url": "https://www.bluebiovalue.com/startups/spira/",
+  "kind": "accelerator",
+  "needsCheck": true
+ },
+ {
+  "id": "grid110",
+  "title": "GRID110 Incubator",
+  "year": 2022,
+  "url": "https://dot.la/grid110-2653760338.html",
+  "kind": "incubator"
+ },
+ {
+  "id": "xtc-marine",
+  "title": "Extreme Tech Challenge — Marine Tech Startup Innovation Winner",
+  "year": 2023,
+  "url": "https://extremetechchallenge.org/news/marine-tech-startup-innovation-challenge-top-16-startups/",
+  "kind": "prize"
+ },
+ {
+  "id": "1871-foodtech",
+  "title": "1871 Foodtech Innovation Lab",
+  "year": 2023,
+  "url": "https://1871.com/innovation-labs/foodtech/",
+  "kind": "accelerator"
+ },
+ {
+  "id": "bv-ignitex-award",
+  "title": "BV IgniteX Climate Tech Accelerator",
+  "year": 2023,
+  "url": "https://www.bv.com/en-US/news/black-and-veatchs-ignitex-climate-tech-accelerator-program-announces-2023-participants",
+  "kind": "accelerator"
+ }
+]

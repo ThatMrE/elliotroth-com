@@ -1,0 +1,20 @@
+[
+ {
+  "id": "safehaus",
+  "name": "Safehaus",
+  "kind": "site",
+  "blurb": "A live-in residency for biosecurity founders in San Francisco — thesis, program calendar, partners and an open application.",
+  "year": 2026,
+  "url": "https://claude.ai/code/artifact/85334304-66d4-4cd6-b4f4-b8cb1f6fdead",
+  "visibility": "public"
+ },
+ {
+  "id": "taser-knife-fight-club",
+  "name": "Taser Knife Fight Club",
+  "kind": "toy",
+  "blurb": "A fight night for pun-wrestlers: invented roster, tale-of-the-tape stats, a bout card and a challenger form. None of it is real.",
+  "year": 2026,
+  "url": "https://claude.ai/code/artifact/8668c995-b456-4040-b600-7684642c7884",
+  "visibility": "public"
+ }
+]
