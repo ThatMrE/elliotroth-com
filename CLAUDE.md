@@ -35,6 +35,32 @@ radius and background rules non-negotiable. On this repo those rules lose to
 the list above. Reach for the skills when starting something new, or when
 Elliot asks for them by name.
 
+## The back catalog is generated
+
+`data/catalog.json` is the source of truth for the back catalog, one record per
+idea, carrying the **formats** it exists in. The point, after Bret Victor's
+index, is that a thing built, a thing written about and a thing talked about
+are the same thing seen from three sides.
+
+```
+python3 scripts/build_catalog.py          # rewrite the block from the data
+python3 scripts/build_catalog.py --check  # report drift, change nothing
+```
+
+The script owns exactly one block in `index.html`: `<div class="er-built">`.
+It refuses to run unless that block appears exactly once, and refuses to write
+if any title, blurb or URL in the old block is missing from the new one, so a
+bad edit to the JSON cannot silently delete a fact.
+
+**Edit the JSON, then run the script.** Hand-editing the block works until the
+next run overwrites it.
+
+A `formats` entry is a claim and needs evidence. `build` is true of everything
+in this section. `press` is only set where there is an outbound link to
+something published. `talk` is set on one record so far, the photobioreactor,
+because it and the talk "The decentralized factory" quote the same number —
+eighty-three farms. Do not add a format on a hunch.
+
 ## House rules
 
 - **Never invent facts.** No award, press mention, quote, date, venue or
