@@ -4800,3 +4800,51 @@ html:not(.er-arc-live) .er-bench-hint { display: none; }
 .er-press-shot figcaption { margin-top: 8px; font-size: 0.86rem; }
 
 .er-press-note { max-width: 46rem; }
+
+/* ---- the archive's share dialog (mirrors the Lineage Map's) ---- */
+.er-section.er-arc .er-arc-share-btn { border-color: var(--er-hot); color: var(--er-hot); }
+.er-section.er-arc .er-arc-share-btn:hover { background: var(--er-hot); color: #0b0b0b; }
+dialog.er-arc-share {
+  width: min(92vw, 520px);
+  margin: auto;
+  padding: clamp(22px, 4vw, 34px);
+  border: 2px solid var(--er-acid);
+  background: #0b0b0b;
+  color: #fff;
+  box-shadow: 8px 8px 0 var(--er-hot);
+}
+dialog.er-arc-share::backdrop { background: rgba(5, 4, 10, 0.72); }
+dialog.er-arc-share .er-eyebrow { background: var(--er-acid); color: #0b0b0b; }
+.er-arc-share-h {
+  margin: 10px 0 12px;
+  font-weight: 800;
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.er-arc-share-what { margin: 0 0 16px; color: rgba(255, 255, 255, 0.78); }
+.er-arc-share-field {
+  display: block;
+  font: 700 0.72rem/1.4 "SFMono-Regular", Menlo, Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--er-acid);
+}
+.er-arc-share-link {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 6px 0 0;
+  padding: 12px 14px;
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  border-radius: 2px;
+  font: 0.95rem/1.4 "SFMono-Regular", Menlo, Consolas, monospace;
+}
+.er-arc-share-link:focus { outline: none; border-color: var(--er-acid); }
+.er-arc-share-note { margin: 12px 0 20px; font-size: 0.86rem; color: rgba(255, 255, 255, 0.6); }
+.er-arc-share-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.er-arc-share-row .er-btn { cursor: pointer; }

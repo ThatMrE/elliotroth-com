@@ -461,7 +461,15 @@ var root=document.querySelector('.er-arc');if(!root)return;
 var objs=[].slice.call(root.querySelectorAll('.er-bench-obj'));
 var years=[].slice.call(root.querySelectorAll('.er-arc-year'));
 var readout=root.querySelector('.er-arc-showing'),reset=root.querySelector('.er-arc-reset');
+var dlg=root.querySelector('.er-arc-share'),shareBtn=root.querySelector('.er-arc-share-btn');
+var shareLink=root.querySelector('.er-arc-share-link'),shareWhat=root.querySelector('.er-arc-share-what');
+var shareCopy=root.querySelector('.er-arc-share-copy'),shareNative=root.querySelector('.er-arc-share-native');
 var now='';
+function label(key){var o=objs.filter(function(x){return x.dataset.obj===key;})[0];return o?o.dataset.label:key;}
+function flash(btn,msg){var was=btn.textContent;btn.textContent=msg;setTimeout(function(){btn.textContent=was;},1600);}
+function copy(text,btn){
+ function fb(){if(shareLink){shareLink.focus();shareLink.select();}flash(btn,'Press Ctrl+C');}
+ try{navigator.clipboard.writeText(text).then(function(){flash(btn,'Link copied');},fb);}catch(e){fb();}}
 function ring(key){var s=window.erShow;if(!key||!s||!s.sound||!s.synth)return;
  /* one note per year that holds this thing, newest first; more of it that year, higher the note */
  var t=0;years.forEach(function(y){var n=y.querySelectorAll('.er-arc-item[data-obj="'+key+'"]').length;
@@ -479,7 +487,15 @@ objs.forEach(function(o){o.setAttribute('role','button');o.setAttribute('aria-pr
  o.addEventListener('click',function(e){e.preventDefault();pick(o.dataset.obj);});
  o.addEventListener('keydown',function(e){if(e.key===' '){e.preventDefault();pick(o.dataset.obj);}});});
 reset.addEventListener('click',function(){pick(now);});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&now)pick(now,true);});
+if(dlg&&shareBtn){
+ shareBtn.addEventListener('click',function(){
+  var url=location.origin+location.pathname+(now?'#'+now:'');
+  shareWhat.textContent=now?('Opens the bench with '+label(now)+' picked out.'):'Opens the whole bench, newest first.';
+  shareLink.value=url;shareNative.hidden=!(navigator.share&&/^https?:/.test(url));
+  if(dlg.showModal){dlg.showModal();shareLink.select();}else{copy(url,shareBtn);}});
+ shareCopy.addEventListener('click',function(){copy(shareLink.value,shareCopy);});
+ shareNative.addEventListener('click',function(){navigator.share({title:'Elliot Roth — the archive',text:shareWhat.textContent,url:shareLink.value})['catch'](function(){});});}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&now&&!(dlg&&dlg.open))pick(now,true);});
 var h=(location.hash||'').slice(1);if(objs.some(function(o){return o.dataset.obj===h;}))pick(h,true);
 document.documentElement.classList.add('er-arc-live');
 })();"""
@@ -524,7 +540,21 @@ def page(kept, status):
 <p class="er-zine-count"><span><b>{len(kept)}</b> things</span><span><b>{len(order)}</b> years</span><span><b>{len(undated)}</b> undated</span></p>
 <div class="er-bench" aria-describedby="er-bench-hint">{svg}</div>
 <p class="er-bench-swipe" aria-hidden="true">Slide the bench &rarr;</p>
-<p class="er-bench-hint" id="er-bench-hint"><span class="er-arc-showing" aria-live="polite"></span> <button class="er-filter er-arc-reset" type="button" hidden>Put it back</button></p>
+<p class="er-bench-hint" id="er-bench-hint"><span class="er-arc-showing" aria-live="polite"></span> <button class="er-filter er-arc-reset" type="button" hidden>Put it back</button> <button class="er-filter er-arc-share-btn" type="button">Share this view</button></p>
+<dialog class="er-arc-share">
+<form method="dialog">
+<p class="er-eyebrow">Share</p>
+<h2 class="er-arc-share-h">A link to the bench.</h2>
+<p class="er-arc-share-what"></p>
+<label class="er-arc-share-field">Link<input class="er-arc-share-link mono" readonly/></label>
+<p class="er-arc-share-note">The link opens the bench where you left it. The filter rides in the link; the open drawers do not.</p>
+<div class="er-arc-share-row">
+<button class="er-btn er-arc-share-copy" type="button">Copy link</button>
+<button class="er-btn er-btn--ghost er-arc-share-native" type="button" hidden>Share&hellip;</button>
+<button class="er-btn er-btn--ghost" value="close">Close</button>
+</div>
+</form>
+</dialog>
 <div class="er-arc-years">
 {chr(10).join(rows)}
 </div>

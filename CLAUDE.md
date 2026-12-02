@@ -147,6 +147,9 @@ year that holds it.
   links gets in behind a robot wall (403/429). A dead link on this site keeps
   the item but loses the link. Everything held back is listed in
   `archive/_src/held.txt`, which is what Elliot works through.
+- **The share button** opens a dialog (like the Lineage Map's) with a link to
+  the bench at its current filter: `/archive/#<object>`, which the page already
+  reads on load. The filter rides in the link; open drawers do not.
 - `--refresh` re-downloads elliotroth.me's data and re-checks every link
   (needs the network). Rebuild after changing the homepage lists, the writing
   or the research, so the drawers keep up. Never hand-edit the page.
