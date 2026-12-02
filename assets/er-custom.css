@@ -4848,3 +4848,20 @@ dialog.er-arc-share .er-eyebrow { background: var(--er-acid); color: #0b0b0b; }
 .er-arc-share-note { margin: 12px 0 20px; font-size: 0.86rem; color: rgba(255, 255, 255, 0.6); }
 .er-arc-share-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .er-arc-share-row .er-btn { cursor: pointer; }
+/* --- the formats row on a back-catalog entry ------------------------------ */
+
+/* Each idea carries the forms it exists in. "build" is always true of
+   anything in this section, so it reads as a label; the others are doors. */
+.er-formats {
+  margin: 10px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-family: var(--er-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.er-formats span { opacity: 0.6; }
+.er-formats a { white-space: nowrap; }
