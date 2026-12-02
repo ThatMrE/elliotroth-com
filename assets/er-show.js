@@ -1147,3 +1147,58 @@
     show.onMotion.push(function (m) { if (!m) { sim.stop(); stop(); } });
   })();
 })();
+
+/* ---------------------------------------------------------------------------
+   Availability sticker.
+
+   Any element carrying data-er-availability keeps its static text when
+   scripting is off, and gains the live local time when it is on. The office
+   hours are Pacific because that is where the phone rings.
+   --------------------------------------------------------------------------- */
+(function () {
+  'use strict';
+  var ZONE = 'America/Los_Angeles';
+  var OPEN_HOUR = 9, CLOSE_HOUR = 18;
+
+  var nodes = document.querySelectorAll('[data-er-availability]');
+  if (!nodes.length || !window.Intl || !Intl.DateTimeFormat) return;
+
+  function parts(d) {
+    try {
+      var f = new Intl.DateTimeFormat('en-US', {
+        timeZone: ZONE, hour: 'numeric', minute: '2-digit',
+        weekday: 'short', hour12: true
+      });
+      var out = {};
+      f.formatToParts(d).forEach(function (p) { out[p.type] = p.value; });
+      return out;
+    } catch (e) { return null; }
+  }
+
+  function paint() {
+    var p = parts(new Date());
+    if (!p) return;
+    var hour = parseInt(p.hour, 10);
+    if (/PM/i.test(p.dayPeriod || '') && hour !== 12) hour += 12;
+    if (/AM/i.test(p.dayPeriod || '') && hour === 12) hour = 0;
+    var weekday = p.weekday || '';
+    var open = hour >= OPEN_HOUR && hour < CLOSE_HOUR &&
+               weekday !== 'Sat' && weekday !== 'Sun';
+    var clock = p.hour + ':' + p.minute + ' ' + (p.dayPeriod || '');
+
+    Array.prototype.forEach.call(nodes, function (el) {
+      var live = el.querySelector('.er-availability-live');
+      if (!live) {
+        live = document.createElement('span');
+        live.className = 'er-availability-live';
+        el.appendChild(live);
+      }
+      live.textContent = ' · ' + (open ? 'doors open' : 'after hours') +
+                         ', ' + clock + ' in San Francisco';
+      el.setAttribute('data-er-open', open ? 'yes' : 'no');
+    });
+  }
+
+  paint();
+  setInterval(paint, 30000);
+})();

@@ -959,6 +959,14 @@ background-color: unset;}#block-f1108c6a81a835dcf659 .sqs-html-content {
 <label class="title" for="contact-form-email">Email <span class="description required">(required)</span></label>
 <input class="field-element text" type="email" id="contact-form-email" name="email" autocomplete="email" required=""/>
 </div>
+<fieldset class="field er-fit">
+<legend class="title">Which of these is it? <span class="description">(pick any)</span></legend>
+<label class="er-fit-opt"><input type="checkbox" name="about" value="A talk"/> A talk</label>
+<label class="er-fit-opt"><input type="checkbox" name="about" value="Advice"/> Advice</label>
+<label class="er-fit-opt"><input type="checkbox" name="about" value="A workshop"/> A workshop</label>
+<label class="er-fit-opt"><input type="checkbox" name="about" value="Coaching"/> Coaching</label>
+<label class="er-fit-opt"><input type="checkbox" name="about" value="Something else"/> Something else</label>
+</fieldset>
 <div class="field textarea required">
 <label class="title" for="contact-form-message">Message <span class="description required">(required)</span></label>
 <textarea class="field-element" id="contact-form-message" name="message" rows="6" required=""></textarea>
@@ -969,6 +977,8 @@ background-color: unset;}#block-f1108c6a81a835dcf659 .sqs-html-content {
 </div>
 <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite" hidden=""></p>
 </form>
+<p class="er-contact-alt">Prefer email? <a href="mailto:hello@elliotroth.com">hello@elliotroth.com</a>. No form, no fields, no essay required.</p>
+<p class="er-contact-alt"><span class="er-sticker" data-er-availability>Booking now &middot; SF &middot; will travel</span></p>
 </div>
 <script>
 /* Submit without leaving the page. Without JS the form still posts normally
@@ -996,7 +1006,7 @@ background-color: unset;}#block-f1108c6a81a835dcf659 .sqs-html-content {
     })['catch'](function () {
       status.className = 'contact-form-status contact-form-status--error';
       status.innerHTML = 'Sorry, that didn\u2019t send. Please email ' +
-        '<a href="mailto:er.creates@gmail.com">er.creates@gmail.com</a> directly.';
+        '<a href="mailto:hello@elliotroth.com">hello@elliotroth.com</a> directly.';
     }).then(function () { button.disabled = false; });
   });
 })();

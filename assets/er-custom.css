@@ -4709,3 +4709,38 @@ html:not(.er-arc-live) .er-bench-hint { display: none; }
   color: var(--er-muted);
 }
 @media (max-width: 760px) { .er-bench-swipe { display: block; } }
+
+/* --- availability sticker, fit checkboxes, contact escape hatch ----------- */
+
+/* The live half is quieter than the standing "booking now" claim. */
+.er-availability-live { opacity: 0.78; font-weight: 400; }
+.er-sticker[data-er-open="no"] { opacity: 0.85; }
+
+/* The fit list, repeated from the prompts above the form so the reader
+   sorts themselves twice. */
+.er-fit {
+  border: 0;
+  margin: 0 0 18px;
+  padding: 0;
+}
+.er-fit .title { display: block; margin-bottom: 9px; }
+.er-fit-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 14px 8px 0;
+  font-family: var(--er-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.er-fit-opt input { accent-color: var(--er-hot); width: 16px; height: 16px; }
+
+.er-contact-alt {
+  margin: 16px 0 0;
+  font-family: var(--er-mono);
+  font-size: 0.82rem;
+}
+.er-contact-alt a { font-weight: 700; }
