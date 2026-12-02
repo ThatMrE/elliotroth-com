@@ -1,0 +1,630 @@
+[
+ {
+  "id": "fastcompany-algae",
+  "title": "Hope You Like Algae, Because It's Going To Be In Everything You Eat",
+  "outlet": "Fast Company",
+  "url": "https://www.fastcompany.com/3067961/hope-you-like-algae-because-its-going-to-be-in-everything-you-eat",
+  "year": 2017,
+  "type": "article",
+  "about": [
+   "Spira",
+   "algae"
+  ]
+ },
+ {
+  "id": "forbes-pigments",
+  "title": "Startup Uses Genetically Engineered Algae To Create Pigments, Protein And More",
+  "outlet": "Forbes",
+  "url": "https://www.forbes.com/sites/annefield/2021/11/29/startup-uses-genetically-engineered-algae-to-create-pigments-protein-and-more/",
+  "year": 2021,
+  "type": "article",
+  "about": [
+   "Spira",
+   "synthetic biology"
+  ]
+ },
+ {
+  "id": "fdi-sez",
+  "title": "Why SEZs are being increasingly used for genetic engineering",
+  "outlet": "fDi Intelligence",
+  "url": "https://www.fdiintelligence.com/content/opinion/why-sezs-are-being-increasingly-used-for-genetic-engineering-80649",
+  "year": 2021,
+  "type": "article",
+  "about": [
+   "policy",
+   "genetic engineering"
+  ]
+ },
+ {
+  "id": "foodnavigator-wonka",
+  "title": "WATCH: 'We want Spira to be the Willy Wonka of algae'",
+  "outlet": "FoodNavigator-USA",
+  "url": "https://www.foodnavigator-usa.com/Article/2019/11/05/WATCH-We-want-Spira-to-be-the-Willy-Wonka-of-algae/",
+  "year": 2019,
+  "type": "video",
+  "about": [
+   "Spira",
+   "food"
+  ]
+ },
+ {
+  "id": "rtd-spirulina-drink",
+  "title": "Richmond startup hopes spirulina algae is key to success of its new drink",
+  "outlet": "Richmond Times-Dispatch",
+  "url": "https://richmond.com/business/richmond-startup-hopes-spirulina-algae-is-key-to-success-of-its-new-drink/article_a27703c0-5b0f-5424-8266-991822bd08ce.html",
+  "year": 2018,
+  "type": "article",
+  "about": [
+   "Spira",
+   "beverage"
+  ]
+ },
+ {
+  "id": "rtd-early",
+  "title": "Richmond Times-Dispatch business coverage",
+  "outlet": "Richmond Times-Dispatch",
+  "url": "https://richmond.com/business/article_ea7fafc2-be9d-11e3-812d-001a4bcf6878.html",
+  "year": 2014,
+  "type": "article",
+  "about": [
+   "Cush",
+   "early ventures"
+  ]
+ },
+ {
+  "id": "earlham-biohacking",
+  "title": "Spotlight on biohacking: Elliot Roth — it's algae time",
+  "outlet": "Earlham Institute",
+  "url": "https://www.earlham.ac.uk/articles/spotlight-biohacking-elliot-roth-its-algae-time",
+  "year": 2018,
+  "type": "profile",
+  "about": [
+   "biohacking",
+   "algae"
+  ]
+ },
+ {
+  "id": "synbiobeta-indiebio",
+  "title": "The World's First SynBio Accelerator Presents Their Newest Crop: Meet IndieBio EU's Class of 2016",
+  "outlet": "SynBioBeta",
+  "url": "https://www.synbiobeta.com/read/the-worlds-first-synbio-accelerator-presents-their-newest-crop-meet-indiebio-eus-class-of-2016-part-1",
+  "year": 2016,
+  "type": "article",
+  "about": [
+   "Spira",
+   "IndieBio"
+  ]
+ },
+ {
+  "id": "siliconrepublic-indiebio",
+  "title": "IndieBio EU 2016: the biotech research start-ups to watch",
+  "outlet": "Silicon Republic",
+  "url": "https://www.siliconrepublic.com/start-ups/indiebio-eu-2016-biotech-research-start-ups",
+  "year": 2016,
+  "type": "article",
+  "about": [
+   "Spira",
+   "IndieBio"
+  ]
+ },
+ {
+  "id": "cambridge-biohackathon",
+  "title": "Bio-Hackathon progress report",
+  "outlet": "Cambridge Engineering Biology",
+  "url": "https://www.synbio.cam.ac.uk/synbiofund/Bio-Hackathon/Bio-Hackathon_progress",
+  "year": 2017,
+  "type": "article",
+  "about": [
+   "biohackathon"
+  ],
+  "needsCheck": true
+ },
+ {
+  "id": "tff-unleashing-algae",
+  "title": "Unleashing Algae's Potential: Spira's Sustainable Solutions for Agrifood and Climate Challenges",
+  "outlet": "Thought For Food",
+  "url": "https://thoughtforfood.org/content-hub/unleashing-algaes-potential-spiras-sustainable-solutions-for-agrifood-and-climate-challenges/",
+  "year": 2023,
+  "type": "article",
+  "about": [
+   "Spira",
+   "climate"
+  ]
+ },
+ {
+  "id": "planethome-electric-sky",
+  "title": "Spira: Electric Sky natural dye food and clothing solution",
+  "outlet": "Planet Home",
+  "url": "https://planethome.eco/spira-electric-sky-natural-dye-food-and-clothing-solution/",
+  "year": 2021,
+  "type": "article",
+  "about": [
+   "Spira",
+   "dyes"
+  ],
+  "needsCheck": true
+ },
+ {
+  "id": "livingtech-synbio",
+  "title": "How to Win in Synthetic Biology",
+  "outlet": "Living.tech",
+  "url": "https://www.living.tech/articles/how-to-win-in-synthetic-biology",
+  "year": 2022,
+  "type": "article",
+  "about": [
+   "synthetic biology"
+  ]
+ },
+ {
+  "id": "illinois-agtech",
+  "title": "Illinois Agtech Accelerator Spring 2021 Companies",
+  "outlet": "Illinois Research Park",
+  "url": "https://researchpark.illinois.edu/article/illinois-agtech-accelerator-spring-2021-companies/",
+  "year": 2021,
+  "type": "article",
+  "about": [
+   "Spira",
+   "agtech"
+  ]
+ },
+ {
+  "id": "seasteading-catchup",
+  "title": "Catching up with Elliot Roth",
+  "outlet": "The Seasteading Institute",
+  "url": "https://www.seasteading.org/catching-up-with-elliot-roth/",
+  "year": 2019,
+  "type": "profile",
+  "about": [
+   "seasteading"
+  ]
+ },
+ {
+  "id": "transhumanist-profile",
+  "title": "Elliot Roth",
+  "outlet": "I Am Transhuman",
+  "url": "https://iamtranshuman.org/2019/11/23/elliot-roth/",
+  "year": 2019,
+  "type": "profile",
+  "about": [
+   "transhumanism"
+  ]
+ },
+ {
+  "id": "cville-openbio",
+  "title": "Open Bio Labs hosts conference for community-based labs",
+  "outlet": "Charlottesville Tomorrow",
+  "url": "https://www.cvilletomorrow.org/open-bio-labs-hosts-conference-for-community-based/",
+  "year": 2018,
+  "type": "article",
+  "about": [
+   "community labs"
+  ]
+ },
+ {
+  "id": "vcu-mcauliffe",
+  "title": "Gov. McAuliffe speaks in support of life sciences and meets with student entrepreneurs",
+  "outlet": "VCU News",
+  "url": "https://news.vcu.edu/article/gov_mcauliffe_speaks_in_support_of_life_sciences_and_meets_with",
+  "year": 2016,
+  "type": "article",
+  "about": [
+   "policy",
+   "Virginia"
+  ]
+ },
+ {
+  "id": "vcu-venture-creation",
+  "title": "Venture Creation Competition: finding the next big business idea",
+  "outlet": "VCU News",
+  "url": "https://news.vcu.edu/article/venture_creation_competition_finding_the_next_big_business_idea",
+  "year": 2015,
+  "type": "article",
+  "about": [
+   "VCU"
+  ]
+ },
+ {
+  "id": "vcu-research-weeks",
+  "title": "Research Weeks 2015",
+  "outlet": "VCU News",
+  "url": "https://news.vcu.edu/article/Research_Weeks_2015",
+  "year": 2015,
+  "type": "article",
+  "about": [
+   "ViV Design",
+   "mycelium"
+  ]
+ },
+ {
+  "id": "vcu-entrepreneurial-spirit",
+  "title": "The Entrepreneurial Spirit Behind Spira",
+  "outlet": "VCU Entrepreneurship",
+  "url": "https://entrepreneurship.vcu.edu/blog/The-Entrepreneurial-Spirit-Behind-Spira",
+  "year": 2017,
+  "type": "profile",
+  "about": [
+   "Spira"
+  ]
+ },
+ {
+  "id": "ct-independent-lab",
+  "title": "VCU students propose independent science lab",
+  "outlet": "The Commonwealth Times",
+  "url": "https://commonwealthtimes.org/2014/09/14/vcu-students-propose-independent-science-lab/",
+  "year": 2014,
+  "type": "article",
+  "about": [
+   "Indie Lab RVA"
+  ]
+ },
+ {
+  "id": "ct-tedxvcu",
+  "title": "Researchers and students share ideas at TEDxVCU",
+  "outlet": "The Commonwealth Times",
+  "url": "https://commonwealthtimes.org/2014/11/18/researchers-and-students-share-ideas-at-tedxvcu/",
+  "year": 2014,
+  "type": "article",
+  "about": [
+   "TEDxVCU"
+  ]
+ },
+ {
+  "id": "epicenter-story",
+  "title": "Elliot Roth — Virginia Commonwealth University",
+  "outlet": "Stanford Epicenter",
+  "url": "http://epicenter.stanford.edu/story/elliot-roth-virginia-commonwealth-university.html",
+  "year": 2015,
+  "type": "profile",
+  "about": [
+   "University Innovation Fellows"
+  ]
+ },
+ {
+  "id": "halcyon-fellow",
+  "title": "Elliot Roth, Halcyon Incubator Fellow",
+  "outlet": "Halcyon House",
+  "url": "https://www.halcyonhouse.org/halcyon-incubator/fellows/elliott-roth/",
+  "year": 2017,
+  "type": "profile",
+  "about": [
+   "Halcyon",
+   "Spira"
+  ]
+ },
+ {
+  "id": "dotla-grid110",
+  "title": "GRID110 names its newest cohort",
+  "outlet": "dot.LA",
+  "url": "https://dot.la/grid110-2653760338.html",
+  "year": 2022,
+  "type": "article",
+  "about": [
+   "Spira",
+   "GRID110"
+  ]
+ },
+ {
+  "id": "bizjournals-25under25",
+  "title": "Richmond Inno's 25 Under 25",
+  "outlet": "Richmond BizSense / American Inno",
+  "url": "https://www.bizjournals.com/richmond/inno/stories/inno-insights/2018/09/18/richmond-innos-25-under-25.html",
+  "year": 2018,
+  "type": "article",
+  "about": [
+   "recognition"
+  ]
+ },
+ {
+  "id": "indiebio-tcs-win",
+  "title": "Spira take first place in Tata Consultancy Service (TCS) Pitch for Purpose",
+  "outlet": "IndieBio",
+  "url": "https://indiebio.co/spira-take-first-place-in-tata-consultancy-service-tcs-pitch-for-purpose-2021/",
+  "year": 2021,
+  "type": "article",
+  "about": [
+   "Spira",
+   "TCS"
+  ]
+ },
+ {
+  "id": "tcs-press-release",
+  "title": "Elliot Roth, Spira founder, wins second annual TCS Pitch for Purpose competition",
+  "outlet": "Tata Consultancy Services",
+  "url": "https://www.tcs.com/who-we-are/newsroom/press-release/elliot-roth-spira-founder-wins-second-annual-tcs-pitch-for-purpose-competition",
+  "year": 2021,
+  "type": "article",
+  "about": [
+   "Spira",
+   "TCS"
+  ]
+ },
+ {
+  "id": "impactalpha-xx",
+  "title": "Demo day for a COVID-focused accelerator opens to the public",
+  "outlet": "ImpactAlpha",
+  "url": "https://impactalpha.com/demo-day-for-a-covid-focused-accelerator-opens-to-the-public/",
+  "year": 2020,
+  "type": "article",
+  "about": [
+   "3cBio",
+   "XX Accelerator"
+  ]
+ },
+ {
+  "id": "prnewswire-qb3",
+  "title": "QB3 congratulates 10 startups selected for 2020 Pitch Summit cohort",
+  "outlet": "PR Newswire",
+  "url": "https://www.prnewswire.com/news-releases/qb3-congratulates-10-startups-selected-for-2020-pitch-summit-cohort-301176219.html",
+  "year": 2020,
+  "type": "article",
+  "about": [
+   "Spira",
+   "QB3"
+  ]
+ },
+ {
+  "id": "globalagtech-gbeta",
+  "title": "gBETA Agtech announces Spring 2021 companies",
+  "outlet": "Global Agtech Initiative",
+  "url": "https://www.globalagtechinitiative.com/market-watch/gbeta-agtech-announces-spring-2021-companies/",
+  "year": 2021,
+  "type": "article",
+  "about": [
+   "Spira",
+   "gener8tor"
+  ]
+ },
+ {
+  "id": "bv-ignitex",
+  "title": "Black & Veatch's IgniteX Climate Tech Accelerator announces 2023 participants",
+  "outlet": "Black & Veatch",
+  "url": "https://www.bv.com/en-US/news/black-and-veatchs-ignitex-climate-tech-accelerator-program-announces-2023-participants",
+  "year": 2023,
+  "type": "article",
+  "about": [
+   "climate tech"
+  ]
+ },
+ {
+  "id": "productsthatcount-podcast",
+  "title": "Spira founder on building a sustainable and innovative product",
+  "outlet": "Products That Count",
+  "url": "https://productsthatcount.com/spira-founder-on-building-a-sustainable-and-innovative-product/",
+  "year": 2021,
+  "type": "podcast",
+  "about": [
+   "Spira",
+   "product"
+  ],
+  "needsCheck": true
+ },
+ {
+  "id": "findinggenius-podcast",
+  "title": "Elliot Roth, Founder of Spira — Enabling access to quality nutrition for anyone, anywhere",
+  "outlet": "Finding Genius Podcast",
+  "url": "https://www.findinggeniuspodcast.com/podcasts/elliot-roth-founder-of-spira-enabling-access-to-quality-nutrition-for-anyone-anywhere/",
+  "year": 2020,
+  "type": "podcast",
+  "about": [
+   "Spira",
+   "nutrition"
+  ]
+ },
+ {
+  "id": "applepodcast-eating-algae",
+  "title": "Eating Algae with Elliot Roth, Spira Inc.",
+  "outlet": "Apple Podcasts",
+  "url": "https://podcasts.apple.com/no/podcast/2-eating-algae-with-elliot-roth-spira-inc/id1498805236?i=1000465399643",
+  "year": 2020,
+  "type": "podcast",
+  "about": [
+   "Spira",
+   "algae"
+  ]
+ },
+ {
+  "id": "paxtier-algae-diet",
+  "title": "Elliot Roth: The 100% Algae Diet",
+  "outlet": "Paxtier",
+  "url": "https://paxtier.substack.com/p/elliot-roth-the-100-algae-diet-and",
+  "year": 2023,
+  "type": "podcast",
+  "about": [
+   "algae",
+   "self-experimentation"
+  ]
+ },
+ {
+  "id": "climatecap-plastics",
+  "title": "Using Algae to Replace Plastics",
+  "outlet": "ClimateCap",
+  "url": "https://climatecap.substack.com/p/using-algae-to-replace-plastics-w",
+  "year": 2022,
+  "type": "podcast",
+  "about": [
+   "algae",
+   "plastics"
+  ]
+ },
+ {
+  "id": "buzzsprout-democratizing",
+  "title": "Democratizing Science through Community Biolabs with Jas Neal and Elliot Roth",
+  "outlet": "The Climate Biotech Podcast",
+  "url": "https://www.buzzsprout.com/2374138/episodes/16289090-episode-7-democratizing-science-with-jas-neal-and-elliot-roth",
+  "year": 2024,
+  "type": "podcast",
+  "about": [
+   "open science",
+   "Biopunk"
+  ],
+  "needsCheck": true
+ },
+ {
+  "id": "nasjaq-terraforming",
+  "title": "Algae + Terraforming",
+  "outlet": "NASJAQ (YouTube)",
+  "url": "https://www.youtube.com/watch?v=CCKe_kEmYCk&ab_channel=NASJAQ",
+  "year": 2022,
+  "type": "video",
+  "about": [
+   "algae",
+   "terraforming"
+  ]
+ },
+ {
+  "id": "hngry-video",
+  "title": "Spira on HNGRY",
+  "outlet": "HNGRY (YouTube)",
+  "url": "https://www.youtube.com/watch?v=EyFYOEWYoOo&ab_channel=HNGRY",
+  "year": 2021,
+  "type": "video",
+  "about": [
+   "Spira",
+   "food tech"
+  ]
+ },
+ {
+  "id": "esther-biohacker-playlist",
+  "title": "Podcasts and recorded talks",
+  "outlet": "YouTube",
+  "url": "https://www.youtube.com/watch?v=p8teecKmuFI&list=PLu5PTukeHNlbnd64XSyDzh2S4UzCp_3Ug&ab_channel=EsthertheBiohacker",
+  "year": 2023,
+  "type": "video",
+  "about": [
+   "talks",
+   "playlist"
+  ]
+ },
+ {
+  "id": "indielab-video",
+  "title": "Indie Lab RVA",
+  "outlet": "YouTube",
+  "url": "https://www.youtube.com/watch?app=desktop&v=v3FvPxIK-JU",
+  "year": 2015,
+  "type": "video",
+  "about": [
+   "Indie Lab RVA"
+  ]
+ },
+ {
+  "id": "sfstandard-frontier-tower",
+  "title": "Exclusive peek at Frontier Tower, where mid-market meets the singularity, sorta",
+  "outlet": "The San Francisco Standard",
+  "url": "https://sfstandard.com/2025/05/18/first-look-frontier-tower-san-francisco-vertical-village/",
+  "year": 2025,
+  "type": "article",
+  "about": [
+   "Biopunk",
+   "Frontier Tower",
+   "community lab"
+  ],
+  "needsCheck": true
+ },
+ {
+  "id": "sfstandard-taser-knife",
+  "title": "The first rule of Taser Knife Fight Club is…",
+  "outlet": "The San Francisco Standard",
+  "url": "https://sfstandard.com/2025/10/05/san-francisco-taser-knife-fight-clubs-are-growing/",
+  "year": 2025,
+  "type": "article",
+  "about": [
+   "Biopunk",
+   "San Francisco"
+  ],
+  "needsCheck": true
+ },
+ {
+  "id": "sfexaminer-frontier-tower",
+  "title": "Fighting robots, tech ventures, more animate Frontier Tower",
+  "outlet": "The San Francisco Examiner",
+  "url": "https://www.sfexaminer.com/news/the-city/fighting-robots-tech-ventures-more-animate-frontier-tower/article_17957561-40d5-467b-8728-e7c0afe00b66.html",
+  "year": 2025,
+  "type": "article",
+  "about": [
+   "Biopunk",
+   "Frontier Tower"
+  ],
+  "needsCheck": true
+ },
+ {
+  "id": "sfchronicle-frontier-tower",
+  "title": "Inside the S.F. tower where biotech hackers and AI founders are trying to build our future",
+  "outlet": "San Francisco Chronicle",
+  "url": "https://www.sfchronicle.com/sf/article/frontier-tower-san-francisco-22253458.php",
+  "year": 2026,
+  "type": "article",
+  "about": [
+   "Biopunk",
+   "Frontier Tower",
+   "BSL-2"
+  ],
+  "needsCheck": true
+ },
+ {
+  "id": "futurism-lobster-openclaw",
+  "title": "Biohackers Attempted Neurosurgery to Control a Lobster's Nervous System and Give the Controls to OpenClaw",
+  "outlet": "Futurism",
+  "url": "https://futurism.com/artificial-intelligence/biohackers-neurosurgery-control-lobster-ai",
+  "year": 2026,
+  "type": "article",
+  "about": [
+   "Biopunk House",
+   "biohacking"
+  ],
+  "needsCheck": true
+ },
+ {
+  "id": "human3-biopunk-revolution",
+  "title": "The BioPunk Revolution with Elliot Roth",
+  "outlet": "Human 3 with Brom and Sam",
+  "url": "https://www.xeiavp.com/posts/the-biopunk-revolution",
+  "year": 2025,
+  "type": "podcast",
+  "about": [
+   "Biopunk",
+   "venture capital"
+  ],
+  "needsCheck": true
+ },
+ {
+  "id": "groweverything-biofab",
+  "title": "Live from the BioFab Fair, London: Elliot Roth on Biodesign, BioPunk & DIY Biology",
+  "outlet": "Grow Everything Biotech Podcast",
+  "url": "https://www.youtube.com/watch?v=uPifLfmUvgI",
+  "year": 2025,
+  "type": "video",
+  "about": [
+   "biodesign",
+   "DIY bio",
+   "BioFab Fair"
+  ],
+  "needsCheck": true
+ },
+ {
+  "id": "proofofdesci-primordia",
+  "title": "Episode 13 | How to Get Your First Biotech Project Funded with Primordia",
+  "outlet": "Proof of DeSci",
+  "url": "https://www.youtube.com/watch?v=LTYhzXqSpg8",
+  "year": 2026,
+  "type": "podcast",
+  "about": [
+   "Primordia",
+   "DeSci",
+   "ValleyDAO"
+  ],
+  "needsCheck": true
+ },
+ {
+  "id": "valleydao-desci-works",
+  "title": "Q1 2026 is Proving DeSci Works",
+  "outlet": "ValleyDAO",
+  "url": "https://valleydao.substack.com/p/q1-2026-is-already-proving-desci",
+  "year": 2026,
+  "type": "article",
+  "about": [
+   "Primordia",
+   "DeSci"
+  ],
+  "needsCheck": true
+ }
+]
