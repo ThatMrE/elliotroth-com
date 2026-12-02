@@ -191,7 +191,8 @@ the show script — never from a CDN, never a newer build without reason.
 
 ## Verifying a change
 
-There is no test suite. Serve locally and check the rendered result:
+There is no test suite. Serve locally and check the rendered result — and,
+once a change is pushed, check its deploy preview too, which is now reachable:
 
 ```
 python3 -m http.server 8899
@@ -217,13 +218,17 @@ similar screenshot-and-QA pass if you want one off the shelf.
 
 ## Known environment limits
 
-- `elliotroth.com` and the Netlify deploy previews are refused by the egress
-  proxy, so the **rendered live site cannot be checked from a session here**.
-  Every verification above is against local source. This gap has hidden two
-  real bugs before — say so rather than implying the live page was seen.
-- Squarespace CDN hosts are blocked too, so pages render locally without the
-  theme's webfonts and remote JS. Expected, not a bug. It is why the custom
-  CSS re-points all 126 theme font variables and forces reveal-animation
-  elements visible: the theme's remote scripts never arrive.
+- The egress proxy no longer refuses `elliotroth.com`, the Netlify deploy
+  previews or the Squarespace CDN: all three answer, and a page opened in
+  Playwright loads the theme's webfonts and remote JS with no blocked
+  requests. So the **rendered live site can be checked from a session**, and
+  a change worth checking should be checked there as well as locally. The
+  older note said the opposite; it had hidden two real bugs by the time it
+  was removed.
+- The custom CSS still re-points all 126 theme font variables and forces
+  reveal-animation elements visible. That was written when the theme's
+  remote scripts never arrived. Now that they do, whether those rules are
+  still needed is testable rather than assumed — don't drop them on the
+  strength of this note alone.
 - `gh` is authenticated for this repository only and GitHub GraphQL is
   blocked; use REST (`gh api repos/ThatMrE/elliotroth-com/...`).
