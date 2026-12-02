@@ -1,0 +1,143 @@
+[
+  {
+    "id": "electric-sky",
+    "year": "2021",
+    "class": "wet",
+    "title": "Electric Sky",
+    "blurb": "A natural blue dye grown from engineered algae, in food and on clothing for Wrangler and Hanes.",
+    "formats": [
+      "build",
+      "press"
+    ],
+    "link": {
+      "url": "https://planethome.eco/spira-electric-sky-natural-dye-food-and-clothing-solution/",
+      "label": "read &rarr;"
+    }
+  },
+  {
+    "id": "patented-photobioreactor",
+    "year": "2020",
+    "class": "hard",
+    "title": "Patented photobioreactor",
+    "blurb": "A reactor and an algal engineering system, run across 83 farming partners producing 550 metric tons.",
+    "formats": [
+      "build",
+      "talk"
+    ],
+    "talk": {
+      "title": "The decentralized factory",
+      "anchor": "/#speaking"
+    },
+    "note": "Shares its headline number with the talk: 83 farming partners here, 'eighty-three farms, five time zones' there."
+  },
+  {
+    "id": "patented-spirulina-beverage",
+    "year": "2018",
+    "class": "wet",
+    "title": "Patented spirulina beverage",
+    "blurb": "The drink that made the local paper: spirulina that didn&rsquo;t taste like a pond.",
+    "formats": [
+      "build",
+      "press"
+    ],
+    "link": {
+      "url": "https://richmond.com/business/richmond-startup-hopes-spirulina-algae-is-key-to-success-of-its-new-drink/article_a27703c0-5b0f-5424-8266-991822bd08ce.html",
+      "label": "read &rarr;"
+    }
+  },
+  {
+    "id": "a-covid-lab-in-a-shipping-container",
+    "year": "2020",
+    "class": "hard",
+    "title": "A COVID lab in a shipping container",
+    "blurb": "Robotic diagnostics, taken to a CLIA director for an FDA filing.",
+    "formats": [
+      "build",
+      "press"
+    ],
+    "link": {
+      "url": "https://impactalpha.com/demo-day-for-a-covid-focused-accelerator-opens-to-the-public/",
+      "label": "read &rarr;"
+    }
+  },
+  {
+    "id": "growing-edible-algae-on-the-moon",
+    "year": "2020",
+    "class": "wet",
+    "title": "Growing edible algae on the moon",
+    "blurb": "Crowdfunded, and presented to a room of people who build space habitats.",
+    "formats": [
+      "build",
+      "press"
+    ],
+    "link": {
+      "url": "https://www.northhoustonspace.org/2020/11/09/summary-of-saturday-november-7-2020-monthly-meeting-featured-speaker-elliot-roth-growing-edible-algae-on-the-moon/",
+      "label": "read &rarr;"
+    }
+  },
+  {
+    "id": "ultrasonic-fast-aging-rig",
+    "year": "2024",
+    "class": "hard",
+    "title": "Ultrasonic fast-aging rig",
+    "blurb": "Barrel-quality spirits in days instead of years, sold as a $120k contract.",
+    "formats": [
+      "build",
+      "press"
+    ],
+    "link": {
+      "url": "https://calishine.co",
+      "label": "calishine.co &rarr;"
+    }
+  },
+  {
+    "id": "mycological-masonry",
+    "year": "2015",
+    "class": "wet",
+    "title": "Mycological masonry",
+    "blurb": "Grown brick, meant to replace concrete, ceramic and asphalt.",
+    "formats": [
+      "build"
+    ]
+  },
+  {
+    "id": "one-handed-tourniquet",
+    "year": "2014",
+    "class": "hard",
+    "title": "One-handed tourniquet",
+    "blurb": "For the case where the other hand is the problem.",
+    "formats": [
+      "build"
+    ]
+  },
+  {
+    "id": "the-biopunk-house",
+    "year": "2024",
+    "class": "infra",
+    "title": "The Biopunk House",
+    "blurb": "People living alongside the lab, on purpose.",
+    "formats": [
+      "build",
+      "press"
+    ],
+    "link": {
+      "url": "https://biopunk.house",
+      "label": "biopunk.house &rarr;"
+    }
+  },
+  {
+    "id": "cellhaus-kobe",
+    "year": "2026",
+    "class": "infra",
+    "title": "CellHaus, Kobe",
+    "blurb": "A cell and gene therapy residency, run out of a house in Japan.",
+    "formats": [
+      "build",
+      "press"
+    ],
+    "link": {
+      "url": "https://biopunk.house/cellhaus",
+      "label": "biopunk.house/cellhaus &rarr;"
+    }
+  }
+]
