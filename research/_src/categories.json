@@ -1,7 +1,32 @@
 [
-  {"key": "off-world", "label": "Off-world", "line": "Where we practise leaving Earth."},
-  {"key": "n-of-1", "label": "N of 1", "line": "One subject, me. Hypotheses, not proof."},
-  {"key": "molecules", "label": "Molecules", "line": "Biology pointed at a problem."},
-  {"key": "instruments", "label": "Instruments", "line": "Things built to read or play a signal."},
-  {"key": "commons", "label": "Commons", "line": "Lists and data anyone can use."}
+  {
+    "key": "off-world",
+    "label": "Off-world",
+    "line": "Where we practise leaving Earth."
+  },
+  {
+    "key": "n-of-1",
+    "label": "N of 1",
+    "line": "One subject, me. Hypotheses, not proof."
+  },
+  {
+    "key": "molecules",
+    "label": "Molecules",
+    "line": "Biology pointed at a problem."
+  },
+  {
+    "key": "instruments",
+    "label": "Instruments",
+    "line": "Things built to read or play a signal."
+  },
+  {
+    "key": "commons",
+    "label": "Commons",
+    "line": "Lists and data anyone can use."
+  },
+  {
+    "key": "proposals",
+    "label": "Proposals",
+    "line": "Written up to launch. Not built, not funded."
+  }
 ]
