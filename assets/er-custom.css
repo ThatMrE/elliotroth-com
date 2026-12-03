@@ -2312,6 +2312,17 @@ body:has(.er-hero-band) #header.light { background-color: #0b0b0b !important; }
 }
 
 .er-artifact[data-class="hard"] .er-artifact-meta { color: #0b0b0b; }
+
+/* soft (software) prints the other way round: acid ink on a black label */
+.er-artifact[data-class="soft"] .er-artifact-meta {
+  background: #0b0b0b;
+  color: var(--er-acid);
+  border-bottom-color: var(--er-acid);
+}
+.er-artifact[data-class="soft"] .er-artifact-meta span + span {
+  color: var(--er-acid);
+  border-color: var(--er-acid);
+}
 .er-card-icon .er-icon { transform: translateY(4px) scale(0.82); }
 
 /* =========================================================

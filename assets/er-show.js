@@ -100,17 +100,17 @@
       src.buffer = noiseBuf;
       return src;
     }
-    /* a three-piece kit: kick, snare, hat */
+    /* a four-piece kit: kick, snare, hat, tom */
     function drum(kind, at) {
       var c = ctx();
       if (!c) return;
       var t = c.currentTime + (at || 0), g = c.createGain();
       g.connect(master);
-      if (kind === 'kick') {
-        var o = c.createOscillator();
-        o.frequency.setValueAtTime(150, t);
-        o.frequency.exponentialRampToValueAtTime(45, t + 0.18);
-        g.gain.setValueAtTime(0.9, t);
+      if (kind === 'kick' || kind === 'tom') {
+        var tom = kind === 'tom', o = c.createOscillator();
+        o.frequency.setValueAtTime(tom ? 260 : 150, t);
+        o.frequency.exponentialRampToValueAtTime(tom ? 120 : 45, t + 0.18);
+        g.gain.setValueAtTime(tom ? 0.6 : 0.9, t);
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
         o.connect(g); o.start(t); o.stop(t + 0.32);
         return;
@@ -474,14 +474,15 @@
      After Chrome Music Lab's Song Maker: a grid of years across and
      classes down, one cell per year and class, lit when a project in
      the catalog below belongs there. Play sweeps a playhead across it:
-     wet projects hit the kick, hard ones the snare, infra the hat, and
+     wet projects hit the kick, hard ones the snare, infra the hat, soft the tom, and
      each project adds a note on top. */
   var built = doc.querySelector('#built .er-built');
   if (d3 && built) (function () {
     var CLASSES = [
       { key: 'wet', label: 'wet', drum: 'kick', base: 0, ink: '#f2ff3d' },
       { key: 'hard', label: 'hard', drum: 'snare', base: 5, ink: '#ff2d6f' },
-      { key: 'infra', label: 'infra', drum: 'hat', base: 10, ink: '#f5f2e8' }
+      { key: 'infra', label: 'infra', drum: 'hat', base: 10, ink: '#f5f2e8' },
+      { key: 'soft', label: 'soft', drum: 'tom', base: 3, ink: '#c4004a' }
     ];
     var cards = [].slice.call(built.querySelectorAll('.er-artifact'));
     var items = cards.map(function (el) {
@@ -503,7 +504,7 @@
     wrap.className = 'er-seq';
     wrap.innerHTML = '<div class="er-seq-bar"><button class="er-btn er-seq-play" type="button" aria-pressed="false">' +
       '<svg class="er-icon"><use href="#er-i-play"></use></svg> <span>Play the catalog</span></button>' +
-      '<p class="er-seq-key">Each lit square is a project below. Wet is the kick, hard the snare, infra the hat.</p></div>' +
+      '<p class="er-seq-key">Each lit square is a project below. Wet is the kick, hard the snare, infra the hat, soft the tom.</p></div>' +
       '<div class="er-seq-grid" aria-hidden="true"></div>';
     built.parentNode.insertBefore(wrap, built);
     var grid = wrap.querySelector('.er-seq-grid'), btn = wrap.querySelector('.er-seq-play');
@@ -971,7 +972,7 @@
       .filter(function (l) { return l.source && l.target; });
     links.forEach(function (l) { l.source.near.push(l.target); l.target.near.push(l.source); });
     var years = nodes.filter(function (n) { return n.k === 'year'; }).map(function (n) { return n.t; }).sort();
-    var DRUM = { wet: 'kick', hard: 'snare', infra: 'hat' }, BASE = { wet: 0, hard: 5, infra: 10 };
+    var DRUM = { wet: 'kick', hard: 'snare', infra: 'hat', soft: 'tom' }, BASE = { wet: 0, hard: 5, infra: 10, soft: 3 };
     var maxW = d3.max(nodes, function (n) { return n.w || 0; }) || 1;
     var pitch = d3.scaleQuantize().domain([Math.sqrt(maxW), 0]).range(d3.range(3, 18));
     function hub(n) { return n.k === 'year' || n.k === 'shelf' || n.k === 'class'; }
