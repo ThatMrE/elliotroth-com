@@ -5,7 +5,7 @@ category: commons
 status: live
 year: 2026
 line: A map that plays a family tree forward in time. Bring your own family and watch everyone who made you move across the world.
-readouts: world events = 76 | place names = 570 | ways in = 6 | files uploaded = 0
+readouts: world events = 76 | place names = 639 | real families = 2 | ways in = 6 | files uploaded = 0
 links: Open the map > /research/lineage-map/map/ | The code > https://github.com/ThatMrE/Family-tree
 ---
 
@@ -22,8 +22,15 @@ Everyone who made you moved at some point. A famine, a war, a job, a ship out of
 
 Files are read in your browser and never sent anywhere. Nothing is uploaded. The family you see first is invented, so the demo has someone to follow. Bring your own and it replaces them.
 
+Two real families sit beside it in the menu, both from my side:
+
+- **The Roth family**, from my grandfather Eric Roth's album: Gondelsheim and Heidelberg, Paris, Tence, and the crossing to New York in 1941, with the relatives deported to Gurs. 317 people, with the album photos each fact comes from. Anyone who may be living is left out, with street addresses, medical details and ID numbers.
+- **The Potashnick family of Woodbine**, the Jewish farm colony in New Jersey, from Stephen A. Diamond's 2023 paper on it. This is my mother's side, through her grandmother Fannie, born in Woodbine. One link in it is inferred, not confirmed, and the map says which.
+
+Where a public record backs a fact (a memorial book entry, a Stolperstein, a cemetery list), the person's card links to it. The album's own words are left as they are.
+
 ## What is untested
 
 - I tested it on a hand-made GEDCOM and a synthetic tree of 4,000 people. I have not yet run a real export from every genealogy site through it.
-- Places are matched against a built-in list of 570 names. Anything it cannot place is listed for you to fix.
+- Places are matched against a built-in list of 639 names. Anything it cannot place is listed for you to fix.
 - The deep-time DNA routes are a simplified model: one place and one rough date per branch. They are not anyone's real journey, and the map says so.
