@@ -5,7 +5,7 @@ category: commons
 status: live
 year: 2026
 line: A map that plays a family tree forward in time. Bring your own family and watch everyone who made you move across the world.
-readouts: world events = 76 | place names = 639 | real families = 2 | ways in = 6 | files uploaded = 0
+readouts: world events = 76 | place names = 644 | real families = 2 | ways in = 6 | files uploaded = 0
 links: Open the map > /research/lineage-map/map/ | The code > https://github.com/ThatMrE/Family-tree
 ---
 
@@ -32,5 +32,5 @@ Where a public record backs a fact (a memorial book entry, a Stolperstein, a cem
 ## What is untested
 
 - I tested it on a hand-made GEDCOM and a synthetic tree of 4,000 people. I have not yet run a real export from every genealogy site through it.
-- Places are matched against a built-in list of 639 names. Anything it cannot place is listed for you to fix.
+- Places are matched against a built-in list of 644 names. Anything it cannot place is listed for you to fix.
 - The deep-time DNA routes are a simplified model: one place and one rough date per branch. They are not anyone's real journey, and the map says so.
