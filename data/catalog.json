@@ -139,5 +139,20 @@
       "url": "https://biopunk.house/cellhaus",
       "label": "biopunk.house/cellhaus &rarr;"
     }
+  },
+  {
+    "id": "sol-1",
+    "year": "2026",
+    "class": "soft",
+    "title": "Sol-1",
+    "blurb": "A sobriety and habit tracker that lives on the lock screen. One number inside a tree&rsquo;s growth rings, and nothing else.",
+    "formats": [
+      "build",
+      "press"
+    ],
+    "link": {
+      "url": "https://sol-1.netlify.app",
+      "label": "read &rarr;"
+    }
   }
 ]
