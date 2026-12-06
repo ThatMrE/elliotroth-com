@@ -24,8 +24,8 @@ Files are read in your browser and never sent anywhere. Nothing is uploaded. The
 
 Two real families sit beside it in the menu, both from my side:
 
-- **The Roth family**, from my grandfather Eric Roth's album: Gondelsheim and Heidelberg, Paris, Tence, and the crossing to New York in 1941, with the relatives deported to Gurs. 317 people, with the album photos each fact comes from. Anyone who may be living is left out, with street addresses, medical details and ID numbers.
-- **The Potashnick family of Woodbine**, the Jewish farm colony in New Jersey, from Stephen A. Diamond's 2023 paper on it. This is my mother's side, through her grandmother Fannie, born in Woodbine. One link in it is inferred, not confirmed, and the map says which.
+- **The Roth family**, from my grandfather Eric Roth's album: Gondelsheim and Heidelberg, Paris, Tence, and the crossing to New York in 1941, with the relatives deported to Gurs. It also holds my mother's Gray, Newman and Bravo families in Cleveland, from a search of public records. 351 people. Album facts carry the photo they come from. Research facts link to their record and say how sure they are: confirmed, probable or possible. Anyone who may be living is left out, with street addresses, medical details and ID numbers.
+- **The Potashnick family of Woodbine**, the Jewish farm colony in New Jersey, from Stephen A. Diamond's 2023 paper on it. This is my mother's side, through her grandmother Fannie, born in Woodbine. One link in it is probable, not confirmed, and the map says which.
 
 Where a public record backs a fact (a memorial book entry, a Stolperstein, a cemetery list), the person's card links to it. The album's own words are left as they are.
 
