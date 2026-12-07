@@ -164,7 +164,7 @@ site; with them it filters the drawers and, with sound on, plays one note per
 year that holds it.
 
 - **Two sources, nothing new.** This site's own lists (the back catalog, set
-  list, prizes, press pills, day jobs, the 42 websites, writing, books,
+  list, prizes, press pills, day jobs, the 43 websites, writing, books,
   research) and a snapshot of elliotroth.me's data files in
   `archive/_src/elliotroth-me/`. The same thing from both is listed once.
 - **The gate.** An elliotroth.me record goes up only if it is not
