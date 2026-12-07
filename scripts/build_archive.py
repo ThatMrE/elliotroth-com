@@ -8,7 +8,7 @@
 Nothing here is new information. Every item comes from one of two places:
 
 1. This site, as it stands: the back-catalog cards, talks, recordings, prizes
-   and press on the homepage, the day jobs, the 42 websites, the numbered
+   and press on the homepage, the day jobs, the 43 websites, the numbered
    writing, the books, and the research bench.
 2. elliotroth.me's own data files (a snapshot in archive/_src/elliotroth-me/),
    which carry years this site never printed: roles with dates, press,
