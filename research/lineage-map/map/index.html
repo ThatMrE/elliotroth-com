@@ -284,6 +284,9 @@ dialog::backdrop { background: rgba(10, 20, 22, 0.45); }
 textarea { resize: vertical; }
 .mono { font-family: var(--f-mono); font-size: 12.5px; }
 .radio { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; }
+.share-opts { display: grid; gap: 6px; font-size: 13px; margin: 0 0 10px; }
+.share-opts label { display: block; padding-left: 24px; text-indent: -24px; }
+.share-opts input { width: 16px; margin: 0 8px 0 0; vertical-align: -2px; }
 .pills { display: flex; flex-wrap: wrap; gap: 6px; }
 .pill { border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; font-size: 12px; background: var(--bg); }
 .toast {
@@ -416,8 +419,8 @@ a.btn { text-decoration: none; }
     <p class="muted">Files are read in this browser and never uploaded. You can import several at once: a family tree plus your DNA results.</p>
     <label class="drop" id="drop" for="file">
       <b>Drop files here</b> or choose them<br>
-      <span class="muted">.ged (GEDCOM), .csv, .json, or a DNA results .csv / .txt</span>
-      <input id="file" type="file" multiple accept=".ged,.gedcom,.csv,.json,.txt,text/plain" hidden>
+      <span class="muted">.ged (GEDCOM), .csv, .json, a DNA results .csv / .txt, or the .zip they came in</span>
+      <input id="file" type="file" multiple accept=".ged,.gedcom,.csv,.json,.txt,.zip,text/plain,application/zip" hidden>
     </label>
     <div class="radio" role="radiogroup" aria-label="How to combine">
       <label><input type="radio" name="mode" value="replace" id="modeReplace" checked> Start a new tree</label>
@@ -426,7 +429,7 @@ a.btn { text-decoration: none; }
     <div class="sources">
       <div><b>Ancestry</b>Trees → your tree → Tree settings → Export tree. You get a .ged file.</div>
       <div><b>AncestryDNA</b>DNA → Ethnicity estimate. Copy the region list and paste it under DNA results below.</div>
-      <div><b>23andMe</b>Ancestry → Ancestry Composition → scroll down → Download raw data (segments .csv), or copy the percentages. Your haplogroups are under Ancestry → Haplogroups.</div>
+      <div><b>23andMe</b>Ancestry → Ancestry Composition → scroll down → Download raw data. Drop the .zip in as it is, or copy the percentages. Your haplogroups are under Ancestry → Haplogroups.</div>
       <div><b>MyHeritage, FamilySearch, Geni, Gramps</b>Each has an Export to GEDCOM option.</div>
       <div><b>A spreadsheet</b>One row per person. <button class="btn ghost" type="button" id="btnTemplate">Copy CSV template</button></div>
     </div>
@@ -483,8 +486,12 @@ a.btn { text-decoration: none; }
 
 <dialog id="dlgShare">
   <form class="dlg" method="dialog">
-    <h2>Share this view</h2>
+    <h2 id="shareTitle">Share this view</h2>
     <p class="muted" id="shareWhat"></p>
+    <div class="share-opts" id="shareOpts" hidden>
+      <label><input type="checkbox" id="shareLiving" checked> Leave out people who may be living <span class="muted" id="shareLivingN"></span></label>
+      <label><input type="checkbox" id="shareDna"> Include DNA results</label>
+    </div>
     <label class="field" for="shareLink">Link
       <input id="shareLink" class="mono" readonly>
     </label>
@@ -1636,12 +1643,136 @@ window.LM_PRESETS = [{"key":"demo","label":"The Halloran family (fictional demo)
   if (isNode) module.exports = api;
   else (root.LM = root.LM || {}).model = api;
 })(typeof window !== "undefined" ? window : globalThis);
+
+/* Sharing a whole map in a link, and reading zipped exports.
+ *
+ * A shared map travels in the part of the address after the #, which browsers
+ * never send to a server: the link IS the data. Before a tree goes into a link,
+ * anyone who may still be living is left out (no death or burial on record,
+ * and born less than 100 years ago or birth unknown).
+ *
+ * The hash keeps to letters, digits and hyphens, because some embedding
+ * viewers pass nothing else: base64url's "-" and "_" are written "-a" and "-b". */
+(function (root) {
+  const LIVING_YEARS = 100;
+  const PREFIX = "map-";
+
+  function isDead(p) { return (p.events || []).some((e) => e.type === "death" || e.type === "burial" || e.type === "cremation"); }
+  function bornYear(p) {
+    const b = (p.events || []).find((e) => e.type === "birth" || e.type === "christening" || e.type === "baptism");
+    if (b && b.year != null) return b.year;
+    const ys = (p.events || []).map((e) => e.year).filter((y) => y != null);
+    return ys.length ? Math.min(...ys) : null;
+  }
+  /** Ids of people who may be living in `now` (a year). */
+  function livingIds(tree, now) {
+    const cut = now - LIVING_YEARS;
+    const out = new Set();
+    for (const p of tree.people || []) {
+      if (p.living === true) { out.add(p.id); continue; }
+      if (isDead(p)) continue;
+      const y = bornYear(p);
+      if (y == null || y > cut) out.add(p.id);
+    }
+    return out;
+  }
+  /** A copy of the tree without the people in `drop`, and without links to them. */
+  function without(tree, drop) {
+    const t = JSON.parse(JSON.stringify(tree));
+    t.people = (t.people || []).filter((p) => !drop.has(p.id));
+    for (const p of t.people) p.parents = (p.parents || []).filter((x) => !drop.has(x));
+    if (t.meta && drop.has(t.meta.homePersonId)) delete t.meta.homePersonId;
+    return t;
+  }
+
+  // ------------------------------------------------------------ bytes <-> hash text
+  function b64url(bytes) {
+    let s = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    const b = typeof btoa === "function" ? btoa(s) : Buffer.from(s, "binary").toString("base64");
+    return b.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function unb64url(str) {
+    const b = str.replace(/-/g, "+").replace(/_/g, "/");
+    const s = typeof atob === "function" ? atob(b + "===".slice((b.length + 3) % 4)) : Buffer.from(b, "base64").toString("binary");
+    const out = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+    return out;
+  }
+  const toHash = (s) => s.replace(/-/g, "-a").replace(/_/g, "-b");
+  const fromHash = (s) => s.replace(/-(a|b)/g, (m, c) => (c === "a" ? "-" : "_"));
+
+  async function pipe(bytes, stream) {
+    const r = new Blob([bytes]).stream().pipeThrough(stream);
+    return new Uint8Array(await new Response(r).arrayBuffer());
+  }
+  const canZip = () => typeof CompressionStream === "function" && typeof DecompressionStream === "function";
+
+  /** Object -> hash text (without "#"). */
+  async function encode(obj) {
+    const raw = new TextEncoder().encode(JSON.stringify(obj));
+    if (canZip()) return PREFIX + "z" + toHash(b64url(await pipe(raw, new CompressionStream("deflate-raw"))));
+    return PREFIX + "u" + toHash(b64url(raw));
+  }
+  function isShared(hash) { return String(hash || "").replace(/^#/, "").startsWith(PREFIX); }
+  /** Hash text -> object, or throws. */
+  async function decode(hash) {
+    const h = String(hash || "").replace(/^#/, "");
+    if (!h.startsWith(PREFIX)) throw new Error("not a shared map");
+    const kind = h[PREFIX.length], body = h.slice(PREFIX.length + 1);
+    if (!/^[A-Za-z0-9-]*$/.test(body)) throw new Error("the link was changed or cut short");
+    let bytes = unb64url(fromHash(body));
+    if (kind === "z") {
+      if (!canZip()) throw new Error("this browser can't open compressed links");
+      bytes = await pipe(bytes, new DecompressionStream("deflate-raw"));
+    } else if (kind !== "u") throw new Error("unknown link format");
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
+  // ------------------------------------------------------------ zip files
+  /** Text files inside a .zip (stored or deflated entries). Returns [{name, text}]. */
+  async function unzip(buf) {
+    const u8 = new Uint8Array(buf), dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    let eocd = -1;
+    for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    if (eocd < 0) throw new Error("not a zip file");
+    const count = dv.getUint16(eocd + 10, true);
+    let at = dv.getUint32(eocd + 16, true);
+    const out = [], dec = new TextDecoder();
+    for (let n = 0; n < count && dv.getUint32(at, true) === 0x02014b50; n++) {
+      const method = dv.getUint16(at + 10, true), size = dv.getUint32(at + 20, true);
+      const nameLen = dv.getUint16(at + 28, true), extra = dv.getUint16(at + 30, true), comment = dv.getUint16(at + 32, true);
+      const local = dv.getUint32(at + 42, true);
+      const name = dec.decode(u8.subarray(at + 46, at + 46 + nameLen));
+      at += 46 + nameLen + extra + comment;
+      if (name.endsWith("/") || /(^|\/)(__MACOSX|\.)/.test(name)) continue;
+      if (!/\.(ged|gedcom|csv|json|txt|tsv)$/i.test(name)) continue;
+      const start = local + 30 + dv.getUint16(local + 26, true) + dv.getUint16(local + 28, true);
+      const data = u8.subarray(start, start + size);
+      let bytes;
+      if (method === 0) bytes = data;
+      else if (method === 8 && canZip()) bytes = await pipe(data, new DecompressionStream("deflate-raw"));
+      else continue;
+      out.push({ name: name.split("/").pop(), text: dec.decode(bytes) });
+    }
+    return out;
+  }
+
+  /** A 23andMe "family tree" download: relatives with names, no places or dates. */
+  function is23andMeTree(j) {
+    return !!(j && Array.isArray(j.trees) && j.trees.some((t) => t && Array.isArray(t.nodes) && t.nodes.some((n) => n && "relationship_id" in n)));
+  }
+
+  const api = { livingIds, without, encode, decode, isShared, unzip, is23andMeTree, LIVING_YEARS };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else (root.LM = root.LM || {}).share = api;
+})(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>/* Lineage Map: UI. Depends on d3, topojson, window.LM_WORLD, window.LM_PRESETS
  * and the LM.* modules (gazetteer, geocode, gedcom, csv, dna, model). */
 (function () {
   "use strict";
-  const { model, geocode, gedcom, csv, dna } = window.LM;
+  const { model, geocode, gedcom, csv, dna, share } = window.LM;
   const NOW = new Date().getFullYear();
   const STORE_KEY = "lineage-map:v1";
   const $ = (id) => document.getElementById(id);
@@ -2245,13 +2376,24 @@ window.LM_PRESETS = [{"key":"demo","label":"The Halloran family (fictional demo)
   }
 
   // ---------------------------------------------------------------- import
-  function readFile(f) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsText(f); }); }
+  function readFile(f, buf) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; if (buf) r.readAsArrayBuffer(f); else r.readAsText(f); }); }
 
-  async function handleFiles(files) {
+  async function handleFiles(picked) {
     let tree = null, dnaHits = 0;
     const notes = [];
+    // A .zip (23andMe's Ancestry Composition download, or a zipped GEDCOM) is opened here, in the browser.
+    const files = [];
+    for (const f of picked) {
+      if (/\.zip$/i.test(f.name)) {
+        try {
+          const inner = await share.unzip(await readFile(f, true));
+          if (!inner.length) notes.push("No tree or DNA files inside " + f.name);
+          files.push(...inner);
+        } catch (e) { notes.push("Couldn't open " + f.name + " (" + e.message + ")"); }
+      } else files.push({ name: f.name, text: await readFile(f) });
+    }
     for (const f of files) {
-      const text = await readFile(f);
+      const text = f.text;
       const name = f.name.toLowerCase();
       try {
         if (name.endsWith(".ged") || name.endsWith(".gedcom") || /^﻿?0\s+HEAD/.test(text)) {
@@ -2259,7 +2401,8 @@ window.LM_PRESETS = [{"key":"demo","label":"The Halloran family (fictional demo)
           tree = tree ? model.merge(model.normalize(tree), model.normalize(t)) : t; notes.push(t.people.length + " people from " + f.name);
         } else if (name.endsWith(".json")) {
           const j = JSON.parse(text);
-          if (j.people) { tree = tree ? model.merge(model.normalize(tree), model.normalize(j)) : j; notes.push(j.people.length + " people from " + f.name); }
+          if (share.is23andMeTree(j)) notes.push(f.name + " is a 23andMe relatives tree: it lists DNA matches but no places or dates, so there is nothing to map. Export a GEDCOM from Ancestry, MyHeritage or FamilySearch instead");
+          else if (j.people) { tree = tree ? model.merge(model.normalize(tree), model.normalize(j)) : j; notes.push(j.people.length + " people from " + f.name); }
           else throw new Error("no people list");
         } else {
           const head = text.split(/\r?\n/, 1)[0].toLowerCase();
@@ -2419,8 +2562,9 @@ window.LM_PRESETS = [{"key":"demo","label":"The Halloran family (fictional demo)
     const saved = loadLocal();
     const opts = PRESETS.map((p) => `<option value="preset:${esc(p.key)}">${esc(p.label)}</option>`);
     if (saved && saved.tree) opts.push(`<option value="saved">${esc(saved.label || "Your saved tree")}</option>`);
+    if (S.key === "shared") opts.push(`<option value="shared">${esc(S.label)} (shared link)</option>`);
     $("dataset").innerHTML = opts.join("");
-    $("dataset").value = S.key === "custom" ? "saved" : "preset:" + S.key;
+    $("dataset").value = S.key === "custom" ? "saved" : S.key === "shared" ? "shared" : "preset:" + S.key;
   }
 
   // ---------------------------------------------------------------- toast
@@ -2655,7 +2799,7 @@ window.LM_PRESETS = [{"key":"demo","label":"The Halloran family (fictional demo)
   gDots.on("click", (ev) => { const id = ev.target.getAttribute && ev.target.getAttribute("data-id"); if (id) { ev.stopPropagation(); select(id, false); } });
   svg.on("click", () => { if (S.selected) { S.selected = null; renderDetail(); renderAll(); } });
 
-  $("btnImport").onclick = () => { $(S.key === "custom" ? "modeMerge" : "modeReplace").checked = true; $("dlgImport").showModal(); };
+  $("btnImport").onclick = () => { $(ownTree() ? "modeMerge" : "modeReplace").checked = true; $("dlgImport").showModal(); };
   $("btnAdd").onclick = () => openEdit(null);
   $("btnExport").onclick = openExport;
   $("btnShare").onclick = openShare;
@@ -2667,7 +2811,7 @@ window.LM_PRESETS = [{"key":"demo","label":"The Halloran family (fictional demo)
   $("btnNativeShare").onclick = () => {
     navigator.share({ title: "Lineage Map", text: $("shareWhat").textContent, url: $("shareLink").value }).catch(() => {});
   };
-  window.addEventListener("hashchange", () => applyHash(location.hash));
+  window.addEventListener("hashchange", () => { if (share.isShared(location.hash)) openShared(location.hash); else applyHash(location.hash); });
   $("file").addEventListener("change", (e) => { if (e.target.files.length) handleFiles([...e.target.files]); e.target.value = ""; });
   const drop = $("drop");
   for (const ev of ["dragenter", "dragover"]) drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); });
@@ -2722,8 +2866,8 @@ window.LM_PRESETS = [{"key":"demo","label":"The Halloran family (fictional demo)
   // ---------------------------------------------------------------- share links
   // A view is encoded in the hash as letters, digits and hyphens only (some
   // embedding viewers pass nothing else): in-<preset>-at-<year>[-<person>].
-  // BCE years are written n40000. Imported trees never leave the browser, so
-  // their links carry the year and person but open on the demo family.
+  // BCE years are written n40000. A view of your own tree has no preset;
+  // sharing your whole tree uses the map- links further down.
   const tokenFor = (p) => (/^[A-Za-z0-9-]+$/.test(p.id) ? p.id : "x" + S.tree.people.indexOf(p));
   function personFromToken(tok) {
     if (!tok) return null;
@@ -2737,7 +2881,7 @@ window.LM_PRESETS = [{"key":"demo","label":"The Halloran family (fictional demo)
     let h = "at-" + (y < 0 ? "n" + -y : y);
     const p = S.selected && S.byId[S.selected];
     if (p) h += "-" + tokenFor(p);
-    return S.key !== "custom" ? "in-" + S.key + "-" + h : h;
+    return S.key !== "custom" && S.key !== "shared" ? "in-" + S.key + "-" + h : h;
   }
   function parseHash(h) {
     const m = String(h || "").replace(/^#/, "").match(/^(?:in-([A-Za-z0-9]+)-)?at-(n?)(\d{1,7})(?:-([A-Za-z0-9-]+))?$/);
@@ -2764,19 +2908,75 @@ window.LM_PRESETS = [{"key":"demo","label":"The Halloran family (fictional demo)
     const base = window.LM_SHARE_BASE || String(location.href).split("#")[0];
     return /^https?:/.test(base) ? base + "#" + hash : "#" + hash;
   }
+  // Your own tree travels inside the link (after the #, which browsers never
+  // send to a server), compressed. People who may be living stay out by default.
+  const ownTree = () => S.key === "custom" || S.key === "shared";
+  function sharePayload() {
+    let t = JSON.parse(JSON.stringify(S.tree));
+    if ($("shareLiving").checked) t = share.without(t, share.livingIds(t, NOW));
+    if (!$("shareDna").checked) t.dna = { composition: [], haplogroups: {} };
+    const sel = S.selected && t.people.some((p) => p.id === S.selected) ? S.selected : null;
+    return { v: 1, label: S.label.replace(/ \(edited\)$/, ""), tree: t, y: Math.floor(S.y + 1e-6), sel };
+  }
+  let shareTok = 0;
+  async function fillOwnShare() {
+    const tok = ++shareTok;
+    const living = share.livingIds(S.tree, NOW).size;
+    $("shareLivingN").textContent = living ? "(" + living + " of " + S.tree.people.length + ")" : "(none found)";
+    const hasDna = !!(S.tree.dna && (S.tree.dna.composition.length || S.tree.dna.haplogroups.maternal || S.tree.dna.haplogroups.paternal));
+    $("shareDna").disabled = !hasDna;
+    if (!hasDna) $("shareDna").checked = false;
+    const pl = sharePayload();
+    $("shareLink").value = "Making the link…";
+    let url;
+    try { url = shareUrl(await share.encode(pl)); } catch (e) { if (tok === shareTok) { $("shareLink").value = ""; $("shareNote").textContent = "Couldn't make a link here: " + e.message + ". Use Export and send the file."; } return; }
+    if (tok !== shareTok) return;
+    const n = pl.tree.people.length;
+    const kb = Math.ceil(url.length / 1024);
+    $("shareWhat").textContent = `Opens your map, ${n} ${n === 1 ? "person" : "people"}, at ${fmtYear(pl.y)}${pl.sel ? " with " + S.byId[pl.sel].name + " selected" : ""}.`;
+    $("shareNote").textContent = (!n ? "Nobody is left to share: every person may be living. Untick the first box only if they have all agreed. " :
+      "The whole map is inside the link, so nothing is uploaded and there is nothing to take down: anyone who has the link can open it, and can pass it on. Notes and links go with it, so check they don't name living people. ") +
+      (kb > 60 ? `The link is long (${kb} KB). Email copes; chat apps and texts may cut it, so send the Export file for a tree this size.` : `The link is ${kb} KB.`) +
+      (/^https?:/.test(url) ? "" : " Open this map from a web address to get a link that works elsewhere.");
+    $("shareLink").value = url;
+    $("btnNativeShare").hidden = !(navigator.share && /^https?:/.test(url));
+  }
   function openShare() {
+    const own = ownTree();
+    $("shareOpts").hidden = !own;
+    $("shareTitle").textContent = own ? "Share your map" : "Share this view";
+    if (own) {
+      $("shareLink").value = "";
+      $("dlgShare").showModal();
+      fillOwnShare().then(() => { if ($("dlgShare").open) $("shareLink").select(); });
+      return;
+    }
     const hash = viewHash();
     try { history.replaceState(null, "", "#" + hash); } catch (e) { try { location.hash = hash; } catch (e2) { /* viewer refuses */ } }
     const url = shareUrl(hash);
     const p = S.selected && S.byId[S.selected];
-    $("shareWhat").textContent = `Opens at ${fmtYear(Math.floor(S.y + 1e-6))}${p ? " with " + p.name + " selected" : ""}${S.key !== "custom" ? ", in " + S.label : ""}.`;
-    $("shareNote").textContent = S.key === "custom"
-      ? "Your own tree stays in this browser and is never uploaded, so this link opens on the demo family at the same year. To share your family, use Export and send the file."
-      : /^https?:/.test(url) ? "Anyone with the link sees the same view." : "Copy the page's address after the # changes, or open this map from a web address to get a full link.";
+    $("shareWhat").textContent = `Opens at ${fmtYear(Math.floor(S.y + 1e-6))}${p ? " with " + p.name + " selected" : ""}, in ${S.label}.`;
+    $("shareNote").textContent = /^https?:/.test(url) ? "Anyone with the link sees the same view." : "Copy the page's address after the # changes, or open this map from a web address to get a full link.";
     $("shareLink").value = url;
     $("btnNativeShare").hidden = !(navigator.share && /^https?:/.test(url));
     $("dlgShare").showModal();
     $("shareLink").select();
+  }
+  $("shareLiving").onchange = fillOwnShare;
+  $("shareDna").onchange = fillOwnShare;
+
+  /** Open a map someone shared. It is shown, not saved, until the viewer edits or exports it. */
+  async function openShared(hash) {
+    let pl;
+    try { pl = await share.decode(hash); } catch (e) { toast("This shared map couldn't be opened: " + e.message + "."); return false; }
+    if (!pl || !pl.tree || !Array.isArray(pl.tree.people)) { toast("This shared map couldn't be opened."); return false; }
+    endStory(); play(false);
+    loadTree(pl.tree, String(pl.label || (pl.tree.meta && pl.tree.meta.title) || "Shared map").slice(0, 120), "shared");
+    S.selected = pl.sel && S.byId[pl.sel] ? pl.sel : null;
+    if (typeof pl.y === "number") setYear(pl.y + 0.5);
+    renderDetail(); renderAll();
+    toast("A shared map, opened in this browser only. Export keeps a copy; your own saved tree is untouched.");
+    return true;
   }
 
   // ---------------------------------------------------------------- boot
@@ -2784,7 +2984,8 @@ window.LM_PRESETS = [{"key":"demo","label":"The Halloran family (fictional demo)
   try { if (matchMedia("(max-width: 860px)").matches) $("legend").open = false; } catch (e) { /* old browsers */ }
   layout();
   const saved = loadLocal();
-  const shared = parseHash(location.hash);
+  const sharedMap = share.isShared(location.hash);
+  const shared = sharedMap ? null : parseHash(location.hash);
   // A shared link to a preset opens that preset, even if this browser has its own tree saved.
   const sharedPreset = shared && shared.preset && PRESETS.find((x) => x.key === shared.preset);
   if (sharedPreset) loadTree(JSON.parse(JSON.stringify(sharedPreset.data)), sharedPreset.label, sharedPreset.key);
@@ -2793,6 +2994,7 @@ window.LM_PRESETS = [{"key":"demo","label":"The Halloran family (fictional demo)
   else loadTree({ meta: { title: "New tree" }, people: [] }, "New tree", "custom");
 
   if (shared) applyHash(location.hash);
+  if (sharedMap) openShared(location.hash);
 
   window.LineageMap = { state: S, setYear, loadTree, step, startStory, endStory, story: ST, viewHash, applyHash };
 })();
