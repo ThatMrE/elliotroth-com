@@ -276,6 +276,20 @@ def parse_date(s):
     return dt.date(parts[0], parts[1] if len(parts) > 1 else 1, parts[2] if len(parts) > 2 else 1)
 
 
+def book_when(b):
+    """When a book is from, in words. A book written long before it came out (allograft:
+    written 2015, published 2024) carries `written` as well, and says both."""
+    if b.get('written') and b['written'] != b['published']:
+        return f'written {long_date(b["written"])}, out {long_date(b["published"])}'
+    return long_date(b['published'])
+
+
+def book_year(b):
+    """The year a book hangs on in the mind map and the archive: the year it was written,
+    where that is known, so it sits with its own poems."""
+    return (b.get('written') or b['published'])[:4]
+
+
 def long_date(s):
     parts = s.split('-')
     if len(parts) == 1:
@@ -395,7 +409,7 @@ def piece_page(p, total, prev, nxt):
         buy = (f' <a href="{esc(b["buy"])}" rel="noopener" target="_blank">The whole book is on {esc(b.get("store", "sale"))}</a>.'
                if b.get('buy') else '')
         origin = (f'<aside class="er-origin">From <a href="/writing/#books">{esc(b["title"])}</a>, '
-                  f'a book of poems, {long_date(b["published"])}.{buy}</aside>')
+                  f'a book of poems, {book_when(b)}.{buy}</aside>')
     elif p.get('origin_url'):
         origin = (f'<aside class="er-origin">First published on <a href="{esc(p["origin_url"])}" rel="noopener" '
                   f'target="_blank">{esc(p.get("origin", "the web"))}</a>, {long_date(p["date"])}.</aside>')
@@ -514,7 +528,7 @@ def book_card(b, pieces, full=True):
     a book still being written has `status` and `site` instead. `full` adds the contents
     list (the /writing/ index); the homepage shelf leaves it out."""
     here = sorted([p for p in pieces if p.get('book') is b], key=lambda p: p['no'])
-    when = long_date(b['published']).lower() if b.get('published') else esc(b.get('status', 'in progress'))
+    when = book_when(b).lower() if b.get('published') else esc(b.get('status', 'in progress'))
     long_title = max(len(w) for w in b['title'].split()) > 9
     sub = f'<p class="er-book-sub">{esc(b["subtitle"])}</p>' if b.get('subtitle') else ''
     line = (f'<p class="er-book-line">{"<br/>".join(esc(l) for l in b["line"].split(chr(10)))}</p>'
@@ -687,12 +701,12 @@ def mind_page(pieces, elsewhere, books):
 
     shelves_used, classes_used = [], []
     for b in books:
-        y = b['published'][:4]
+        y = book_year(b)
         links.append(['k:' + b['key'], year(y)])
         links.append(['k:' + b['key'], 's:poetry'])
         years[y]['books'].append(b)
         nodes.append({'id': 'k:' + b['key'], 'k': 'book', 't': b['title'], 'u': b.get('buy', ''), 'x': True,
-                      'y': y, 's': 'book of poems, ' + long_date(b['published'])})
+                      'y': y, 's': 'book of poems, ' + book_when(b)})
     for e in numbered:
         y, hosted = e['date'][:4], 'slug' in e
         nid = f'p{e["no"]}'
