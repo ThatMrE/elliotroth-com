@@ -18,6 +18,13 @@
     "store": "Amazon"
   },
   {
+    "key": "aphelion",
+    "title": "Aphelion",
+    "subtitle": "The third book of poems.",
+    "kind": "poems",
+    "status": "in draft"
+  },
+  {
     "key": "the-endlings",
     "title": "The Endlings",
     "subtitle": "Aphrodite Awakes. Book one of a science fiction series.",
