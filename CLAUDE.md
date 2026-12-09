@@ -100,7 +100,9 @@ build. Never hand-edit the generated files — edit the source and rebuild.
   manuscripts stay out of the repo. Book facts (month, dedication, epigraph)
   come from the books' own front pages.
 - **Every book is a row in `books.json`**, poems or not. A book that is out
-  has `published` and `buy`; one still being written has `status`, `site` and
+  has `published` and `buy` (and `written` when it was written years before it
+  came out: allograft was written in Nov 2015 and published Oct 2024, and it
+  sits in 2015 on the mind map and in the archive, with its poems); one still being written has `status`, `site` and
   `cta` instead (and no `published`, so it stays off the mind map), plus an
   optional `subtitle` and `line`. The generator draws the cards twice: in full
   on `/writing/#books`, and without the contents lists on the homepage between

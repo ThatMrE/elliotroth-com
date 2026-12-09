@@ -204,7 +204,7 @@ def from_this_site():
             continue
         n = sum(1 for p in pieces if isinstance(p.get('book'), dict) and p['book']['key'] == b['key'])
         note = f'book of {b.get("kind", "poems")}' + (f' · {n} on the site' if n else '')
-        items.append(dict(kind='writing', year=b['published'][:4], title=b['title'], url='/writing/#books',
+        items.append(dict(kind='writing', year=bw.book_year(b), title=b['title'], url='/writing/#books',
                           note=note, src='site'))
     for p in pieces:
         if isinstance(p.get('book'), dict):
