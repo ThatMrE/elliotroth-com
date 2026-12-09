@@ -1070,7 +1070,7 @@ window.LM_PRESETS = [{"key":"demo","label":"The Halloran family (fictional demo)
     "french & german": [49.0, 6.0], "french and german": [49.0, 6.0], "germanic europe": [51.0, 10.0], "france": [46.6, 2.4],
     "scandinavian": [61.0, 13.0], "sweden & denmark": [57.5, 12.5], "norway": [61.5, 9.0], "finnish": [62.5, 26.0], "finland": [62.5, 26.0],
     "baltics": [56.0, 24.0], "eastern european": [52.0, 27.0], "eastern europe & russia": [54.0, 32.0], "russia": [55.75, 37.6],
-    "balkan": [43.5, 20.5], "greek & balkan": [40.5, 22.0], "greek and albanian": [40.5, 21.0], "italian": [42.5, 12.8], "italy": [42.5, 12.8],
+    "balkan": [43.5, 20.5], "greek & balkan": [40.5, 22.0], "greek and albanian": [40.5, 21.0], "albanian & macedonian": [41.3, 20.6], "dutch & northern german": [52.7, 7.3], "swedish": [62.0, 15.5], "swedish & danish": [59.0, 13.0], "italian": [42.5, 12.8], "italy": [42.5, 12.8],
     "northern italy": [45.3, 10.0], "southern italy": [40.0, 16.0], "sardinian": [40.1, 9.0], "spanish & portuguese": [40.0, -4.5],
     "spain": [40.0, -3.7], "portugal": [39.6, -8.0], "basque": [43.0, -2.6], "maltese": [35.9, 14.4], "cyprus": [35.1, 33.4],
     "western asian & north african": [33.0, 36.0], "arab, egyptian & levantine": [31.0, 35.0], "levant": [33.5, 36.0],
@@ -1094,6 +1094,9 @@ window.LM_PRESETS = [{"key":"demo","label":"The Halloran family (fictional demo)
   };
   const SUPER = new Set(["european", "sub-saharan african", "east asian & indigenous american", "western asian & north african",
     "central & south asian", "melanesian", "northwestern european", "southern european", "oceanian"]);
+  // 23andMe groupings that sit between a super-region and a population.
+  const GROUPS = new Set(["nordic", "western european", "eastern european", "french & german", "british & irish", "greek & balkan",
+    "italian", "spanish & portuguese", "sardinian", "arab, egyptian & levantine", "north african", "northern west asian", "broadly european"]);
 
   function regionFor(label) {
     const l = label.toLowerCase().replace(/\s+/g, " ").trim();
@@ -1231,16 +1234,33 @@ window.LM_PRESETS = [{"key":"demo","label":"The Halloran family (fictional demo)
       const rows = t.split(/\r?\n/).slice(1).map((l) => l.split(","));
       const hIdx = head.split(",").map((h) => h.trim());
       const ai = hIdx.indexOf("ancestry"), si = hIdx.findIndex((h) => h.startsWith("start")), ei = hIdx.findIndex((h) => h.startsWith("end"));
-      const sums = {};
-      let total = 0;
+      const ci = hIdx.indexOf("chromosome"), pi = hIdx.indexOf("copy");
+      // 23andMe lists every level of its region tree (European, then Nordic,
+      // then Swedish), each covering the same stretch of DNA. A label is a
+      // parent of another when every segment of the other lies inside one of
+      // its segments; only the most specific labels are kept, and the total
+      // is the top-level labels' length, so nothing is counted twice.
+      const segs = {};
       for (const r of rows) {
         if (r.length <= Math.max(ai, si, ei)) continue;
-        const len = Math.abs(parseFloat(r[ei]) - parseFloat(r[si]));
-        if (!isFinite(len)) continue;
-        sums[r[ai].trim()] = (sums[r[ai].trim()] || 0) + len;
-        total += len;
+        const a = parseFloat(r[si]), b = parseFloat(r[ei]);
+        if (!isFinite(a) || !isFinite(b)) continue;
+        const where = (ci >= 0 ? r[ci].trim() : "") + "|" + (pi >= 0 ? r[pi].trim() : "");
+        (segs[r[ai].trim()] = segs[r[ai].trim()] || []).push([where, Math.min(a, b), Math.max(a, b)]);
       }
-      for (const k in sums) out.composition.push({ label: k, pct: Math.round((sums[k] / total) * 1000) / 10 });
+      const len = (k) => segs[k].reduce((s, g) => s + g[2] - g[1], 0);
+      const inside = (child, parent) => child !== parent && len(child) <= len(parent) &&
+        segs[child].every((g) => segs[parent].some((h) => h[0] === g[0] && h[1] <= g[1] && g[2] <= h[2]));
+      const labels = Object.keys(segs);
+      // A parent with one child covers the same DNA as that child; then the
+      // broader name (a super-region or a known grouping) is the parent, and
+      // failing that, the label listed later in the file.
+      const rank = (k) => (SUPER.has(k.toLowerCase()) ? 3 : GROUPS.has(k.toLowerCase()) ? 2 : 1);
+      const under = (c, p) => inside(c, p) && (!inside(p, c) || rank(p) > rank(c) || (rank(p) === rank(c) && labels.indexOf(p) < labels.indexOf(c)));
+      const hasParent = (k) => labels.some((p) => under(k, p));
+      const hasChild = (k) => labels.some((c) => under(c, k));
+      const total = labels.filter((k) => !hasParent(k)).reduce((s, k) => s + len(k), 0);
+      if (total > 0) for (const k of labels) if (!hasChild(k)) out.composition.push({ label: k, pct: Math.round((len(k) / total) * 1000) / 10 });
     } else {
       const seen = new Set();
       for (const line of t.split(/\r?\n/)) {
