@@ -20,10 +20,13 @@
   },
   {
     "key": "aphelion",
-    "title": "Aphelion",
-    "subtitle": "The third book of poems.",
+    "title": "aphelion",
+    "subtitle": "52 poems. The third book of poems.",
     "kind": "poems",
-    "status": "in draft"
+    "status": "coming soon",
+    "line": "The collected trilogy, allograft · litany · aphelion, on Kickstarter.",
+    "list": "/writing/#writing-list",
+    "cta": "join the launch list"
   },
   {
     "key": "the-endlings",

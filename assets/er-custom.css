@@ -4062,6 +4062,105 @@ html:not(.er-js) .er-wave { display: none; }
 .er-section .er-book .er-label a { color: #8a0038; }
 .er-section .er-book .er-sub-links { margin: auto 0 0; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 
+/* ---- the launch list: a paper slip under the books. Netlify Forms,
+   form-name "writing-list". The band behind it is dark; the slip is paper. ---- */
+.er-books .er-list { grid-column: 1 / -1; }
+#writing-list { scroll-margin-top: 140px; } /* clears the fixed header on the jump from a book card */
+.er-list {
+  margin-top: 4px;
+  padding: 22px 24px 24px;
+  background: var(--er-paper);
+  color: #14100a;
+  box-shadow: 4px 4px 0 var(--er-hot);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.er-section .er-list-t {
+  margin: 4px 0 0;
+  font-family: var(--er-sans);
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #14100a;
+}
+
+.er-section .er-list-line {
+  margin: 8px 0 0;
+  max-width: 62ch;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: rgba(20, 16, 10, 0.82);
+}
+
+.er-list-form { margin-top: 16px; }
+.er-list-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.er-list-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.er-list-field { flex: 1 1 16rem; min-width: min(100%, 16rem); }
+
+.er-section .er-list-field label {
+  display: block;
+  margin: 0 0 6px;
+  font-family: var(--er-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c4004a;
+}
+
+.er-list-field input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  min-height: 48px;
+  padding: 12px 14px;
+  background: #fff;
+  color: #14100a;
+  border: 2px solid rgba(20, 16, 10, 0.55);
+  border-radius: 2px;
+  font-family: "Cabin", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-style: normal;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.er-list-field input:focus {
+  outline: 2px solid #c4004a;
+  outline-offset: 2px;
+  border-color: #c4004a;
+}
+
+.er-list-form .er-btn { cursor: pointer; min-height: 48px; }
+.er-list-form .er-btn:disabled { opacity: 0.6; cursor: progress; }
+
+.er-list-status {
+  margin: 14px 0 0;
+  font-weight: 700;
+  color: #14100a;
+}
+
+.er-list-status[hidden] { display: none; }
+.er-list-status--err { color: #c4004a; }
+.er-list-status:focus { outline: 2px solid #c4004a; outline-offset: 3px; }
+.er-list-form--sent .er-list-row { display: none; }
+.er-list-form--sent .er-list-status { margin-top: 16px; font-size: 1.15rem; }
+
+@media (max-width: 520px) {
+  .er-list { padding: 18px 16px 20px; }
+  .er-list-form .er-btn { flex: 1 1 100%; }
+}
+
 /* ---- the poem randomizer: a third card, dealt by er-show.js ---- */
 .er-cut { grid-column: 1 / -1; }
 html:not(.er-js) .er-cut { display: none; }

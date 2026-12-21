@@ -154,7 +154,7 @@
   if (!stamped) {
     doc.addEventListener('pointerdown', function stamp(e) {
       if (e.button) return;
-      if (e.target.closest && e.target.closest('.er-sound, input, textarea, select')) return;
+      if (e.target.closest && e.target.closest('.er-sound, input, textarea, select, form')) return;
       var m = doc.createElement('span');
       m.className = 'er-stamp-mark';
       m.setAttribute('aria-hidden', 'true');
