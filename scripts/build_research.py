@@ -115,10 +115,8 @@ def shell(title, desc, path, body, script=''):
     """A page in the site shell, with Research as the current nav item."""
     h = bw.page(title, desc, path, body, script=script)
     h = h.replace(' aria-current="page"', '')
-    h = h.replace('<a data-animation-role="header-element" href="/research/">',
-                  '<a aria-current="page" data-animation-role="header-element" href="/research/">')
-    h = h.replace('<a href="/research/">\n<div class="header-menu-nav-item-content">',
-                  '<a aria-current="page" href="/research/">\n<div class="header-menu-nav-item-content">')
+    h = h.replace('<a href="/research/">Research</a>',
+                  '<a aria-current="page" href="/research/">Research</a>', 1)
     return h.replace('<article class="sections er-zine" id="sections">', '<article class="sections er-lab" id="sections">')
 
 

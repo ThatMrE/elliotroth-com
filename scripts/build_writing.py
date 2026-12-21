@@ -352,12 +352,17 @@ def page(title, desc, path, body, kind='website', extra_head='', script='', body
     for attr in ('property="og:url"', 'itemprop="url"', 'name="twitter:url"'):
         h = re.sub(r'<meta content="[^"]*" ' + re.escape(attr) + '/>', f'<meta content="{url}" {attr}/>', h)
     h = re.sub(r'<meta content="[^"]*" property="og:type"/>', f'<meta content="{kind}" property="og:type"/>', h)
-    h = re.sub(r'<meta content="[^"]*" name="description"/>', f'<meta content="{esc(desc)}" name="description"/>', h)
+    for attr in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
+        h = re.sub(r'<meta content="[^"]*" ' + re.escape(attr) + '/>',
+                   f'<meta content="{esc(desc)}" {attr}/>', h)
+    h = re.sub(r'<link href="[^"]*" rel="canonical"/>', f'<link href="{url}" rel="canonical"/>', h, count=1)
     h = h.replace('<link href="/assets/er-custom.css" rel="stylesheet"/>',
                   '<link href="/assets/er-custom.css" rel="stylesheet"/>\n'
-                  f'<link href="{url}" rel="canonical"/>\n'
                   f'<link href="{SITE}/writing/feed.xml" rel="alternate" title="Elliot Roth: writing" type="application/rss+xml"/>'
                   + extra_head, 1)
+    if path.startswith('/writing'):
+        h = h.replace('<a href="/writing/">Writing</a>',
+                      '<a aria-current="page" href="/writing/">Writing</a>', 1)
     if body_class:
         h = h.replace('<body class="', f'<body class="{body_class} ', 1)
     main = (f'<main class="container" id="page" role="main">\n<article class="sections er-zine" id="sections">\n'
