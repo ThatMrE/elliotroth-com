@@ -530,8 +530,9 @@ def desk_section(desk):
 
 def book_card(b, pieces, full=True):
     """One card on the merch table. A book that is out has `published` and usually `buy`;
-    a book still being written has `status` and `site` instead. `full` adds the contents
-    list (the /writing/ index); the homepage shelf leaves it out."""
+    a book still being written has `status` and `site` instead. `list` is an on-site
+    signup, same tab. `full` adds the contents list (the /writing/ index); the homepage
+    shelf leaves it out."""
     here = sorted([p for p in pieces if p.get('book') is b], key=lambda p: p['no'])
     when = book_when(b).lower() if b.get('published') else esc(b.get('status', 'in progress'))
     long_title = max(len(w) for w in b['title'].split()) > 9
@@ -552,6 +553,10 @@ def book_card(b, pieces, full=True):
                    f'{esc(b.get("store", "sale").lower())} &#8599;</a>')
     if b.get('site'):
         out.append(f'<a href="{esc(b["site"])}" rel="noopener" target="_blank">{esc(b.get("cta", "see the book"))} &#8599;</a>')
+    if b.get('list'):
+        # cta labels the external site when there is one; the on-site list gets its own words
+        label = 'join the list' if b.get('site') else b.get('cta', 'join the list')
+        out.append(f'<a href="{esc(b["list"])}">{esc(label)}</a>')
     links_out = f'<p class="er-sub-links">{"".join(out)}</p>' if out else ''
     return f"""<article class="er-book">
 <p class="er-label"><span>{esc(b.get('kind', 'book'))}</span><span>{when}</span></p>
@@ -579,10 +584,69 @@ def books_heading(books):
     return f'{count}. {w(out).capitalize()} out, {w(n - out)} on the way.'
 
 
+# The launch list sits under the books on /writing/ only. Netlify Forms,
+# form-name "writing-list", same honeypot and fetch-submit as /contact/ and
+# /feedback/. Without JS the form posts and Netlify serves its confirmation page.
+LIST_FORM = '''<div class="er-list" id="writing-list">
+<p class="er-label"><span>the list</span><span>book news</span></p>
+<h3 class="er-list-t" id="writing-list-title">Hear when it opens.</h3>
+<p class="er-list-line">One email for aphelion and the trilogy. I write when the Kickstarter opens.</p>
+<form class="er-list-form" id="writing-list-form" name="writing-list" method="POST" action="/writing/" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="writing-list-title">
+<input type="hidden" name="form-name" value="writing-list"/>
+<div class="er-list-hp" aria-hidden="true">
+<label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"/></label>
+</div>
+<div class="er-list-row">
+<div class="er-list-field">
+<label for="writing-list-email">Email</label>
+<input id="writing-list-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required=""/>
+</div>
+<button class="er-btn" type="submit">Put me on the list</button>
+</div>
+<p class="er-list-status" id="writing-list-status" role="status" aria-live="polite" hidden=""></p>
+</form>
+</div>
+<script>
+/* Send without leaving the page. Without JS the form posts normally and
+   Netlify serves its own confirmation page. */
+(function () {
+  var form = document.getElementById('writing-list-form');
+  if (!form || !window.fetch || !window.FormData || !window.URLSearchParams) return;
+  var status = document.getElementById('writing-list-status');
+  var button = form.querySelector('button[type="submit"]');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    button.disabled = true;
+    status.hidden = false;
+    status.className = 'er-list-status';
+    status.textContent = 'Sending\\u2026';
+    fetch('/writing/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(form)).toString()
+    }).then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      form.reset();
+      form.classList.add('er-list-form--sent');
+      status.className = 'er-list-status er-list-status--ok';
+      status.textContent = 'You are on the list. I will write when it opens.';
+      status.tabIndex = -1;
+      status.focus();
+    })['catch'](function () {
+      status.className = 'er-list-status er-list-status--err';
+      status.textContent = 'That didn\\u2019t send. Try again in a minute.';
+      button.disabled = false;
+    });
+  });
+})();
+</script>'''
+
+
 def books_section(books, pieces):
     if not books:
         return ''
     cards = [book_card(b, pieces) for b in books]
+    cards.append(LIST_FORM)  # under the books, before the cut-up
     # the poem randomizer: er-show.js deals a cut-up from these lines (see "the cut-up" there)
     verse = [{'no': p['no'], 't': p['title'], 'u': f'/writing/{p["slug"]}/', 'lines': p['verse']}
              for p in sorted(pieces, key=lambda p: p['no']) if p['shelf'] == 'poetry']
