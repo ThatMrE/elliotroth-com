@@ -6,11 +6,11 @@ status: written up
 year: 2026
 line: I reran the main claimed signs of life in Venus's clouds on their own public data. None holds up. Four real puzzles stay open, and none of them needs life.
 readouts: claims rerun = 5 | survive as detections = 0 | open questions = 10 | data = public archives only
-links: Walk through the clouds > https://venus-cloud-evidence.netlify.app/ | The ten open questions > https://venus-cloud-evidence.netlify.app/#open | Findings summary > https://github.com/ThatMrE/venus-upper-atmo/blob/main/reports/Findings%20summary.md | Short review > https://github.com/ThatMrE/venus-upper-atmo/blob/main/reports/Venus%20cloud%20biosignatures%20and%20life%20detection.md | Test rules, written before I looked > https://github.com/ThatMrE/venus-upper-atmo/blob/main/organics_lines/PREREGISTRATION.md | The code and data > https://github.com/ThatMrE/venus-upper-atmo
+links: Walk through the clouds > https://venus-cloud-evidence.netlify.app/ | The ten open questions > https://venus-cloud-evidence.netlify.app/#open | Findings summary > https://github.com/ThatMrE/venus-upper-atmo/blob/main/reports/Findings%20summary.md | Short review > https://github.com/ThatMrE/venus-upper-atmo/blob/main/reports/Venus%20cloud%20biosignatures%20and%20life%20detection.md | Test rules, written before I looked > https://github.com/ThatMrE/venus-upper-atmo/blob/main/organics_lines/PREREGISTRATION.md | The code and data > https://github.com/ThatMrE/venus-upper-atmo | Preprint source > https://github.com/ThatMrE/venus-upper-atmo/blob/main/reports/Venus%20clouds%20preprint.md
 paper_title: Venus's clouds show anomalies, not life: a reanalysis of public data
-paper_url: https://github.com/ThatMrE/venus-upper-atmo/blob/main/reports/Venus%20clouds%20preprint.md
+paper_url: https://venus-cloud-evidence.netlify.app/venus_clouds_preprint.pdf
 paper_kind: preprint in draft
-paper_note: Draft in the project's GitHub repository. Not peer reviewed. Put together with AI help; every number traces to a script in the repo.
+paper_note: PDF, 79 pages. Not peer reviewed. Put together with AI help; every number traces to a script in the repo.
 ---
 
 ## What it is
