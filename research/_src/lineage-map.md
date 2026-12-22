@@ -18,6 +18,7 @@ Everyone who made you moved at some point. A famine, a war, a job, a ship out of
 - **History plays alongside.** 76 events, from the first people out of Africa to the Irish famine and the Space Race. Each one names the relatives who were alive and nearby.
 - **Story mode walks the line.** Oldest ancestor first, it flies to each person, plays their years and tells their life from their records.
 - **The whole family, underneath.** Scroll past the map and everyone is laid out by generation, parents above children. Pick someone and their ancestors and descendants light up, there and on the map. Move the timeline and the tree shows who was alive that year.
+- **Readable without colour.** The map and tree use the colour-blind-safe palettes from [Iris](https://github.com/JLSteenwyk/iris), checked in grayscale and in simulated red, green and blue colour blindness. Line weight, dashes and stripe width carry every distinction too, so no one has to tell gold from navy.
 - **Share your own map.** Press Share and you get a link to your family, not mine. Whoever opens it sees your people move, at the year you picked.
 
 ## What stays private
