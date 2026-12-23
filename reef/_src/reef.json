@@ -4,7 +4,7 @@
     "1. Elliot's own groupings: a research category (`research`) or a group on the websites page (`sites`).",
     "2. Words in the item's title or note (`match`, regular expressions, case ignored). Order in this file decides ties.",
     "3. What kind of thing it is (`kinds`): the fallback, so nothing is left in open water.",
-    "`form` is the coral's shape (branch, fan, brain, table, tube). `colour` is its body (acid or hot; never paper, a white coral reads as a bleached one), `tip` its growing edge (acid, hot, paper).",
+    "`form` is the coral's shape (branch, fan, brain, table, tube). `colour` is its body (seafoam, coral, lilac or gold; never sand, a pale coral reads as a bleached one), `tip` its growing edge (any of the five).",
     "Move a thing by editing the rules, then run scripts/build_reef.py. The build prints what landed where."
   ],
   "exclude_site_groups": ["Personal"],
@@ -13,8 +13,8 @@
       "key": "off-world",
       "label": "Off-world",
       "form": "table",
-      "colour": "hot",
-      "tip": "acid",
+      "colour": "lilac",
+      "tip": "sand",
       "research": ["off-world"],
       "match": ["space", "\\bmoon\\b", "analog astronaut", "\\bnasa\\b", "terraform"]
     },
@@ -22,16 +22,16 @@
       "key": "algae",
       "label": "Algae",
       "form": "branch",
-      "colour": "acid",
-      "tip": "paper",
+      "colour": "seafoam",
+      "tip": "sand",
       "match": ["algae", "\\bspira\\b", "spirulina", "photobioreactor"]
     },
     {
       "key": "community",
       "label": "Community, labs & open science",
       "form": "brain",
-      "colour": "hot",
-      "tip": "paper",
+      "colour": "coral",
+      "tip": "sand",
       "sites": ["Community, labs & open science"],
       "match": [
         "biopunk",
@@ -48,8 +48,8 @@
       "key": "n-of-1",
       "label": "N of 1",
       "form": "brain",
-      "colour": "acid",
-      "tip": "hot",
+      "colour": "gold",
+      "tip": "coral",
       "research": ["n-of-1"],
       "match": ["longevity", "transhuman"]
     },
@@ -57,8 +57,8 @@
       "key": "ventures",
       "label": "Ventures, funds & day jobs",
       "form": "tube",
-      "colour": "acid",
-      "tip": "hot",
+      "colour": "seafoam",
+      "tip": "gold",
       "sites": ["Ventures, products & funds"],
       "match": [
         "accelerator",
@@ -76,8 +76,8 @@
       "key": "bench",
       "label": "Builds & experiments",
       "form": "branch",
-      "colour": "hot",
-      "tip": "acid",
+      "colour": "coral",
+      "tip": "gold",
       "research": ["molecules", "proposals"],
       "kinds": ["build", "experiment"]
     },
@@ -85,8 +85,8 @@
       "key": "tools",
       "label": "Maps, tools & research",
       "form": "fan",
-      "colour": "acid",
-      "tip": "hot",
+      "colour": "lilac",
+      "tip": "seafoam",
       "research": ["commons", "instruments"],
       "sites": ["Maps, tools & research"]
     },
@@ -94,8 +94,8 @@
       "key": "stages",
       "label": "Stages & classrooms",
       "form": "fan",
-      "colour": "hot",
-      "tip": "paper",
+      "colour": "coral",
+      "tip": "sand",
       "match": ["tedx"],
       "kinds": ["talk", "teaching"]
     },
@@ -103,24 +103,24 @@
       "key": "writing",
       "label": "Writing",
       "form": "tube",
-      "colour": "hot",
-      "tip": "acid",
+      "colour": "lilac",
+      "tip": "sand",
       "kinds": ["writing"]
     },
     {
       "key": "receipts",
       "label": "Press & prizes",
       "form": "table",
-      "colour": "acid",
-      "tip": "paper",
+      "colour": "gold",
+      "tip": "sand",
       "kinds": ["press", "prize"]
     },
     {
       "key": "culture",
       "label": "Events, games & culture",
       "form": "tube",
-      "colour": "hot",
-      "tip": "paper",
+      "colour": "seafoam",
+      "tip": "coral",
       "sites": ["Events, games & culture"]
     }
   ]

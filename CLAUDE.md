@@ -207,9 +207,22 @@ archive's items, so rebuild it after the archive and it grows with the work.
 - **three.js** is vendored as `assets/vendor/three-0.170.0.module.min.js`
   (licence beside it), the last release that ships one minified file. It loads
   on this page only. Never from a CDN.
-- **Colour.** Coral bodies are acid or hot, never paper: a white coral reads
-  as a bleached one. The water is the one place the site steps off black, a
-  cold blue toward the surface, because black water does not read as water.
+- **Colour.** The reef is the one page that steps off the flyer's palette, at
+  Elliot's call: calm beneath the waves. Its own five colours are seafoam
+  `#86cdbb`, coral `#ee9480`, sand `#f1e4c6`, lilac `#b0a3e0` and gold
+  `#e6c676`, on deep teal water. They are set once each in `er-reef.css`
+  (`--reef-*`), `er-reef.js` (`C`) and `build_reef.py` (`COLOURS`). A coral's
+  body is never sand: a pale coral reads as a bleached one. The site header
+  is recoloured on this page only, by `body:has(.er-reefpage)` overriding the
+  variables it reads; the shared frame is not touched. Acid and magenta do
+  not come back here, and the reef's colours do not go anywhere else.
+- **On a phone** (narrow, or short like a phone on its side) a card is a
+  caption: coral, name, tally and one button that unfolds its list. The list
+  is open in the markup and the script folds it, so it is all there without
+  scripts. A tap on a coral in the water swims to it, and a tap anywhere
+  scatters the fish as a pointer does. Nothing is under 12px or 24px tall.
+  The pause button is fixed to the window, outside the canvas's stacking
+  context, so no card can bury it.
 - **Motion.** The water runs longer than five seconds, so it has a pause
   button (WCAG 2.2.2). Under `prefers-reduced-motion` it starts paused and the
   camera cuts instead of gliding. A machine that cannot keep up gets a smaller

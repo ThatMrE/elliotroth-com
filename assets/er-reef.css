@@ -2,17 +2,30 @@
    Without scripts this is a dark page of cards, one per coral. With them,
    assets/er-reef.js adds .is-live and the water is drawn behind the cards. */
 
-.er-reefpage { background: #03070b; }
+.er-reefpage { background: #071c25; }
 
 .er-reef {
-  --reef-acid: #f2ff3d;
-  --reef-hot: #ff2d6f;
-  --reef-paper: #f5f2e8;
+  /* The reef's own palette, calmer than the flyer's acid and magenta. */
+  --reef-seafoam: #86cdbb;
+  --reef-coral: #ee9480;
+  --reef-sand: #f1e4c6;
+  --reef-lilac: #b0a3e0;
+  --reef-gold: #e6c676;
+  --reef-ink: #06202a;
   --reef-muted: rgba(255, 255, 255, 0.78);
   position: relative;
   color: #fff;
-  background: linear-gradient(#071421, #03070b 38%, #010305);
+  background: linear-gradient(#0e3440, #091f29 40%, #06161d);
 }
+
+/* The site header, on this page only, in the reef's colours: it reads its
+   own from these variables, so nothing in the shared frame changes. */
+body:has(.er-reefpage) .er-top {
+  --er-acid: #86cdbb;
+  --er-hot: #ee9480;
+  --er-ink: #06161d;
+}
+body:has(.er-reefpage) .er-menu[open] > .er-nav { background: #06161d; }
 
 .er-reef-stage { display: none; }
 /* The water starts under the site's sticky header, never behind it (the
@@ -46,20 +59,23 @@
   pointer-events: auto;
   max-width: 760px;
   padding: 22px 22px 20px;
-  background: rgba(3, 7, 11, 0.84);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-left: 4px solid var(--reef-hot);
+  background: rgba(6, 24, 32, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-left: 4px solid var(--reef-coral);
 }
-.er-reef.is-live .er-reef-card { width: 100%; min-width: 0; max-width: 430px; }
-.er-reef.is-live .er-reef-card--intro { max-width: 600px; }
+.er-reef.is-live .er-reef-card { width: 100%; min-width: 0; max-width: min(430px, 50vw); }
+.er-reef.is-live .er-reef-card--intro { max-width: min(600px, 56vw); }
 .er-reef-card .er-eyebrow { margin-top: 0; }
 
 .er-reef-intro { padding: clamp(40px, 9vh, 110px) 0 28px; }
 .er-reef.is-live .er-reef-intro { min-height: 100vh; min-height: 100svh; }
 /* The shell's headings take their colour from the band they sit in; the reef is no band. */
 .er-reef .er-h2 { color: #fff; }
-.er-reef .er-h2 .er-acid { color: var(--reef-acid); }
-.er-reef .er-h2 .er-hot { color: var(--reef-hot); }
+.er-reef .er-h2 .er-reef-a { color: var(--reef-seafoam); }
+.er-reef .er-h2 .er-reef-b { color: var(--reef-coral); }
+/* The shell's stickers and counts, in the reef's colours. */
+.er-reef .er-eyebrow { color: var(--reef-ink); background: var(--reef-seafoam); }
+.er-reef .er-zine-count b { color: var(--reef-seafoam); }
 .er-reef-intro .er-h2 { margin-bottom: 14px; }
 .er-reef-intro .er-lede { color: var(--reef-muted); }
 .er-reef-intro .er-zine-count { display: flex; flex-wrap: wrap; gap: 6px 22px; }
@@ -84,10 +100,10 @@
   border: 1px solid rgba(255, 255, 255, 0.34);
 }
 .er-reef-nav a:hover,
-.er-reef-nav a:focus-visible { color: #000; background: var(--reef-acid); border-color: var(--reef-acid); }
-.er-reef-nav .er-pill-year { font-family: var(--er-mono, ui-monospace, Menlo, Consolas, monospace); font-size: 11px; color: var(--reef-muted); }
+.er-reef-nav a:focus-visible { color: var(--reef-ink); background: var(--reef-seafoam); border-color: var(--reef-seafoam); }
+.er-reef-nav .er-pill-year { font-family: var(--er-mono, ui-monospace, Menlo, Consolas, monospace); font-size: 12px; color: var(--reef-muted); }
 .er-reef-nav a:hover .er-pill-year,
-.er-reef-nav a:focus-visible .er-pill-year { color: #000; }
+.er-reef-nav a:focus-visible .er-pill-year { color: var(--reef-ink); }
 .er-reef-key { margin: 22px 0 8px; }
 
 .er-reef-legend,
@@ -132,7 +148,7 @@
   line-height: 1.4;
   color: var(--reef-muted);
 }
-.er-reef-count b { color: var(--reef-acid); }
+.er-reef-count b { color: var(--reef-seafoam); }
 
 .er-reef-list { display: grid; gap: 9px; }
 .er-reef-list li {
@@ -146,15 +162,15 @@
 .er-reef-t a {
   color: #fff;
   text-decoration: underline;
-  text-decoration-color: var(--reef-hot);
+  text-decoration-color: var(--reef-coral);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
 .er-reef-t a:hover,
-.er-reef-t a:focus-visible { color: var(--reef-acid); }
+.er-reef-t a:focus-visible { color: var(--reef-seafoam); }
 .er-reef-t b { font-weight: 600; }
 .er-reef-list li.is-lit .er-reef-t a,
-.er-reef-list li.is-lit .er-reef-t b { color: var(--reef-acid); }
+.er-reef-list li.is-lit .er-reef-t b { color: var(--reef-seafoam); }
 .er-reef-meta {
   margin-left: 8px;
   font-family: var(--er-mono, ui-monospace, Menlo, Consolas, monospace);
@@ -165,6 +181,7 @@
   color: var(--reef-muted);
 }
 
+.er-reef-things > summary { display: none; }
 .er-reef-more { margin-top: 12px; }
 .er-reef-more summary {
   display: inline-block;
@@ -173,9 +190,9 @@
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #000;
-  background: var(--reef-acid);
-  box-shadow: 3px 3px 0 var(--reef-hot);
+  color: var(--reef-ink);
+  background: var(--reef-sand);
+  box-shadow: 3px 3px 0 var(--reef-coral);
   cursor: pointer;
   list-style: none;
 }
@@ -195,11 +212,11 @@
   min-height: 90svh;
 }
 .er-reef-note { margin: 0; line-height: 1.5; color: var(--reef-muted); }
-.er-reef-note a { color: #fff; text-decoration-color: var(--reef-hot); text-underline-offset: 3px; }
+.er-reef-note a { display: inline-block; padding: 3px 0; color: #fff; text-decoration-color: var(--reef-coral); text-underline-offset: 3px; }
 
 /* A fish, as a swatch: body colour, then a stripe for the striped species. */
 .er-reef-fish {
-  --a: var(--reef-acid);
+  --a: var(--reef-gold);
   --b: var(--a);
   flex: none;
   display: inline-block;
@@ -209,14 +226,14 @@
   background: linear-gradient(90deg, var(--a) 0 34%, var(--b) 34% 50%, var(--a) 50%);
   clip-path: polygon(0 50%, 22% 8%, 60% 0, 78% 36%, 100% 4%, 100% 96%, 78% 64%, 60% 100%, 22% 92%);
 }
-.er-reef-fish--experiment { --b: var(--reef-hot); }
-.er-reef-fish--role { --a: var(--reef-paper); width: 28px; height: 13px; }
-.er-reef-fish--stage { --a: var(--reef-hot); height: 15px; }
-.er-reef-fish--prize { --a: var(--reef-hot); --b: var(--reef-acid); }
-.er-reef-fish--press { --a: var(--reef-paper); --b: var(--reef-hot); width: 18px; }
-.er-reef-fish--writing { --a: var(--reef-paper); --b: var(--reef-acid); width: 27px; height: 9px; }
-.er-reef-fish--site { --b: var(--reef-paper); width: 15px; height: 9px; }
-.er-reef-fish--community { --a: var(--reef-hot); --b: var(--reef-paper); }
+.er-reef-fish--experiment { --b: var(--reef-coral); }
+.er-reef-fish--role { --a: var(--reef-sand); width: 28px; height: 13px; }
+.er-reef-fish--stage { --a: var(--reef-coral); height: 15px; }
+.er-reef-fish--prize { --a: var(--reef-coral); --b: var(--reef-gold); }
+.er-reef-fish--press { --a: var(--reef-sand); --b: var(--reef-coral); width: 18px; }
+.er-reef-fish--writing { --a: var(--reef-sand); --b: var(--reef-seafoam); width: 27px; height: 9px; }
+.er-reef-fish--site { --a: var(--reef-seafoam); --b: var(--reef-sand); width: 15px; height: 9px; }
+.er-reef-fish--community { --a: var(--reef-lilac); --b: var(--reef-sand); }
 
 /* Drawn over the water by the script: a name on each coral, and the pause. */
 .er-reef-tag {
@@ -231,37 +248,75 @@
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-  color: #000;
-  background: var(--reef-acid);
-  box-shadow: 2px 2px 0 var(--reef-hot);
+  color: var(--reef-ink);
+  background: var(--reef-seafoam);
   will-change: transform, opacity;
 }
 .er-reef-tag:hover { background: #fff; }
 .er-reef-pause {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  padding: 8px 12px;
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 5;
+  padding: 9px 12px;
   font-family: var(--er-mono, ui-monospace, Menlo, Consolas, monospace);
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #fff;
-  background: rgba(3, 7, 11, 0.84);
+  background: rgba(6, 24, 32, 0.94);
   border: 1px solid rgba(255, 255, 255, 0.6);
   cursor: pointer;
 }
 .er-reef-pause:hover,
-.er-reef-pause:focus-visible { color: #000; background: var(--reef-acid); border-color: var(--reef-acid); }
+.er-reef-pause:focus-visible { color: var(--reef-ink); background: var(--reef-seafoam); border-color: var(--reef-seafoam); }
 
-@media (max-width: 760px) {
+/* A phone, upright or on its side: fingers, not a pointer. The card is a
+   caption and its list is one tap away, nothing is smaller than 12px, and an
+   opened list grows the card instead of scrolling inside it. */
+@media (max-width: 760px), (max-height: 520px) {
+  .er-reef .er-eyebrow { font-size: 12px; }
+  .er-reef-things > summary,
+  .er-reef-more summary {
+    display: inline-block;
+    padding: 12px 14px;
+    font-family: var(--er-mono, ui-monospace, Menlo, Consolas, monospace);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--reef-ink);
+    background: var(--reef-sand);
+    box-shadow: 3px 3px 0 var(--reef-coral);
+    cursor: pointer;
+    list-style: none;
+  }
+  .er-reef-things > summary::-webkit-details-marker { display: none; }
+  .er-reef-things > summary::after { content: " +"; }
+  .er-reef-things[open] > summary::after { content: " \2013"; }
+  .er-reef-things[open] > summary { margin-bottom: 16px; }
+  .er-reef-count { margin-bottom: 12px; }
+  .er-reef-list { gap: 10px; }
+  .er-reef-t a { display: inline-block; padding: 6px 0; }
+  .er-reef-meta { font-size: 12px; }
+  .er-reef-nav a { padding: 10px 12px; }
+  .er-reef.is-live .er-reef-more[open] .er-reef-list { max-height: none; overflow: visible; padding-right: 0; }
+  /* top right, under the header: on a phone the cards rest at the foot of the window */
+  .er-reef-pause { top: calc(var(--reef-top, 0px) + 10px); right: 10px; bottom: auto; padding: 12px; }
+}
+
+/* Upright: the card spans the window and rides at the foot of its stretch of water. */
+@media (max-width: 559px), (max-width: 760px) and (min-height: 521px) {
   .er-reef.is-live .er-reef-card,
   .er-reef.is-live .er-reef-card--intro { max-width: none; }
   .er-reef.is-live .er-reef-topic {
     align-items: flex-end;
-    min-height: 155vh;
-    min-height: 155svh;
+    min-height: 135vh;
+    min-height: 135svh;
   }
-  .er-reef.is-live .er-reef-more[open] .er-reef-list { max-height: 34vh; }
-  .er-reef-pause { top: 12px; right: 12px; bottom: auto; }
+}
+
+/* On its side: the card stays beside the water, and starts at the top of it. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .er-reef.is-live .er-reef-topic { align-items: flex-start; padding-top: 16px; }
+  .er-reef-intro { padding-top: 16px; }
 }

@@ -29,22 +29,22 @@ ROOT = bw.ROOT
 CFG = os.path.join(ROOT, 'reef', '_src', 'reef.json')
 esc = bw.esc
 FORMS = ('branch', 'fan', 'brain', 'table', 'tube')
-COLOURS = ('acid', 'hot', 'paper')
-BODIES = ('acid', 'hot')  # a white coral reads as a bleached one
+COLOURS = ('seafoam', 'coral', 'sand', 'lilac', 'gold')  # the reef's own calm palette
+BODIES = ('seafoam', 'coral', 'lilac', 'gold')  # a pale coral reads as a bleached one
 SHOWN = 6  # things listed before the fold of a coral's card
 
 # One species per object on the archive's bench: body colour, stripe colour
 # (or none), length and height relative to the plainest fish.
 SPECIES = {
-    'build': ('acid', '', 1.0, 1.0),
-    'experiment': ('acid', 'hot', 0.9, 0.8),
-    'role': ('paper', '', 1.5, 1.15),
-    'stage': ('hot', '', 1.0, 1.5),
-    'prize': ('hot', 'acid', 1.1, 1.0),
-    'press': ('paper', 'hot', 0.8, 0.9),
-    'writing': ('paper', 'acid', 1.25, 0.7),
-    'site': ('acid', 'paper', 0.65, 0.9),
-    'community': ('hot', 'paper', 0.9, 1.1),
+    'build': ('gold', '', 1.0, 1.0),
+    'experiment': ('gold', 'coral', 0.9, 0.8),
+    'role': ('sand', '', 1.5, 1.15),
+    'stage': ('coral', '', 1.0, 1.5),
+    'prize': ('coral', 'gold', 1.1, 1.0),
+    'press': ('sand', 'coral', 0.8, 0.9),
+    'writing': ('sand', 'seafoam', 1.25, 0.7),
+    'site': ('seafoam', 'sand', 0.65, 0.9),
+    'community': ('lilac', 'sand', 0.9, 1.1),
 }
 
 
@@ -162,7 +162,9 @@ def page(topics, reef):
             f'<p class="er-eyebrow">Coral {ti + 1:02d} of {len(topics):02d}</p>'
             f'<h2 class="er-reef-h">{esc(t["label"])}</h2>'
             f'<p class="er-reef-count"><b>{len(things)}</b> fish: {tally(things)}</p>'
-            f'<ul class="er-reef-list">{"".join(rows)}</ul>{more}</div>\n</section>')
+            # open, so the list is there without scripts; on a phone the script folds it to a caption
+            f'<details class="er-reef-things" open><summary>The {len(things)} things</summary>'
+            f'<ul class="er-reef-list">{"".join(rows)}</ul>{more}</details></div>\n</section>')
     nav = ''.join(f'<li><a href="#{esc(t["key"])}"><b>{esc(t["label"])}</b> '
                   f'<span class="er-pill-year">{len(reef[t["key"]])}</span></a></li>' for t in topics)
     legend = ''.join(f'<li><span aria-hidden="true" class="er-reef-fish er-reef-fish--{s}"></span>'
@@ -179,13 +181,12 @@ def page(topics, reef):
     body = f'''<section class="er-reef" id="reef">
 <div class="er-reef-stage">
 <canvas aria-hidden="true" class="er-reef-canvas"></canvas>
-<button aria-pressed="false" class="er-reef-pause" hidden type="button">Pause the water</button>
 </div>
 <div class="er-reef-flow">
 <header class="er-reef-intro">
 <div class="er-reef-card er-reef-card--intro">
 <p class="er-eyebrow">The reef</p>
-<h1 class="er-h2">Everything I do, <span class="er-acid">grown into</span> <span class="er-hot">one reef.</span></h1>
+<h1 class="er-h2">Everything I do, <span class="er-reef-a">grown into</span> <span class="er-reef-b">one reef.</span></h1>
 <p class="er-lede">Each coral is a subject. Each fish is one thing I built, wrote, said or won, and it lives on the coral it belongs to. Scroll to swim.</p>
 <p class="er-zine-count"><span><b>{total}</b> fish</span><span><b>{len(topics)}</b> corals</span><span><b>{sum(1 for s in species if counts[s])}</b> species</span></p>
 <nav aria-label="Corals"><ul class="er-reef-nav">{nav}</ul></nav>
@@ -201,6 +202,7 @@ def page(topics, reef):
 </div>
 </footer>
 </div>
+<button aria-pressed="false" class="er-reef-pause" hidden type="button">Pause the water</button>
 <script id="er-reef-data" type="application/json">{blob}</script>
 </section>'''
     desc = (f'Everything Elliot Roth does, sorted by subject and grown into one coral reef: '

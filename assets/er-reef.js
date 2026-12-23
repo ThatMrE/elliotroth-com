@@ -46,8 +46,10 @@ async function start() {
   root.classList.add('is-live');
 
   /* ------------------------------------------------------------- palette */
-  const C = { acid: [0.949, 1.0, 0.239], hot: [1.0, 0.176, 0.435], paper: [0.961, 0.949, 0.91] };
-  const WATER = [0.012, 0.03, 0.05];
+  // A calm palette, the reef's own: the site's acid and magenta stay on the flyer.
+  const C = { seafoam: [0.525, 0.804, 0.733], coral: [0.933, 0.58, 0.502], sand: [0.945, 0.894, 0.776],
+    lilac: [0.69, 0.639, 0.878], gold: [0.902, 0.776, 0.463] };
+  const WATER = [0.035, 0.105, 0.14];
   const vec = a => new V3(a[0], a[1], a[2]);
   renderer.setClearColor(new THREE.Color().setRGB(WATER[0], WATER[1], WATER[2], THREE.SRGBColorSpace), 1);
 
@@ -95,7 +97,7 @@ async function start() {
         gl_Position = projectionMatrix * viewMatrix * vec4(position + cameraPosition, 1.0); }`,
       fragmentShader: `uniform vec3 uFog; varying vec3 vD; void main() {
         float up = smoothstep(-0.05, 0.75, normalize(vD).y);
-        gl_FragColor = vec4(mix(uFog, vec3(0.03, 0.15, 0.22), up * up), 1.0); }`,
+        gl_FragColor = vec4(mix(uFog, vec3(0.13, 0.36, 0.43), up * up), 1.0); }`,
     }));
     dome.renderOrder = -10; dome.frustumCulled = false;
     scene.add(dome);
@@ -118,9 +120,9 @@ async function start() {
         float grain(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
           return mix(mix(hash2(i), hash2(i + vec2(1.0, 0.0)), f.x), mix(hash2(i + vec2(0.0, 1.0)), hash2(i + vec2(1.0, 1.0)), f.x), f.y); }
         void main() {
-          vec3 sand = vec3(0.045, 0.06, 0.068) * (0.7 + 0.34 * grain(vW.xz * 1.9) + 0.2 * grain(vW.xz * 7.3));
+          vec3 sand = vec3(0.105, 0.15, 0.165) * (0.74 + 0.3 * grain(vW.xz * 1.9) + 0.16 * grain(vW.xz * 7.3));
           float c = caustic(vW.xz * 0.55, uTime);
-          gl_FragColor = vec4(fogged(sand + c * vec3(0.5, 0.58, 0.46) * 0.6, vW), 1.0);
+          gl_FragColor = vec4(fogged(sand + c * vec3(0.42, 0.6, 0.6) * 0.5, vW), 1.0);
         }`,
     })));
   }
@@ -135,7 +137,7 @@ async function start() {
         gl_Position = projectionMatrix * viewMatrix * w; }`,
       fragmentShader: GLSL + `varying vec3 vW; void main() {
         float c = caustic(vW.xz * 0.16, uTime * 0.8);
-        vec3 col = vec3(0.03, 0.075, 0.1) + c * vec3(0.62, 0.74, 0.68);
+        vec3 col = vec3(0.1, 0.27, 0.33) + c * vec3(0.55, 0.72, 0.72);
         float d = length(vW - cameraPosition);
         gl_FragColor = vec4(mix(col, uFog, 1.0 - exp(-0.00042 * d * d)), 1.0); }`,
     }));
@@ -152,7 +154,7 @@ async function start() {
         fragmentShader: `uniform float uTime; uniform float uPhase; varying vec2 vUv; void main() {
           float across = 1.0 - abs(vUv.x - 0.5) * 2.0;
           float a = across * across * smoothstep(0.0, 0.35, vUv.y) * (0.085 + 0.05 * sin(uTime * 0.45 + uPhase));
-          gl_FragColor = vec4(vec3(0.7, 0.86, 0.72) * a, 1.0); }`,
+          gl_FragColor = vec4(vec3(0.62, 0.86, 0.86) * a, 1.0); }`,
       });
       const a = r() * 6.28, d = 4 + r() * 20, w = 2.5 + r() * 4;
       for (let k = 0; k < 2; k++) {
@@ -348,7 +350,7 @@ async function start() {
     void main() {
       vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
       float t = clamp(vTip, 0.0, 1.0);
-      vec3 deep = uBase * vec3(0.2, 0.16, 0.3) + vec3(0.012, 0.0, 0.03);
+      vec3 deep = uBase * vec3(0.34, 0.36, 0.46) + vec3(0.0, 0.02, 0.04);
       vec3 col = mix(deep, uBase, smoothstep(0.0, 0.66, t));
       col = mix(col, uTip, smoothstep(0.78, 1.0, t) * 0.85);
       if (uGroove > 0.0) {
@@ -360,7 +362,7 @@ async function start() {
       }
       if (uRock > 0.5) { // bare rock, and the pink crust that settles on it first
         float crust = smoothstep(0.5, 0.75, noise3(vO * 1.6 + 7.0));
-        col = mix(vec3(0.05, 0.062, 0.07) * (0.7 + 0.6 * noise3(vO * 5.0)), vec3(0.33, 0.07, 0.17), crust * 0.6);
+        col = mix(vec3(0.1, 0.135, 0.15) * (0.7 + 0.6 * noise3(vO * 5.0)), vec3(0.42, 0.27, 0.36), crust * 0.55);
       }
       vec3 view = normalize(cameraPosition - vW);
       float light = 0.16 + 0.62 * clamp(n.y * 0.55 + 0.5, 0.0, 1.0) + 0.3 * pow(clamp(dot(n, normalize(view + vec3(0.0, 1.2, 0.0))), 0.0, 1.0), 2.0);
@@ -368,7 +370,7 @@ async function start() {
       col = col * light + col * c * 0.6 + uTip * pow(t, 7.0) * 0.2 * (1.0 - uRock);
       col += uBase * pow(1.0 - clamp(dot(n, view), 0.0, 1.0), 3.0) * 0.16 * (1.0 - uRock);
       col *= 1.0 + uLit * 0.28;
-      if (vTip < 0.0) col = vec3(0.008, 0.014, 0.02);
+      if (vTip < 0.0) col = vec3(0.03, 0.07, 0.09);
       gl_FragColor = vec4(fogged(col, vW), 1.0);
     }`;
 
@@ -414,7 +416,7 @@ async function start() {
           w.x += sin(uTime * 0.9 + w.x * 0.7 + w.z * 0.5) * 0.24 * s; w.z += cos(uTime * 0.7 + w.x * 0.4) * 0.17 * s;
           vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
       fragmentShader: GLSL + `varying vec3 vW; varying float vH; void main() {
-        vec3 col = mix(vec3(0.015, 0.06, 0.045), vec3(0.3, 0.42, 0.1), vH * vH);
+        vec3 col = mix(vec3(0.03, 0.12, 0.11), vec3(0.3, 0.55, 0.42), vH * vH);
         col += col * caustic(vW.xz * 0.55, uTime) * 0.8;
         gl_FragColor = vec4(fogged(col, vW), 1.0); }`,
     }), N);
@@ -510,7 +512,7 @@ async function start() {
           p.y += sin(uTime * 1.5 - s * 0.9 + p.x * 0.5) * s * 0.24 + (1.0 - min(s, 1.0)) * 0.12;
           vY = p.y; vec4 w = modelMatrix * vec4(p, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
       fragmentShader: GLSL + `varying vec3 vW; varying float vY; void main() {
-        vec3 col = gl_FrontFacing ? vec3(0.1, 0.13, 0.15) : vec3(0.72, 0.72, 0.68);
+        vec3 col = gl_FrontFacing ? vec3(0.2, 0.29, 0.33) : vec3(0.82, 0.84, 0.8);
         col += caustic(vW.xz * 0.5, uTime) * 0.12;
         gl_FragColor = vec4(fogged(col, vW), 1.0); }`,
     }));
@@ -532,7 +534,7 @@ async function start() {
     }
     const geo = b.geometry(), r = rng('jelly'), out = [];
     for (let i = 0; i < 7; i++) {
-      const tint = i % 3 === 0 ? C.acid : i % 3 === 1 ? C.hot : C.paper;
+      const tint = i % 3 === 0 ? C.lilac : i % 3 === 1 ? C.sand : C.seafoam;
       const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({
         uniforms: shared({ uCol: { value: vec(tint) }, uPh: { value: r() * 6.28 } }),
         transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
@@ -573,6 +575,9 @@ async function start() {
   const pointer = { on: false, x: 0, y: 0, o: new V3(), d: new V3(0, 0, -1) };
   const caster = new THREE.Raycaster(), tmp = new V3(), tmp2 = new V3();
 
+  // Is the card beside the water (a desk, a tablet, a phone on its side) or over it (a phone upright)?
+  // The same test as the stylesheet's.
+  const beside = () => W > 760 || (W >= 560 && window.innerHeight <= 520);
   function resize() {
     W = stage.clientWidth || 1; H = stage.clientHeight || 1;
     renderer.setPixelRatio(pr); renderer.setSize(W, H, false);
@@ -595,7 +600,7 @@ async function start() {
     if (now !== active) { active = now; aim(); }
   }
   function aim() {
-    const wide = W > 760;
+    const wide = beside();
     if (active < 0) {
       if (active === -2) { wantPos.set(-6, 13.5, 27); wantLook.set(0, 4.5, 0); }
       else { wantPos.set(wide ? -13 : 0, wide ? 9 : 13, wide ? 38 : 46); wantLook.set(wide ? -13 : 0, wide ? 2.5 : 6, 0); }
@@ -694,6 +699,18 @@ async function start() {
       j.m.rotation.set(Math.sin(t * 0.3 + j.ph) * 0.2, 0, Math.cos(t * 0.26 + j.ph) * 0.2);
     }
   }
+  function pickAt(x, y) { // which coral is under this point of the water, if any
+    let found = -1, near = Infinity;
+    reef.forEach((c, i) => {
+      tmp.set(c.x, c.y + c.tall * 0.5, c.z).project(camera);
+      if (tmp.z >= 1 || tmp.z <= -1) return;
+      const d = camPos.distanceTo(tmp2.set(c.x, c.y + c.tall * 0.5, c.z));
+      const cx = (tmp.x * 0.5 + 0.5) * W, cy = (-tmp.y * 0.5 + 0.5) * H;
+      const reach = Math.max(c.tall * 0.55, c.wide) * (H / (2 * Math.tan(camera.fov * Math.PI / 360))) / Math.max(d, 1);
+      if (Math.hypot(x - cx, y - cy) < reach && d < near) { near = d; found = i; }
+    });
+    return found;
+  }
   const cards = [...root.querySelectorAll('.er-reef-card')];
   function tags() {
     let found = -1;
@@ -707,21 +724,15 @@ async function start() {
       const d = camPos.distanceTo(tmp2.set(c.x, c.y + c.tall * 0.5, c.z)), front = tmp.z < 1 && tmp.z > -1;
       const raw = (tmp.x * 0.5 + 0.5) * W, sy = (-tmp.y * 0.5 + 0.5) * H, half = c.tagW / 2 + 8;
       const sx = clamp(raw, half, W - half); // a tag stays whole at the edge of the window
-      const show = front && i !== active && (W > 760 || active < 0) && raw > -40 && raw < W + 40 && sy > 40 && sy < H - 20
+      const show = front && i !== active && (beside() || active < 0) && raw > -40 && raw < W + 40 && sy > 40 && sy < H - 20
         && !covered.some(k => sx > k[0] && sx < k[1] && sy > k[2] && sy < k[3]);
       c.tag.style.opacity = show ? String(clamp(1.15 - (d - 14) / 26, 0, 1)) : '0';
       c.tag.style.pointerEvents = show ? 'auto' : 'none';
       c.tag.style.transform = `translate(${Math.round(sx)}px,${Math.round(sy)}px) translate(-50%,-100%)`;
-      if (pointer.on && front) { // is the pointer on this coral?
-        tmp.set(c.x, c.y + c.tall * 0.5, c.z).project(camera);
-        const cx = (tmp.x * 0.5 + 0.5) * W, cy = (-tmp.y * 0.5 + 0.5) * H;
-        const reach = Math.max(c.tall * 0.55, c.wide) * (H / (2 * Math.tan(camera.fov * Math.PI / 360))) / Math.max(d, 1);
-        if (Math.hypot(pointer.x - cx, pointer.y - cy) < reach && (found < 0 || d < reef[found].dist)) found = i;
-      }
-      c.dist = d;
       const want = Math.max(c.want || 0, i === hover ? 1 : 0);
       if (Math.abs(c.lit.value - want) > 0.005) { c.lit.value += (want - c.lit.value) * 0.12; dirty = true; }
     });
+    if (pointer.on) found = pickAt(pointer.x, pointer.y);
     if (found !== hover) { hover = found; root.classList.toggle('is-hover', hover >= 0); dirty = true; }
   }
 
@@ -765,7 +776,7 @@ async function start() {
     if (should && !running) { running = true; last = performance.now(); dirty = true; requestAnimationFrame(frame); }
     else if (!should) running = false;
   }
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; run(); }).observe(stage);
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; pauseBtn.hidden = !visible; run(); }).observe(stage);
   document.addEventListener('visibilitychange', run);
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); running = false; });
   canvas.addEventListener('webglcontextrestored', () => { resize(); run(); });
@@ -776,24 +787,36 @@ async function start() {
     pauseBtn.textContent = on ? 'Pause the water' : 'Play the water';
     pauseBtn.setAttribute('aria-pressed', String(!on));
   }
-  pauseBtn.hidden = false;
   pauseBtn.addEventListener('click', () => setPlaying(!playing));
   still.addEventListener('change', () => setPlaying(!still.matches));
 
-  const go = i => {
-    const card = sections[i].querySelector('.er-reef-card');
-    card.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' });
+  const go = (i, instant) => {
+    const card = sections[i].querySelector('.er-reef-card'), cb = card.getBoundingClientRect(), sb = stage.getBoundingClientRect();
+    // centred in the water, or from its top edge when it is taller than the water
+    const to = cb.height > sb.height - 24 ? cb.top - sb.top - 12 : cb.top + cb.height / 2 - (sb.top + sb.height / 2);
+    window.scrollBy({ top: to, behavior: instant || still.matches ? 'auto' : 'smooth' });
     history.replaceState(null, '', '#' + reef[i].t.key);
   };
   stage.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return; // a finger moving is a scroll, not a pointer
     const b = stage.getBoundingClientRect();
-    pointer.on = e.pointerType !== 'touch'; pointer.x = e.clientX - b.left; pointer.y = e.clientY - b.top; dirty = true;
+    pointer.on = true; pointer.x = e.clientX - b.left; pointer.y = e.clientY - b.top; dirty = true;
   });
   stage.addEventListener('pointerleave', () => { pointer.on = false; dirty = true; });
+  // A finger has no hover: a tap is a moment of pointer, long enough for the fish to scatter.
+  let lift = 0;
+  stage.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch') return;
+    const b = stage.getBoundingClientRect();
+    pointer.on = true; pointer.x = e.clientX - b.left; pointer.y = e.clientY - b.top; dirty = true;
+    clearTimeout(lift); lift = setTimeout(() => { pointer.on = false; dirty = true; }, 700);
+  });
   stage.addEventListener('click', e => {
     const tag = e.target.closest('.er-reef-tag');
-    if (tag) { e.preventDefault(); go(reef.findIndex(c => c.tag === tag)); }
-    else if (e.target === canvas && hover >= 0) go(hover);
+    if (tag) { e.preventDefault(); go(reef.findIndex(c => c.tag === tag)); return; }
+    if (e.target !== canvas) return;
+    const b = stage.getBoundingClientRect(), at = pickAt(e.clientX - b.left, e.clientY - b.top);
+    if (at >= 0 && at !== active) go(at);
   });
   // A coral's name in the list at the top swims to its card, centred.
   root.querySelectorAll('.er-reef-nav a').forEach(a => a.addEventListener('click', e => {
@@ -811,6 +834,8 @@ async function start() {
   };
   ['pointerover', 'pointerout', 'focusin', 'focusout'].forEach(t => root.addEventListener(t, light));
 
+  // On a phone a card is a caption: its list folds away until it is asked for.
+  if (window.matchMedia('(max-width: 760px), (max-height: 520px)').matches) root.querySelectorAll('.er-reef-things').forEach(d => { d.open = false; });
   // Let the shoal find its places before anyone looks, so a paused reef is not a clump.
   setPlaying(playing);
   time = 5; drift(time);
@@ -819,7 +844,7 @@ async function start() {
   locate(); aim(); camPos.copy(wantPos); camLook.copy(wantLook);
   if (location.hash.length > 1) {
     const at = sections.findIndex(s => s.id === decodeURIComponent(location.hash.slice(1)));
-    if (at >= 0) sections[at].querySelector('.er-reef-card').scrollIntoView({ block: 'center' });
+    if (at >= 0) go(at, true);
   }
   run();
 }
