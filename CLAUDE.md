@@ -230,8 +230,8 @@ python3 -m http.server 8899
 ```
 
 Then, across `/index.html`, `/archive/`, `/mind/`, `/portfolio/`, `/portfolio/websites/`,
-`/contact/`, `/feedback/`, `/404.html`, `/research/` and every `/research/<slug>/`,
-`/writing/` and every `/writing/<slug>/`:
+`/contact/`, `/feedback/`, `/press/`, `/404.html`, `/research/` and every
+`/research/<slug>/`, `/writing/` and every `/writing/<slug>/`:
 
 - no horizontal page scroll at 1280, 768, 390 and 360
   (`document.documentElement.scrollWidth <= window.innerWidth`)
