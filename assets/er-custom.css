@@ -1461,41 +1461,6 @@ button.button {
 
 .er-section > .er-wrap { position: relative; z-index: 1; }
 
-/* ---- the ticker ---- */
-.er-ticker {
-  overflow: hidden;
-  background: var(--er-acid);
-  color: #0b0b0b;
-  border-block: 2px solid #0b0b0b;
-  padding: 9px 0;
-}
-
-.er-ticker-track {
-  display: flex;
-  gap: 0;
-  width: max-content;
-  animation: er-roll 38s linear infinite;
-}
-
-.er-ticker span {
-  font-family: var(--er-mono);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.8rem;
-  padding-inline: 18px;
-  white-space: nowrap;
-}
-
-@keyframes er-roll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .er-ticker-track { animation: none; }
-}
-
 /* ---- stickers slapped on the hero ---- */
 .er-sticker {
   display: inline-block;
@@ -2347,163 +2312,6 @@ body:has(.er-hero-band) #header.light { background-color: #0b0b0b !important; }
   border: 0;
 }
 
-/* ---- doors: the ticket stub tears across the top ---- */
-.er-stub {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 0;
-  background: #000;
-  padding: 0 20px 20px;
-  overflow: hidden;
-}
-
-.er-stub-keep,
-.er-stub-main {
-  background: var(--er-paper);
-  color: #0b0b0b;
-  font-family: var(--er-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  line-height: 1;
-  padding: 11px 16px;
-  white-space: nowrap;
-}
-
-/* the keep: a half-punched edge on its outside end */
-.er-stub-keep {
-  border-right: 2px dashed #0b0b0b;
-  -webkit-mask-image: radial-gradient(circle at 0 50%, transparent 5px, #000 5.5px);
-  mask-image: radial-gradient(circle at 0 50%, transparent 5px, #000 5.5px);
-  padding-left: 20px;
-}
-
-.er-stub-main {
-  display: flex;
-  flex-wrap: wrap;
-  transform-origin: left center;
-  animation: er-tear 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) both;
-  -webkit-mask-image: radial-gradient(circle at 100% 50%, transparent 5px, #000 5.5px);
-  mask-image: radial-gradient(circle at 100% 50%, transparent 5px, #000 5.5px);
-  padding-right: 20px;
-}
-
-.er-stub-main span + span::before {
-  content: "\00b7";
-  padding-inline: 9px;
-  opacity: 0.5;
-}
-
-@keyframes er-tear {
-  from { transform: translateX(-4px) rotate(0deg); }
-  to { transform: translateX(10px) rotate(0.6deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .er-stub-main { animation: none; transform: translateX(10px) rotate(0.6deg); }
-}
-
-/* ---- the setlist, taped to the stage ---- */
-.er-setlist {
-  background: #000;
-  padding: 26px max(6vw, 20px) 30px;
-  display: flex;
-  justify-content: center;
-}
-
-.er-setlist ol {
-  position: relative;
-  list-style: none;
-  counter-reset: er-song;
-  margin: 0;
-  padding: 14px 28px 12px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px 22px;
-  background: var(--er-paper);
-  color: #0b0b0b;
-  transform: rotate(-0.6deg);
-  box-shadow: 4px 4px 0 rgba(255, 45, 111, 0.45);
-}
-
-/* two strips of gaffer tape holding the paper down */
-.er-setlist ol::before,
-.er-setlist ol::after {
-  content: "";
-  position: absolute;
-  top: -11px;
-  width: 64px;
-  height: 22px;
-  background: #0b0b0b;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
-}
-
-.er-setlist ol::before { left: 18px; transform: rotate(-9deg); }
-.er-setlist ol::after { right: 22px; transform: rotate(7deg); }
-
-.er-setlist li {
-  counter-increment: er-song;
-  font-family: var(--er-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  line-height: 1.6;
-}
-
-.er-setlist li::before {
-  content: counter(er-song, decimal-leading-zero) " ";
-  color: #c4004a;
-  margin-right: 2px;
-}
-
-.er-setlist a {
-  color: #0b0b0b;
-  text-decoration: none;
-  border-bottom: 2px solid transparent;
-}
-
-.er-setlist a:hover,
-.er-setlist a:focus-visible {
-  border-bottom-color: #c4004a;
-  outline: none;
-}
-
-.er-setlist a:focus-visible { outline: 2px solid #c4004a; outline-offset: 2px; }
-
-/* the retired song: still on the sheet, crossed out in pen */
-.er-setlist-cut { color: #66615a; }
-.er-setlist-cut::before { color: #66615a; }
-.er-setlist-cut > span:first-child { text-decoration: line-through 3px #c4004a; }
-
-/* ---- the stat row is an amp stack ---- */
-.er-section .er-stats { gap: 14px; }
-
-.er-stat {
-  position: relative;
-  padding: 16px 14px 20px;
-  background: rgba(0, 0, 0, 0.5);
-  border-top: 6px solid #0b0b0b;
-  box-shadow: inset 0 2px 0 var(--er-acid);
-}
-
-/* the speaker grille along the foot of each head */
-.er-stat::after {
-  content: "";
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 6px;
-  height: 8px;
-  pointer-events: none;
-  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 2px, transparent 2px 5px);
-}
-
 /* ---- the coaching tickets become price tags on string ---- */
 .er-ticket { padding-top: 38px; }
 .er-section .er-ticket-kind { position: relative; }
@@ -2538,9 +2346,8 @@ body:has(.er-hero-band) #header.light { background-color: #0b0b0b !important; }
 .er-ticket--pick .er-ticket-kind::before { border-color: var(--er-acid); }
 .er-ticket--pick::after { border-left-color: var(--er-acid); }
 
-/* ---- press pills become cassette labels ---- */
-.er-pills--tape a {
-  position: relative;
+/* ---- press pills are printed paper labels ---- */
+.er-pills--press a {
   border-radius: 0;
   border: 2px solid var(--er-paper);
   background: var(--er-paper);
@@ -2551,149 +2358,56 @@ body:has(.er-hero-band) #header.light { background-color: #0b0b0b !important; }
   text-transform: uppercase;
   letter-spacing: 0.1em;
   line-height: 1.2;
-  padding: 11px 50px 11px 36px;
+  padding: 11px 16px;
 }
 
-/* the A-side mark */
-.er-pills--tape a::before {
-  content: "A";
-  position: absolute;
-  left: 9px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 0.6rem;
-  line-height: 1;
-  padding: 2px 4px;
-  border: 1.5px solid #0b0b0b;
-}
+.er-pills--press a:hover { background: var(--er-acid); border-color: var(--er-acid); color: #0b0b0b; }
 
-/* two spindle holes */
-.er-pills--tape a::after {
-  content: "";
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  width: 30px;
-  height: 14px;
-  transform: translateY(-50%);
-  background: radial-gradient(circle, transparent 3px, #0b0b0b 3.5px 5px, transparent 5.5px) 0 0 / 15px 14px repeat-x;
-}
+/* ---- prizes are cards with one clipped corner ---- */
+.er-pills--prizes { gap: 16px 14px; }
 
-.er-pills--tape a:hover { background: var(--er-acid); border-color: var(--er-acid); color: #0b0b0b; }
-
-/* ---- awards hang from a lanyard as laminates ---- */
-.er-pills--laminate {
-  position: relative;
-  padding-top: 30px;
-  gap: 16px 14px;
-}
-
-/* the lanyard */
-.er-pills--laminate::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 9px;
-  border-top: 2px dashed var(--er-hot);
-}
-
-.er-pills--laminate li { position: relative; }
-
-/* the clip between the lanyard and the card */
-.er-pills--laminate li::before {
-  content: "";
-  position: absolute;
-  left: 22px;
-  top: -21px;
-  height: 21px;
-  border-left: 2px solid var(--er-hot);
-}
-
-.er-pills--laminate a {
-  position: relative;
+.er-pills--prizes a {
   display: block;
   border-radius: 0;
   border: 2px solid var(--er-paper);
   background: rgba(255, 255, 255, 0.04);
-  padding: 24px 16px 11px;
+  padding: 12px 16px 11px;
   clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
 }
 
-.er-pills--laminate a::before {
-  content: "Backstage";
-  position: absolute;
-  top: 6px;
-  left: 16px;
-  font-family: var(--er-mono);
-  font-size: 0.56rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--er-acid);
-}
-
-.er-pills--laminate a:hover { border-color: var(--er-acid); background: rgba(242, 255, 61, 0.07); }
-
-/* ---- a strip of gaffer tape, for holding anything down ---- */
-.er-tape {
-  position: absolute;
-  width: 64px;
-  height: 22px;
-  background: #0b0b0b;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
-  pointer-events: none;
-}
+.er-pills--prizes a:hover { border-color: var(--er-acid); background: rgba(242, 255, 61, 0.07); }
 
 @media (max-width: 600px) {
-  .er-stub { padding-bottom: 14px; }
-  .er-stub-keep, .er-stub-main { font-size: 0.62rem; padding-block: 9px; }
-  .er-setlist { padding-block: 22px 24px; }
-  .er-setlist ol { padding: 12px 18px 10px; gap: 4px 14px; }
-  .er-setlist li { font-size: 0.68rem; }
-  .er-pills--laminate { gap: 16px 10px; }
+  .er-pills--prizes { gap: 16px 10px; }
 }
 
-/* the heads need their numerals on one line */
-.er-section .er-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr)); }
+/* the stat row keeps its numerals on one line */
 .er-stat b { white-space: nowrap; font-size: clamp(1.4rem, 2.3vw, 2rem); }
 
-/* on newsprint the labels are printed in black: a black cassette label
-   with paper type, a laminate with a black edge and a white face */
-.er-section--light .er-pills--tape a {
+/* on newsprint the labels are printed in black: a black press label
+   with paper type, a prize card with a black edge and a white face */
+.er-section--light .er-pills--press a {
   background: #0b0b0b;
   border-color: #0b0b0b;
   color: var(--er-paper);
 }
 
-.er-section--light .er-pills--tape a::before { border-color: var(--er-paper); }
+.er-section--light .er-pills--press a:hover { background: #c4004a; border-color: #c4004a; color: #fff; }
 
-.er-section--light .er-pills--tape a::after {
-  background: radial-gradient(circle, transparent 3px, var(--er-paper) 3.5px 5px, transparent 5.5px) 0 0 / 15px 14px repeat-x;
-}
-
-.er-section--light .er-pills--tape a:hover { background: #c4004a; border-color: #c4004a; color: #fff; }
-
-.er-section--light .er-pills--laminate::before { border-top-color: #c4004a; }
-.er-section--light .er-pills--laminate li::before { border-left-color: #c4004a; }
-
-.er-section--light .er-pills--laminate a {
+.er-section--light .er-pills--prizes a {
   border-color: #0b0b0b;
   background: #ffffff;
 }
 
-.er-section--light .er-pills--laminate a::before { color: #c4004a; }
-.er-section--light .er-pills--laminate a:hover { border-color: #c4004a; background: #ffffff; }
+.er-section--light .er-pills--prizes a:hover { border-color: #c4004a; background: #ffffff; }
 
 /* =========================================================
-   SHOW LAYER — PR 2: doors and the sound toggle.
-   Everything in this block is gated on .er-js (set by er-show.js)
-   or on a class that only the script adds, so with scripts off the
-   page is exactly the flyer plus the props.
+   THE SOUND TOGGLE.
+   er-show.js adds it, and only on a page that has an instrument:
+   the writing index, a poem, the mind map and the archive.
    ========================================================= */
 
-/* ---- the sound toggle: a stamp on the corner of the amp ---- */
+/* ---- the sound toggle: a stamp in the corner of the window ---- */
 .er-sound {
   position: fixed;
   right: 16px;
@@ -2732,70 +2446,7 @@ body:has(.er-hero-band) #header.light { background-color: #0b0b0b !important; }
 .er-sound:hover { transform: rotate(-2deg) translate(1px, 1px); box-shadow: 2px 2px 0 var(--er-hot); }
 .er-sound:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-/* ---- the hand stamp left where you first clicked ---- */
-.er-stamp-mark {
-  position: absolute;
-  z-index: 9;
-  pointer-events: none;
-  font-family: var(--er-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--er-acid);
-  border: 3px double var(--er-acid);
-  border-radius: 50%;
-  padding: 16px 12px;
-  opacity: 0.82;
-  transform: translate(-50%, -50%) rotate(var(--er-tilt, -4deg));
-  animation: er-stamp 0.18s ease-out both;
-}
-
-@keyframes er-stamp {
-  from { transform: translate(-50%, -50%) rotate(var(--er-tilt, -4deg)) scale(1.7); opacity: 0; }
-  to { transform: translate(-50%, -50%) rotate(var(--er-tilt, -4deg)) scale(1); opacity: 0.82; }
-}
-
-/* ---- sound check: the ticker says "testing" before it says anything ---- */
-.er-ticker { position: relative; }
-
-.er-ticker--check::before {
-  content: "testing \2026 one two \2026 one two";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--er-acid);
-  color: #0b0b0b;
-  font-family: var(--er-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  animation: er-check 1.9s linear both;
-}
-
-@keyframes er-check {
-  0%, 78% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-/* ---- the amp heads arrive one at a time, bottom to top ---- */
-.er-js .er-stats .er-stat {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
-}
-
-.er-js .er-stats .er-stat--in { opacity: 1; transform: none; }
-
 @media (prefers-reduced-motion: reduce) {
-  .er-js .er-stats .er-stat { opacity: 1; transform: none; transition: none; }
-  .er-stamp-mark { animation: none; }
-  .er-ticker--check::before { display: none; }
   .er-sound:hover { transform: rotate(-2deg); }
 }
 
@@ -2804,325 +2455,10 @@ body:has(.er-hero-band) #header.light { background-color: #0b0b0b !important; }
 }
 
 /* =========================================================
-   SHOW LAYER — PR 3: the pit.
-   A band of ideas as physical objects. Without the script, or under
-   reduced motion, it is a still, deliberate pile laid out by flexbox;
-   with it, er-show.js takes the stickers absolute and runs them.
+   ASIDES — one short line in the magenta mono, set above or below
+   a block.
    ========================================================= */
 
-.er-pit-band { padding-bottom: 0; }
-.er-pit-band .er-head { margin-bottom: 26px; }
-
-.er-pit {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  align-items: center;
-  min-height: 520px;
-  overflow: hidden;
-  touch-action: pan-y;
-  border-top: 2px dashed rgba(255, 255, 255, 0.2);
-  background:
-    radial-gradient(circle at 28% 74%, rgba(255, 255, 255, 0.06) 0 110px, transparent 111px),
-    radial-gradient(circle at 73% 28%, rgba(255, 255, 255, 0.05) 0 88px, transparent 89px),
-    radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1.4px) 0 0 / 3px 3px;
-}
-
-/* the still pile: flexbox, every sticker at its own tilt */
-.er-pit-floor {
-  list-style: none;
-  margin: 0;
-  padding: 26px 20px;
-  box-sizing: border-box;
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  justify-content: center;
-  gap: 12px 16px;
-}
-
-.er-pit-floor li { margin: 0; transform: rotate(var(--er-tilt, -3deg)); }
-.er-pit-floor li:nth-child(2n) { --er-tilt: 4deg; }
-.er-pit-floor li:nth-child(3n) { --er-tilt: -7deg; }
-.er-pit-floor li:nth-child(5n + 2) { --er-tilt: 7deg; }
-.er-pit-floor li:nth-child(7n + 4) { --er-tilt: -1deg; }
-
-.er-idea {
-  position: relative;
-  display: inline-block;
-  font-family: var(--er-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  padding: 11px 15px;
-  color: #0b0b0b !important;
-  background: var(--er-acid);
-  text-decoration: none !important;
-  box-shadow: 4px 4px 0 var(--er-hot);
-  transition: filter 0.12s ease;
-}
-
-.er-idea[data-c="hot"] { background: var(--er-hot); box-shadow: 4px 4px 0 var(--er-acid); }
-
-/* a paper scrap with a torn edge: no shadow, the clip would eat it */
-.er-idea[data-c="paper"] {
-  background: var(--er-paper);
-  box-shadow: none;
-  padding: 13px 17px;
-  clip-path: polygon(0 5%, 7% 0, 16% 7%, 29% 0, 41% 6%, 55% 0, 68% 7%, 81% 1%, 92% 6%, 100% 0, 100% 95%, 93% 100%, 82% 94%, 69% 100%, 57% 93%, 44% 100%, 30% 94%, 17% 100%, 7% 93%, 0 100%);
-}
-
-.er-idea[data-size="s"] { font-size: 0.68rem; padding: 9px 12px; }
-.er-idea[data-size="l"] { font-size: 0.98rem; padding: 13px 19px; }
-.er-idea[data-c="paper"][data-size="s"] { padding: 11px 14px; }
-.er-idea[data-c="paper"][data-size="l"] { padding: 15px 21px; }
-
-.er-idea:hover { filter: brightness(1.08); }
-.er-idea:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-
-/* the back of the sticker: one line of proof, shown on a stage dive */
-.er-section .er-idea-front { display: inline; }
-
-.er-section .er-idea-back {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 10px;
-  background: #0b0b0b;
-  color: var(--er-paper);
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
-  text-align: center;
-  white-space: normal;
-  line-height: 1.2;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.er-idea--dive { animation: er-dive 1.6s ease both; }
-.er-idea--dive .er-idea-back { animation: er-dive-back 1.6s ease both; }
-
-@keyframes er-dive {
-  0%, 100% { transform: none; }
-  35%, 70% { transform: translateY(-22px) scale(1.1); }
-}
-
-@keyframes er-dive-back {
-  0%, 22% { opacity: 0; }
-  40%, 82% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-/* the one that's being crowd-surfed rides above the rest */
-.er-pit--live .er-idea--surf { filter: brightness(1.1); }
-
-/* live: the band locks to its height and the script owns every position */
-.er-pit--live { display: block; height: 520px; }
-.er-pit--live .er-pit-floor { display: block; padding: 0; height: 100%; }
-
-.er-pit--live .er-pit-floor li {
-  position: absolute;
-  left: 0;
-  top: 0;
-  transform: none;
-  will-change: transform;
-}
-
-/* the lost shoe: the one thing in the pit that doesn't move */
-.er-pit-shoe {
-  position: absolute;
-  right: 18px;
-  bottom: 12px;
-  z-index: 2;
-  color: var(--er-paper);
-  opacity: 0.72;
-  font-size: 30px;
-  line-height: 0;
-  transform: rotate(-24deg);
-}
-
-.er-pit-shoe:hover,
-.er-pit-shoe:focus-visible { opacity: 1; outline-offset: 4px; }
-
-@media (max-width: 900px) {
-  .er-pit { min-height: 460px; }
-  .er-pit--live { height: 460px; }
-}
-
-@media (max-width: 600px) {
-  .er-pit { min-height: 500px; }
-  .er-pit--live { height: 500px; }
-  .er-pit-floor { padding: 18px 12px; gap: 9px 10px; }
-  .er-idea { font-size: 0.66rem; padding: 9px 11px; }
-  .er-idea[data-size="s"] { font-size: 0.58rem; padding: 7px 9px; }
-  .er-idea[data-size="l"] { font-size: 0.76rem; padding: 10px 13px; }
-  .er-idea[data-c="paper"] { padding: 11px 13px; }
-  .er-idea[data-c="paper"][data-size="s"] { padding: 9px 11px; }
-  .er-idea[data-c="paper"][data-size="l"] { padding: 12px 15px; }
-  .er-pit-shoe { font-size: 24px; right: 12px; bottom: 10px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .er-idea--dive, .er-idea--dive .er-idea-back { animation: none; }
-}
-
-/* =========================================================
-   SHOW LAYER — PR 4: the strum.
-   Six strings between the headline set and the crowd. Still, they
-   are a ruled divider; with the script, dragging across them plucks,
-   and pushing too hard feeds back. Hidden from assistive tech: it
-   does nothing a keyboard user needs.
-   ========================================================= */
-
-.er-strum {
-  position: relative;
-  background: #000;
-  padding: 36px max(6vw, 20px) 26px;
-  overflow: hidden;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.er-strum-strings {
-  position: relative;
-  max-width: 1240px;
-  height: 86px;
-  margin: 0 auto;
-}
-
-.er-string {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(var(--n) * 14px + 8px);
-  height: 0;
-  border-top: 1px solid var(--er-acid);
-  opacity: 0.85;
-  --er-pluck: 12px;
-}
-
-.er-string:nth-child(3n) { border-top-color: var(--er-hot); }
-.er-string:nth-child(3n + 1) { border-top-color: var(--er-paper); }
-
-/* the nut is hazard tape, the bridge is a magenta block */
-.er-strum-nut,
-.er-strum-bridge {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 14px;
-  z-index: 1;
-}
-
-.er-strum-nut {
-  left: -8px;
-  background: repeating-linear-gradient(-45deg, var(--er-acid) 0 6px, #0b0b0b 6px 12px);
-  border-inline: 2px solid #0b0b0b;
-}
-
-.er-strum-bridge { right: -8px; background: var(--er-hot); width: 10px; }
-
-.er-section ~ .er-strum .er-strum-note,
-.er-strum-note {
-  margin: 10px auto 0;
-  max-width: 1240px;
-  font-family: var(--er-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
-  text-align: right;
-}
-
-/* the pluck: a damped ring, 400 ms */
-.er-string--ring {
-  animation: er-ring 0.4s linear both;
-  opacity: 1;
-  box-shadow: 0 0 10px 1px currentColor;
-}
-
-@keyframes er-ring {
-  0% { transform: translateY(0); }
-  15% { transform: translateY(var(--er-pluck)); }
-  35% { transform: translateY(calc(var(--er-pluck) * -0.6)); }
-  55% { transform: translateY(calc(var(--er-pluck) * 0.3)); }
-  75% { transform: translateY(calc(var(--er-pluck) * -0.12)); }
-  100% { transform: translateY(0); }
-}
-
-/* a chaotic strum: a halftone bloom behind the strings and a one-frame shake */
-.er-strum::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background:
-    radial-gradient(ellipse at 50% 50%, rgba(242, 255, 61, 0.55), transparent 62%),
-    radial-gradient(rgba(242, 255, 61, 0.9) 1px, transparent 1.5px) 0 0 / 5px 5px;
-}
-
-.er-strum--bloom::before { animation: er-bloom 0.5s ease-out both; }
-
-@keyframes er-bloom {
-  from { opacity: 0.5; }
-  to { opacity: 0; }
-}
-
-.er-strum--shake .er-strum-strings { animation: er-shake 0.08s linear 1; }
-
-@keyframes er-shake {
-  25% { transform: translate(2px, -2px); }
-  75% { transform: translate(-2px, 2px); }
-}
-
-/* feedback: one 800 ms ramp of magenta into acid, then it calms */
-.er-strum::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(90deg, var(--er-hot), var(--er-acid));
-}
-
-.er-strum--feedback::after { animation: er-feedback 0.8s ease-in-out both; }
-
-@keyframes er-feedback {
-  0% { opacity: 0; }
-  40% { opacity: 0.55; }
-  100% { opacity: 0; }
-}
-
-/* and the ticker runs at double speed for ten seconds */
-.er-ticker--fast .er-ticker-track { animation-duration: 19s; }
-
-@media (max-width: 600px) {
-  .er-strum { padding: 26px 16px 20px; }
-  .er-string { --er-pluck: 9px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .er-string--ring,
-  .er-strum--bloom::before,
-  .er-strum--shake .er-strum-strings,
-  .er-strum--feedback::after { animation: none; }
-  .er-string--ring { box-shadow: none; opacity: 0.85; }
-  .er-ticker--fast .er-ticker-track { animation: none; }
-}
-
-/* =========================================================
-   SHOW LAYER — PR 5: lights, encore, load-out, and the banter.
-   ========================================================= */
-
-/* ---- stage banter: what the person with the mic says between songs ---- */
 .er-section .er-banter {
   margin: 0 0 10px;
   font-family: var(--er-mono);
@@ -3140,39 +2476,7 @@ body:has(.er-hero-band) #header.light { background-color: #0b0b0b !important; }
 .er-dive .er-banter { margin-top: 14px; }
 .er-credits .er-banter { margin: 10px 0 0; }
 
-/* ---- stage lights that follow the hovered card ---- */
-.er-stage { position: relative; }
-
-.er-lights {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-
-.er-js .er-lights--on { opacity: 1; }
-
-.er-light {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 620px;
-  height: 620px;
-  margin: -310px 0 0 -310px;
-  border-radius: 50%;
-  transform: translate(var(--er-x, 50%), var(--er-y, 40%));
-  transition: transform 0.3s ease;
-}
-
-/* 18% of the brightest colour over the darkroom stays under L 0.04,
-   so white text on the cards keeps better than 12:1 */
-.er-light--acid { background: radial-gradient(circle, rgba(242, 255, 61, 0.18), rgba(242, 255, 61, 0) 68%); }
-.er-light--hot { background: radial-gradient(circle, rgba(255, 45, 111, 0.18), rgba(255, 45, 111, 0) 68%); }
-
-/* ---- crowd counts as chalk on the back wall ---- */
+/* ---- community counts, set like chalk on a wall ---- */
 .er-dive--crowd .er-proof li {
   font-family: var(--er-mono);
   letter-spacing: 0.02em;
@@ -3185,75 +2489,6 @@ body:has(.er-hero-band) #header.light { background-color: #0b0b0b !important; }
 }
 
 .er-dive--crowd .er-proof li::before { background: var(--er-paper); }
-
-/* ---- load-out: two in the morning, chairs stacked, setlist on the floor ---- */
-.er-loadout {
-  margin-top: clamp(40px, 6vw, 72px);
-  padding-top: clamp(26px, 4vw, 40px);
-  border-top: 1px dashed var(--er-line);
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 22px 36px;
-  align-items: end;
-  text-align: left;
-  position: relative;
-}
-
-.er-chairs {
-  width: 200px;
-  height: auto;
-  color: var(--er-acid);
-  opacity: 0.85;
-}
-
-.er-section .er-loadout-line {
-  margin: 0 0 12px;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--er-muted);
-}
-
-.er-section .er-next {
-  margin: 0;
-  font-family: var(--er-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--er-ink);
-}
-
-.er-section .er-next b { color: var(--er-acid); }
-.er-section .er-next a { color: var(--er-ink); text-decoration: underline; text-decoration-color: var(--er-hot); text-underline-offset: 3px; }
-.er-section .er-next a:hover { color: var(--er-acid); }
-
-/* the setlist, dropped on the floor by the chairs */
-.er-loadout::after {
-  content: "";
-  position: absolute;
-  left: 152px;
-  bottom: 2px;
-  width: 44px;
-  height: 30px;
-  background:
-    linear-gradient(rgba(0, 0, 0, 0.35) 0 0) 8px 7px / 26px 2px no-repeat,
-    linear-gradient(rgba(0, 0, 0, 0.35) 0 0) 8px 14px / 20px 2px no-repeat,
-    linear-gradient(rgba(0, 0, 0, 0.35) 0 0) 8px 21px / 24px 2px no-repeat,
-    var(--er-paper);
-  transform: rotate(14deg);
-  opacity: 0.9;
-}
-
-@media (max-width: 600px) {
-  .er-loadout { grid-template-columns: 1fr; gap: 18px; }
-  .er-chairs { width: 150px; }
-  .er-loadout::after { left: 112px; bottom: auto; top: 72px; width: 36px; height: 24px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .er-light { transition: none; }
-  .er-lights { transition: none; }
-}
 
 /* =========================================================
    ZINE LAYER — the writing section.
@@ -3790,93 +3025,12 @@ html:not(.er-zine-live) .er-zine-showing { display: none; }
 }
 
 /* =========================================================
-   MUSICAL LAYER — d3 + Web Audio, all in er-show.js.
+   MUSICAL LAYER — d3 + Web Audio, all in er-show.js. These are the
+   instruments that play the writing. The gig devices moved to the
+   HALF BAD band site.
    Sound only follows the SOUND toggle; motion only follows
    prefers-reduced-motion. Without scripts none of this exists.
    ========================================================= */
-
-/* ---- the back catalog as a drum machine ---- */
-.er-seq { margin: 0 0 30px; }
-
-.er-seq-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 20px;
-  margin-bottom: 16px;
-}
-
-.er-section .er-seq-key {
-  margin: 0;
-  max-width: 52ch;
-  font-family: var(--er-mono);
-  font-size: 0.74rem;
-  line-height: 1.5;
-  letter-spacing: 0.04em;
-  color: var(--er-muted);
-}
-
-.er-seq-grid { width: 100%; }
-.er-seq-svg { display: block; overflow: visible; }
-
-.er-seq-year,
-.er-seq-cls {
-  font-family: var(--er-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  fill: rgba(255, 255, 255, 0.72);
-}
-
-.er-seq-cls { text-transform: uppercase; }
-
-.er-seq-cell rect {
-  stroke: rgba(255, 255, 255, 0.2);
-  stroke-width: 1;
-  stroke-dasharray: 3 3;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.er-seq-cell.is-lit rect { stroke: #0b0b0b; stroke-width: 2; stroke-dasharray: none; }
-.er-seq-cell.is-lit:hover rect { stroke: var(--er-acid); }
-
-.er-seq-n {
-  font-family: var(--er-mono);
-  font-size: 12px;
-  font-weight: 700;
-  fill: #0b0b0b;
-  pointer-events: none;
-}
-
-.er-seq-head { fill: rgba(242, 255, 61, 0.12); stroke: var(--er-acid); stroke-width: 1.5; }
-
-/* a card lights up as its project is played */
-.er-artifact { transition: box-shadow 0.12s ease, transform 0.12s ease; }
-.er-artifact--hit { box-shadow: 0 0 0 3px var(--er-acid), 6px 6px 0 var(--er-hot); transform: translateY(-3px); }
-
-/* ---- keys: the shapes a keystroke throws ---- */
-.er-keys-layer {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 9000;
-  overflow: visible;
-}
-
-/* ---- the headline as a xylophone ---- */
-.er-xylo-word { white-space: nowrap; }
-.er-xylo { display: inline-block; cursor: default; }
-.er-xylo--hop { animation: er-hop 0.42s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
-
-@keyframes er-hop {
-  0% { transform: translateY(0) rotate(0); }
-  35% { transform: translateY(-0.16em) rotate(-4deg); }
-  100% { transform: translateY(0) rotate(0); }
-}
 
 /* ---- the zine as a waveform ---- */
 .er-wave { margin: 30px 0 6px; cursor: pointer; touch-action: pan-y; }
@@ -3898,9 +3052,7 @@ html:not(.er-js) .er-wave { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .er-xylo--hop { animation: none; }
-  .er-artifact, .er-wave-bar { transition: none; }
-  .er-artifact--hit { transform: none; }
+  .er-wave-bar { transition: none; }
 }
 
 /* ---- the note that says what plays, once a visit ---- */

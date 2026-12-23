@@ -176,13 +176,13 @@ def from_this_site():
         items.append(dict(kind='talk', year=y.group(1) if y else '', title=text(m.group(2)),
                           url=html.unescape(m.group(1)), note=('recording' + (f' · {outlet}' if outlet else '')),
                           src='site'))
-    prizes = re.search(r'<ul class="er-pills er-pills--laminate">(.*?)</ul>', talks, re.S)
+    prizes = re.search(r'<ul class="er-pills er-pills--prizes">(.*?)</ul>', talks, re.S)
     for m in re.finditer(r'<li><a href="([^"]+)"[^>]*><b>(.*?)</b>(.*?)<span class="er-pill-year">(\d{4})</span>',
                          prizes.group(1) if prizes else '', re.S):
         role = text(m.group(3)).strip(' —-').strip()
         items.append(dict(kind='prize', year=m.group(4), title=text(m.group(2)), url=html.unescape(m.group(1)),
                           note=role.lower(), src='site'))
-    press = re.search(r'<ul class="er-pills er-pills--tape">(.*?)</ul>', talks, re.S)
+    press = re.search(r'<ul class="er-pills er-pills--press">(.*?)</ul>', talks, re.S)
     for m in re.finditer(r'<li><a href="([^"]+)"[^>]*>(.*?)</a></li>', press.group(1) if press else '', re.S):
         items.append(dict(kind='press', year='', title=text(m.group(2)), url=html.unescape(m.group(1)),
                           note='', src='site'))

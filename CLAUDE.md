@@ -21,13 +21,22 @@ This site has its own deliberate system, layered over the theme in
   Sans-serif only, no italics anywhere — both are enforced and checked.
 - **Devices:** rubber-stamp eyebrow labels, sticker-slab buttons with a 4px
   magenta offset shadow, torn `clip-path` section edges, a halftone dot
-  overlay, a ticker that stops under `prefers-reduced-motion`.
-- **Voice:** first person, short sentences, gig-flyer register. No corporate
-  filler.
+  overlay.
+- **Voice:** first person, short sentences, flyer register. No corporate
+  filler. Section labels say what the section is ("Talks", "Coaching",
+  "Credits"), not what it would be at a gig.
 
 It is a punk flyer, deliberately unlike elliotroth.me (which is the lab
 notebook). That contrast was the point, and it was chosen after an earlier
 direction was rejected for being too close to the other site.
+
+**The gig is gone.** The flyer used to be dressed as a show: a ticket stub, a
+ticker, a setlist nav, stage lights, a pit, six strings, an amp-stack stat row,
+a load-out, cassette and laminate pills, and labels like "Support act" and
+"Encore". At Elliot's call all of that moved to the HALF BAD band site
+(`ThatMrE/Hello-World`, half-bad.netlify.app), with the instruments that went
+with it. Don't bring a gig device or a gig label back here; if one is wanted,
+it belongs there.
 
 `landing-page-design` asks to be consulted for "ANY landing page, marketing
 site, web UI, page section, component" and calls its typography, spacing,
@@ -165,8 +174,8 @@ Without scripts each object links to where that kind of thing lives on the
 site; with them it filters the drawers and, with sound on, plays one note per
 year that holds it.
 
-- **Two sources, nothing new.** This site's own lists (the back catalog, set
-  list, prizes, press pills, day jobs, the 43 websites, writing, books,
+- **Two sources, nothing new.** This site's own lists (the back catalog, the
+  talks, prizes, press pills, day jobs, the 43 websites, writing, books,
   research) and a snapshot of elliotroth.me's data files in
   `archive/_src/elliotroth-me/`. The same thing from both is listed once.
 - **The gate.** An elliotroth.me record goes up only if it is not
@@ -198,8 +207,8 @@ subject. It has no list of its own: it takes the archive's items.
 - **It replaced the photo hero.** The reef's opening card carries the old
   hero's headline, its two buttons and the availability sticker, word for
   word; the copy lives in `build_reef.py`. The headline keeps its
-  `.sqsrte-scaled-text` wrapper, which is what the xylophone looks for.
-  Everything from the ticket stub down is the flyer, untouched. `/reef/`
+  `.sqsrte-scaled-text` wrapper, which the reef's own CSS sizes it by.
+  Everything from the hazard rule and "Whoami" down is the flyer. `/reef/`
   redirects to `/` (`netlify.toml`), and `/reef/#algae` keeps its coral.
 - **A coral is a subject, a fish is a thing.** `reef/_src/reef.json` holds the
   corals and the rules that put an item on one, in three passes: Elliot's own
@@ -230,9 +239,9 @@ subject. It has no list of its own: it takes the archive's items.
   reef fish. The scene's colours are `C` in `er-reef.js`, the names a coral
   may use are `BODIES` and `COLOURS` in `build_reef.py`, and the cards use
   `--reef-aqua`, `--reef-coral` and `--reef-sand` in `er-reef.css`. While the
-  water is on screen the script sets `.is-under`, and the site header and the
-  SOUND switch wear the reef's colours by having the variables they read
-  overridden; below the reef they are the flyer's again. The shared frame is
+  water is on screen the script sets `.is-under`, and the site header wears
+  the reef's colours by having the variables it reads overridden; below the
+  reef it is the flyer's again. The shared frame is
   not touched, and the reef's colours go nowhere else. Neon does not come
   back to the water.
 - **The water is whole or it is gone.** The canvas is fixed to the window,
@@ -250,7 +259,7 @@ subject. It has no list of its own: it takes the archive's items.
   a coral in the water swims to it, and a tap anywhere scatters the fish as a
   pointer does. Nothing is under 12px or 24px tall. The pause button is fixed
   to the window, top right under the header: the foot of the window belongs
-  to the cards and to the SOUND switch.
+  to the cards.
 - **Motion.** The water runs longer than five seconds, so it has a pause
   button (WCAG 2.2.2). Under `prefers-reduced-motion` it starts paused and the
   camera cuts instead of gliding. The scroll is never taken over. A machine
@@ -263,23 +272,35 @@ A hand-made page on the contact page's shell, posting to the Netlify form
 and an optional name, nothing else: no email field, no required name, no
 analytics on submit. The "How anonymous this is" box must stay true. Netlify
 can record the sender's IP, so the page says so and never promises more.
-Typing in this form plays no notes; the keyboard toy is for `contact` only.
+The page loads no instrument script.
 
-## The show and the musical layer (`assets/er-show.js`)
+## The musical layer (`assets/er-show.js`)
 
-Progressive enhancement on the homepage, `/contact/`, `/writing/`, `/mind/` and
-the poem pages; every page is complete without it. d3 is the one library, vendored as
+Progressive enhancement on `/writing/`, `/mind/`, `/archive/` and the poem
+pages; every page is complete without it. These are the instruments that play
+Elliot's own writing and records. The homepage and `/contact/` load the same
+file only for the availability sticker's clock, and get no SOUND switch,
+because nothing there plays. d3 is the one library, vendored as
 `assets/vendor/d3-7.9.0.min.js` (licence beside it) and loaded `defer` before
-the show script — never from a CDN, never a newer build without reason.
+the script on the pages that draw with it — never from a CDN, never a newer
+build without reason. The homepage does not load d3.
 
+- **What moved out.** The hand stamp, the ticker's sound check, the amp
+  stack, the pit, the strum, the stage lights, the back-catalog drum machine,
+  the keyboard toy (and the soft notes in the contact form) and the xylophone
+  headline now live on the HALF BAD site as `assets/js/show.js`, playing that
+  site's tour and discography. Don't re-add them here.
 - **One synth** (`show.synth`): a single AudioContext, created only on a
   gesture after the SOUND toggle is on. Master gain 0.22, never above 0.25,
   through a compressor. Notes come from `synth.freq(step)`, a major
   pentatonic scale, so instruments always agree.
-- **Instruments play the site's own data**: the back-catalog drum machine
-  reads the `.er-artifact` cards, the zine waveform reads the generator's
-  word counts, and a poem page is its own score (each line a bar, each
-  syllable a note, the five vowels the five notes of the scale). Don't feed
+- **The SOUND switch appears only where something plays**: the script adds it
+  when the page has a waveform, a poem, the cut-up, the mind map or the
+  archive's bench.
+- **Instruments play the site's own data**: the zine waveform reads the
+  generator's word counts, a poem page is its own score (each line a bar,
+  each syllable a note, the five vowels the five notes of the scale), and the
+  archive plays one note per year that holds the picked object. Don't feed
   them invented numbers.
 - **The poem randomizer** on `/writing/` deals a cut-up from the lines of the
   poems already on the site (the generator prints them into `#er-poem-data`).
@@ -291,8 +312,6 @@ the show script — never from a CDN, never a newer build without reason.
   wherever the visitor points. It starts only on a press, never by itself.
 - **Sound follows the toggle; motion follows `prefers-reduced-motion`.** Under
   reduced motion, notes still play but nothing hops, flies or sweeps.
-- The keyboard toy ignores keys with modifiers, held keys, and anything typed
-  into a field; inside the contact form typing plays soft notes instead.
 
 ## Verifying a change
 

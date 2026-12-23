@@ -1,7 +1,14 @@
-/* er-show.js — the show layer.
-   Progressive enhancement on top of the flyer: the page is complete
-   without this file. Every module checks prefers-reduced-motion, never
-   starts audio on its own, and stops work when its band is off screen. */
+/* er-show.js — the musical layer.
+   Progressive enhancement: every page is complete without this file.
+   Every module checks prefers-reduced-motion and never starts audio on
+   its own. The instruments here play Elliot's own writing: the zine
+   waveform, the poem scores, the cut-up and the mind map. The archive
+   borrows the synth for its notes.
+
+   The gig devices that used to live here (the hand stamp, the pit, the
+   strum, the stage lights, the catalog drum machine, the keyboard toy
+   and the xylophone headline) moved to the HALF BAD band site, where a
+   band is the right owner for them. */
 (function () {
   'use strict';
   var doc = document, root = doc.documentElement;
@@ -23,7 +30,9 @@
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
 
-  /* ---- the sound toggle: off until pressed, remembered after ---- */
+  /* ---- the sound toggle: off until pressed, remembered after ----
+     It is offered only on a page that has something to play. */
+  var plays = !!doc.querySelector('.er-wave, .er-poem, .er-cut, .er-map, .er-bench');
   var btn = doc.createElement('button');
   btn.className = 'er-sound';
   btn.type = 'button';
@@ -39,7 +48,7 @@
     paint();
     show.onSound.forEach(function (f) { f(show.sound); });
   });
-  doc.body.appendChild(btn);
+  if (plays) doc.body.appendChild(btn);
 
   /* ---- the synth: one AudioContext for every instrument on the page ----
      Nothing exists until sound is on and a gesture arrives. Master gain
@@ -133,570 +142,30 @@
   toast.className = 'er-toast';
   toast.setAttribute('role', 'status');
   doc.body.appendChild(toast);
-  btn.title = 'Sound for the strings, the keyboard, the headline and the catalog';
+  btn.title = 'Sound for the instruments on this page';
   show.onSound.push(function (on) {
     if (!on) return;
     var told = false;
     try { told = sessionStorage.getItem('er-told') === '1'; sessionStorage.setItem('er-told', '1'); } catch (e) {}
     if (told) return;
-    toast.textContent = doc.querySelector('.er-seq, .er-strum, .er-wave')
-      ? 'Sound on. Type any letter, sweep the headline, drag across the strings, play the catalog.'
+    toast.textContent = doc.querySelector('.er-wave')
+      ? 'Sound on. Scrub across the waveform: every piece sounds its length.'
       : doc.querySelector('.er-poem')
         ? 'Sound on. Press play, or run down the poem a line at a time. The vowels pick the notes.'
-        : 'Sound on. Type away.';
+        : doc.querySelector('.er-map')
+          ? 'Sound on. Point at a node, or follow a train of thought.'
+          : 'Sound on. Pick something off the bench: one note for each year that holds it.';
     toast.classList.add('er-toast--on');
     setTimeout(function () { toast.classList.remove('er-toast--on'); }, 4200);
   });
 
-  /* ---- doors: one hand stamp where you first click, once per visit ---- */
-  var stamped = false;
-  try { stamped = sessionStorage.getItem('er-stamped') === '1'; } catch (e) {}
-  if (!stamped) {
-    doc.addEventListener('pointerdown', function stamp(e) {
-      if (e.button) return;
-      if (e.target.closest && e.target.closest('.er-sound, input, textarea, select, form')) return;
-      var m = doc.createElement('span');
-      m.className = 'er-stamp-mark';
-      m.setAttribute('aria-hidden', 'true');
-      m.textContent = 'Admit one';
-      m.style.left = e.pageX + 'px';
-      m.style.top = e.pageY + 'px';
-      m.style.setProperty('--er-tilt', (Math.random() * 12 - 6).toFixed(1) + 'deg');
-      doc.body.appendChild(m);
-      try { sessionStorage.setItem('er-stamped', '1'); } catch (x) {}
-      doc.removeEventListener('pointerdown', stamp);
-    });
-  }
-
-  /* ---- sound check: the ticker says testing before it says anything ---- */
-  var ticker = doc.querySelector('.er-ticker');
-  if (ticker && show.motion) {
-    ticker.classList.add('er-ticker--check');
-    setTimeout(function () { ticker.classList.remove('er-ticker--check'); }, 1900);
-  }
-
-  /* ---- support act: the amp heads stack as the row comes into view ---- */
-  var racks = doc.querySelectorAll('.er-stats');
-  function stack(rack) {
-    var heads = rack.querySelectorAll('.er-stat'), n = heads.length;
-    for (var i = 0; i < n; i++) {
-      (function (head, wait) {
-        setTimeout(function () { head.classList.add('er-stat--in'); }, show.motion ? wait : 0);
-      })(heads[i], (n - 1 - i) * 40);
-    }
-  }
-  if (racks.length) {
-    if ('IntersectionObserver' in window && show.motion) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) { stack(en.target); io.unobserve(en.target); }
-        });
-      }, { rootMargin: '0px 0px -10% 0px' });
-      racks.forEach(function (r) { io.observe(r); });
-      /* whatever happens, nothing stays hidden */
-      setTimeout(function () { racks.forEach(stack); }, 4000);
-    } else {
-      racks.forEach(stack);
-    }
-  }
-
-  /* ---- the pit: ideas as bodies you push through ----
-     A fixed-step loop over at most 20 stickers: a slow drift at rest, a
-     shove away from the pointer, soft separation between neighbours, and
-     the walls of the band. It runs only while the band is on screen and
-     the tab is visible, and never under reduced motion. */
-  var pit = doc.querySelector('.er-pit');
-  if (pit) (function () {
-    var floor = pit.querySelector('.er-pit-floor');
-    var items = [].slice.call(floor.children, 0, 20);
-    var bodies = [], live = false, seen = false, raf = 0, t = 0, ptr = null, W = 0, H = 0;
-
-    function layout() {
-      W = floor.clientWidth; H = floor.clientHeight;
-      var n = items.length, cols = W > 900 ? 5 : W > 600 ? 4 : 2, rows = Math.ceil(n / cols);
-      /* home positions cluster toward the middle of the band, like a crowd does */
-      var cw = W / cols, rh = H * 0.78 / rows, top0 = H * 0.11;
-      bodies = items.map(function (el, i) {
-        var w = el.offsetWidth, h = el.offsetHeight, rot = ((i * 31) % 17) - 8, rad = Math.abs(rot) * Math.PI / 180;
-        var hx = cw * (i % cols + 0.5) + ((i * 7919) % 41 - 20) * cw / 110;
-        var hy = top0 + rh * (Math.floor(i / cols) + 0.5) + ((i * 104729) % 37 - 18) * rh / 110;
-        /* the walls see the rotated box, not the upright one */
-        return { el: el, x: hx, y: hy, hx: hx, hy: hy, vx: 0, vy: 0, w: w, h: h,
-                 ex: (w * Math.cos(rad) + h * Math.sin(rad)) / 2 + 4,
-                 ey: (w * Math.sin(rad) + h * Math.cos(rad)) / 2 + 4,
-                 ph: i * 1.7, rot: rot, surf: 0, sx: 0 };
-      });
-    }
-
-    function step() {
-      t += 1 / 60;
-      var i, j, a, b, dx, dy, d, f, ox, oy, n = bodies.length;
-      for (i = 0; i < n; i++) {
-        a = bodies[i];
-        var tx = a.hx + Math.sin(t * 0.9 + a.ph) * 3, ty = a.hy + Math.cos(t * 0.7 + a.ph) * 3;
-        if (a.surf) { tx = a.sx; ty = -a.h; }
-        a.vx += (tx - a.x) * 0.012;
-        a.vy += (ty - a.y) * 0.012;
-        if (ptr && !a.surf) {
-          dx = a.x - ptr.x; dy = a.y - ptr.y; d = Math.sqrt(dx * dx + dy * dy) || 1;
-          if (d < 120) { f = (120 - d) * 0.06; a.vx += dx / d * f; a.vy += dy / d * f; }
-        }
-      }
-      for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
-        a = bodies[i]; b = bodies[j];
-        if (a.surf || b.surf) continue;
-        dx = b.x - a.x; dy = b.y - a.y;
-        ox = (a.w + b.w) * 0.47 - Math.abs(dx); oy = (a.h + b.h) * 0.46 - Math.abs(dy);
-        if (ox > 0 && oy > 0) {
-          if (ox < oy) { f = ox * 0.03 * (dx < 0 ? -1 : 1); a.vx -= f; b.vx += f; }
-          else { f = oy * 0.03 * (dy < 0 ? -1 : 1); a.vy -= f; b.vy += f; }
-        }
-      }
-      for (i = 0; i < n; i++) {
-        a = bodies[i];
-        a.vx *= 0.86; a.vy *= 0.86; a.x += a.vx; a.y += a.vy;
-        if (!a.surf) {
-          if (a.x < a.ex) { a.x = a.ex; a.vx *= -0.4; } else if (a.x > W - a.ex) { a.x = W - a.ex; a.vx *= -0.4; }
-          if (a.y < a.ey) { a.y = a.ey; a.vy *= -0.4; } else if (a.y > H - a.ey) { a.y = H - a.ey; a.vy *= -0.4; }
-        }
-        a.el.style.transform = 'translate(' + (a.x - a.w / 2).toFixed(1) + 'px,' + (a.y - a.h / 2).toFixed(1) + 'px) rotate(' + a.rot + 'deg)' + (a.surf ? ' scale(1.15)' : '');
-      }
-      raf = (live && seen && !doc.hidden) ? requestAnimationFrame(step) : 0;
-    }
-
-    function wake() { if (live && seen && !doc.hidden && !raf) raf = requestAnimationFrame(step); }
-
-    function start() {
-      if (live || !show.motion) return;
-      pit.classList.add('er-pit--live');
-      layout();
-      live = true;
-      wake();
-    }
-
-    function stop() {
-      live = false;
-      pit.classList.remove('er-pit--live');
-      items.forEach(function (el) { el.style.transform = ''; el.style.zIndex = ''; });
-      if (raf) cancelAnimationFrame(raf);
-      raf = 0;
-    }
-
-    function pointAt(e) {
-      var rc = floor.getBoundingClientRect();
-      ptr = { x: e.clientX - rc.left, y: e.clientY - rc.top };
-    }
-    function pointGone() { ptr = null; }
-    pit.addEventListener('pointermove', pointAt);
-    pit.addEventListener('pointerdown', pointAt);
-    pit.addEventListener('pointerup', pointGone);
-    pit.addEventListener('pointercancel', pointGone);
-    pit.addEventListener('pointerleave', pointGone);
-
-    /* click a sticker: it crowd-surfs out of the pile, then the page
-       follows it to the section it names */
-    floor.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('.er-idea') : null;
-      if (!a || !live || !a.hash) return;
-      var target = doc.querySelector(a.hash);
-      var body = null;
-      for (var i = 0; i < bodies.length; i++) if (bodies[i].el === a.parentNode) body = bodies[i];
-      if (!body || body.surf || !target) return;
-      e.preventDefault();
-      body.surf = 1; body.sx = body.x; body.el.style.zIndex = 3;
-      a.classList.add('er-idea--surf');
-      setTimeout(function () {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        if (history.replaceState) history.replaceState(null, '', a.hash);
-      }, 550);
-      setTimeout(function () {
-        body.surf = 0; body.el.style.zIndex = '';
-        a.classList.remove('er-idea--surf');
-      }, 1400);
-    });
-
-    /* every thirty seconds one of them stage dives and shows its back */
-    setInterval(function () {
-      if (!live || !seen || doc.hidden || !bodies.length) return;
-      var b = bodies[Math.floor(Math.random() * bodies.length)];
-      if (b.surf) return;
-      b.vy -= 2;
-      b.el.firstElementChild.classList.add('er-idea--dive');
-      setTimeout(function () { b.el.firstElementChild.classList.remove('er-idea--dive'); }, 1700);
-    }, 30000);
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { seen = es[0].isIntersecting; wake(); }).observe(pit);
-    } else {
-      seen = true;
-    }
-    doc.addEventListener('visibilitychange', wake);
-    var rz = 0;
-    window.addEventListener('resize', function () {
-      clearTimeout(rz);
-      rz = setTimeout(function () { if (live) layout(); }, 150);
-    });
-    /* feedback from the strum below shoves the whole pile outward once */
-    show.shove = function () {
-      if (!live) return;
-      bodies.forEach(function (b) {
-        var dx = b.x - W / 2, dy = b.y - H / 2, d = Math.sqrt(dx * dx + dy * dy) || 1;
-        b.vx += dx / d * 7; b.vy += dy / d * 7;
-      });
-      wake();
-    };
-
-    show.onMotion.push(function (m) { if (m) start(); else stop(); });
-    start();
-  })();
-
-  /* ---- the strum: six strings you drag across ----
-     Each crossing plucks: a visible ring first, a sound only if the
-     visitor turned sound on. Crossing four or more strings within
-     300 ms is a chaotic strum (bloom + shake); five of those inside
-     ten seconds feeds back, once, then it calms. */
-  var strum = doc.querySelector('.er-strum');
-  if (strum) (function () {
-    var strings = [].slice.call(strum.querySelectorAll('.er-string'));
-    var box = strum.querySelector('.er-strum-strings');
-    var prevY = null, crossings = [], strums = [], lastBloom = 0, feedbackUntil = 0;
-    var NOTES = [82.41, 110, 146.83, 196, 246.94, 329.63];
-
-    function note(i) {
-      synth.tone(NOTES[i], { wave: 'square', dur: 0.18, vel: 0.5, dirty: true });
-    }
-    function squall() {
-      var c = synth.ctx();
-      if (!c) return;
-      var t = c.currentTime, o = c.createOscillator(), g = c.createGain(), lfo = c.createOscillator(), depth = c.createGain();
-      o.type = 'sawtooth';
-      o.frequency.value = NOTES[5] * 2;
-      lfo.frequency.value = 5.5; depth.gain.value = 9;
-      lfo.connect(depth); depth.connect(o.frequency);
-      g.gain.setValueAtTime(0.001, t);
-      g.gain.exponentialRampToValueAtTime(0.35, t + 0.3);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.8);
-      o.connect(g); g.connect(synth.grit());
-      lfo.start(t); o.start(t); o.stop(t + 0.85); lfo.stop(t + 0.85);
-    }
-
-    function ring(el, dir) {
-      if (!show.motion) return;
-      el.style.setProperty('--er-pluck', (dir > 0 ? 12 : -12) + 'px');
-      el.classList.remove('er-string--ring');
-      void el.offsetWidth;
-      el.classList.add('er-string--ring');
-    }
-    function flash(cls, ms) {
-      if (!show.motion) return;
-      strum.classList.add(cls);
-      setTimeout(function () { strum.classList.remove(cls); }, ms);
-    }
-    function pluck(i, dir, now) {
-      ring(strings[i], dir);
-      note(i);
-      crossings.push(now);
-      while (crossings.length && now - crossings[0] > 300) crossings.shift();
-      if (crossings.length >= 4) {
-        crossings = [];
-        strums.push(now);
-        while (strums.length && now - strums[0] > 10000) strums.shift();
-        /* the bloom is rate-limited to one every 500 ms; the count is not */
-        if (now - lastBloom > 500) {
-          lastBloom = now;
-          flash('er-strum--bloom', 500);
-          flash('er-strum--shake', 90);
-        }
-        if (strums.length >= 5 && now > feedbackUntil) feedback(now);
-      }
-    }
-    function feedback(now) {
-      strums = [];
-      feedbackUntil = now + 10000;
-      flash('er-strum--feedback', 800);
-      squall();
-      if (show.shove) show.shove();
-      var ticker = doc.querySelector('.er-ticker');
-      if (ticker && show.motion) {
-        ticker.classList.add('er-ticker--fast');
-        setTimeout(function () { ticker.classList.remove('er-ticker--fast'); }, 10000);
-      }
-    }
-
-    function move(e) {
-      var rc = box.getBoundingClientRect(), y = e.clientY - rc.top, now = e.timeStamp || Date.now();
-      if (prevY !== null) {
-        for (var i = 0; i < strings.length; i++) {
-          var sy = i * 14 + 8;
-          if ((prevY - sy) * (y - sy) < 0) pluck(i, y > prevY ? 1 : -1, now);
-        }
-      }
-      prevY = y;
-    }
-    function reset() { prevY = null; }
-    strum.addEventListener('pointerdown', function (e) { prevY = null; move(e); });
-    strum.addEventListener('pointermove', move);
-    strum.addEventListener('pointerleave', reset);
-    strum.addEventListener('pointercancel', reset);
-  })();
-
-  /* ---- stage lights: two spots that swing to the hovered card ---- */
-  var stage = doc.querySelector('.er-stage');
-  if (stage) (function () {
-    var lights = stage.querySelector('.er-lights'), cards = stage.querySelectorAll('.er-grid--4 .er-card');
-    if (!lights || !cards.length) return;
-    var acid = lights.querySelector('.er-light--acid'), hot = lights.querySelector('.er-light--hot');
-    function aim(card) {
-      var s = stage.getBoundingClientRect(), c = card.getBoundingClientRect();
-      var x = c.left - s.left + c.width / 2, y = c.top - s.top + c.height / 2;
-      acid.style.setProperty('--er-x', (x - 120) + 'px'); acid.style.setProperty('--er-y', (y - 70) + 'px');
-      hot.style.setProperty('--er-x', (x + 140) + 'px'); hot.style.setProperty('--er-y', (y + 50) + 'px');
-      lights.classList.add('er-lights--on');
-    }
-    cards.forEach(function (card) {
-      card.addEventListener('pointerenter', function () { aim(card); });
-      card.addEventListener('pointerdown', function () { aim(card); });
-      card.addEventListener('focusin', function () { aim(card); });
-    });
-    /* warmed up on the first card until someone points at another */
-    aim(cards[0]);
-    window.addEventListener('resize', function () { if (lights.classList.contains('er-lights--on')) aim(cards[0]); });
-  })();
-
   /* =================================================================
-     THE MUSICAL LAYER (needs d3). Every instrument here plays the
-     site's own data, and every one works silently: sound only follows
-     the SOUND toggle, motion only follows prefers-reduced-motion.
+     THE INSTRUMENTS (the waveform and the mind map need d3). Every
+     one plays the site's own data, and every one works silently: sound
+     only follows the SOUND toggle, motion only follows
+     prefers-reduced-motion.
      ================================================================= */
   var d3 = window.d3;
-
-  /* ---- the back catalog is a drum machine ----
-     After Chrome Music Lab's Song Maker: a grid of years across and
-     classes down, one cell per year and class, lit when a project in
-     the catalog below belongs there. Play sweeps a playhead across it:
-     wet projects hit the kick, hard ones the snare, infra the hat, soft the tom, and
-     each project adds a note on top. */
-  var built = doc.querySelector('#built .er-built');
-  if (d3 && built) (function () {
-    var CLASSES = [
-      { key: 'wet', label: 'wet', drum: 'kick', base: 0, ink: '#f2ff3d' },
-      { key: 'hard', label: 'hard', drum: 'snare', base: 5, ink: '#ff2d6f' },
-      { key: 'infra', label: 'infra', drum: 'hat', base: 10, ink: '#f5f2e8' },
-      { key: 'soft', label: 'soft', drum: 'tom', base: 3, ink: '#c4004a' }
-    ];
-    var cards = [].slice.call(built.querySelectorAll('.er-artifact'));
-    var items = cards.map(function (el) {
-      var meta = el.querySelectorAll('.er-artifact-meta span');
-      return { el: el, year: meta[0] ? meta[0].textContent.trim() : '', cls: el.getAttribute('data-class'),
-               title: (el.querySelector('h3') || {}).textContent || '' };
-    }).filter(function (d) { return /^\d{4}$/.test(d.year); });
-    if (!items.length) return;
-    var years = Array.from(new Set(items.map(function (d) { return d.year; }))).sort();
-    var cells = [];
-    years.forEach(function (y, xi) {
-      CLASSES.forEach(function (c, yi) {
-        var here = items.filter(function (d) { return d.year === y && d.cls === c.key; });
-        cells.push({ year: y, cls: c, x: xi, y: yi, items: here });
-      });
-    });
-
-    var wrap = doc.createElement('div');
-    wrap.className = 'er-seq';
-    wrap.innerHTML = '<div class="er-seq-bar"><button class="er-btn er-seq-play" type="button" aria-pressed="false">' +
-      '<svg class="er-icon"><use href="#er-i-play"></use></svg> <span>Play the catalog</span></button>' +
-      '<p class="er-seq-key">Each lit square is a project below. Wet is the kick, hard the snare, infra the hat, soft the tom.</p></div>' +
-      '<div class="er-seq-grid" aria-hidden="true"></div>';
-    built.parentNode.insertBefore(wrap, built);
-    var grid = wrap.querySelector('.er-seq-grid'), btn = wrap.querySelector('.er-seq-play');
-    var svg = d3.select(grid).append('svg').attr('class', 'er-seq-svg');
-    var playhead, rects, W = 0, H = 0, lab = 54, top = 26, cw = 0, ch = 0;
-
-    function draw() {
-      W = grid.clientWidth || 600;
-      ch = W < 520 ? 34 : 44;
-      lab = W < 520 ? 42 : 58;
-      cw = (W - lab) / years.length;
-      H = top + ch * CLASSES.length + 4;
-      svg.attr('viewBox', '0 0 ' + W + ' ' + H).attr('width', W).attr('height', H);
-      svg.selectAll('*').remove();
-      svg.append('g').selectAll('text').data(years).join('text')
-        .attr('class', 'er-seq-year').attr('x', function (d, i) { return lab + cw * i + cw / 2; }).attr('y', 16)
-        .attr('text-anchor', 'middle').text(function (d) { return W < 520 ? "'" + d.slice(2) : d; });
-      svg.append('g').selectAll('text').data(CLASSES).join('text')
-        .attr('class', 'er-seq-cls').attr('x', 0).attr('y', function (d, i) { return top + ch * i + ch / 2 + 4; })
-        .text(function (d) { return d.label; });
-      playhead = svg.append('rect').attr('class', 'er-seq-head').attr('y', top - 4).attr('height', ch * CLASSES.length + 6)
-        .attr('width', cw).attr('x', lab).attr('opacity', 0);
-      var g = svg.append('g').selectAll('g').data(cells).join('g')
-        .attr('class', function (d) { return 'er-seq-cell' + (d.items.length ? ' is-lit' : ''); })
-        .attr('transform', function (d) { return 'translate(' + (lab + cw * d.x + cw / 2) + ',' + (top + ch * d.y + ch / 2) + ')'; });
-      rects = g.append('rect')
-        .attr('x', -(cw - 6) / 2).attr('y', -(ch - 6) / 2).attr('width', cw - 6).attr('height', ch - 6)
-        .attr('fill', function (d) { return d.items.length ? d.cls.ink : 'none'; });
-      g.filter(function (d) { return d.items.length > 1; }).append('text')
-        .attr('class', 'er-seq-n').attr('text-anchor', 'middle').attr('y', 5).text(function (d) { return '×' + d.items.length; });
-      g.append('title').text(function (d) {
-        return d.items.length ? d.year + ' · ' + d.items.map(function (i) { return i.title; }).join(', ') : d.year + ' · ' + d.cls.label + ': nothing filed';
-      });
-      g.filter(function (d) { return d.items.length; }).style('cursor', 'pointer').on('click', function (e, d) { hit(d, 0); });
-    }
-
-    function hit(d, at) {
-      d.items.forEach(function (it, k) {
-        synth.tone(synth.freq(d.cls.base + ((d.x + k * 2) % 5)), { at: at, dur: 0.3, vel: 0.32, wave: d.cls.key === 'hard' ? 'square' : 'triangle' });
-        it.el.classList.add('er-artifact--hit');
-        setTimeout(function () { it.el.classList.remove('er-artifact--hit'); }, 420);
-      });
-      if (d.items.length) synth.drum(d.cls.drum, at);
-      var node = svg.selectAll('.er-seq-cell').filter(function (c) { return c === d; });
-      if (show.motion) {
-        node.select('rect').interrupt().attr('transform', 'scale(1.18)')
-          .transition().duration(260).ease(d3.easeBackOut).attr('transform', 'scale(1)');
-      }
-    }
-
-    var timer = null, col = -1, BEAT = 380;
-    function stop() {
-      if (timer) clearInterval(timer);
-      timer = null; col = -1;
-      playhead.attr('opacity', 0);
-      btn.setAttribute('aria-pressed', 'false');
-      btn.querySelector('span').textContent = 'Play the catalog';
-      btn.querySelector('use').setAttribute('href', '#er-i-play');
-    }
-    function step() {
-      col++;
-      if (col >= years.length) { stop(); return; }
-      var x = lab + cw * col;
-      if (show.motion) playhead.attr('opacity', 1).transition().duration(120).attr('x', x);
-      else playhead.attr('opacity', 1).attr('x', x);
-      cells.filter(function (c) { return c.x === col && c.items.length; }).forEach(function (c) { hit(c, 0); });
-    }
-    btn.addEventListener('click', function () {
-      if (timer) { stop(); return; }
-      synth.ctx();
-      btn.setAttribute('aria-pressed', 'true');
-      btn.querySelector('span').textContent = 'Stop';
-      btn.querySelector('use').setAttribute('href', '#er-i-pause');
-      playhead.attr('x', lab);
-      step();
-      timer = setInterval(step, BEAT);
-    });
-
-    draw();
-    var rz = 0;
-    window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { var was = timer; if (was) stop(); draw(); }, 150); });
-  })();
-
-  /* ---- the keyboard is an instrument ----
-     After Patatap: outside a form, every letter or digit plays a note
-     and throws a shape on the screen. After Typatone: inside the
-     contact form, typing plays your message back, quietly, one note a
-     letter. Keys with a modifier, held keys and every other key are
-     left alone, so shortcuts, Tab, Enter and the arrows work as ever. */
-  (function () {
-    var SHAPES = d3 ? [d3.symbolCircle, d3.symbolStar, d3.symbolTriangle, d3.symbolDiamond, d3.symbolCross, d3.symbolWye, d3.symbolSquare] : [];
-    var INKS = ['#f2ff3d', '#ff2d6f', '#f5f2e8'];
-    var layer = null, live = 0;
-    function burst(code) {
-      if (!d3 || !show.motion || live > 24) return;
-      if (!layer) layer = d3.select(doc.body).append('svg').attr('class', 'er-keys-layer').attr('aria-hidden', 'true').attr('focusable', 'false');
-      var w = window.innerWidth, h = window.innerHeight;
-      var x = w * (0.12 + 0.76 * Math.random()), y = h * (0.18 + 0.64 * Math.random());
-      var ink = INKS[code % INKS.length], g = layer.append('g').attr('transform', 'translate(' + x + ',' + y + ')');
-      live++;
-      g.append('circle').attr('r', 6).attr('fill', 'none').attr('stroke', ink).attr('stroke-width', 4)
-        .transition().duration(700).ease(d3.easeCubicOut).attr('r', 130).attr('stroke-width', 0.5).style('opacity', 0);
-      g.append('path').attr('d', d3.symbol(SHAPES[code % SHAPES.length], 3600)()).attr('fill', ink)
-        .attr('transform', 'scale(0.1) rotate(0)')
-        .transition().duration(520).ease(d3.easeBackOut.overshoot(2.4)).attr('transform', 'scale(1) rotate(' + (code % 2 ? 90 : -90) + ')')
-        .transition().duration(380).ease(d3.easeCubicIn).attr('transform', 'scale(0.6) rotate(180)').style('opacity', 0);
-      d3.range(7).forEach(function (i) {
-        var a = (i / 7) * Math.PI * 2 + code, r = 70 + 50 * Math.random();
-        g.append('circle').attr('r', 5).attr('fill', INKS[(code + i) % INKS.length])
-          .transition().duration(650).ease(d3.easeCubicOut)
-          .attr('cx', Math.cos(a) * r).attr('cy', Math.sin(a) * r).attr('r', 1).style('opacity', 0);
-      });
-      setTimeout(function () { g.remove(); live--; }, 1150);
-    }
-    doc.addEventListener('keydown', function (e) {
-      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-      var k = (e.key || '').toLowerCase();
-      if (!/^[a-z0-9]$/.test(k)) return;
-      var code = /[0-9]/.test(k) ? 26 + +k : k.charCodeAt(0) - 97;
-      var t = e.target || {};
-      var field = t.isContentEditable || /^(input|textarea|select)$/i.test(t.tagName || '');
-      if (field) {
-        /* Typatone: only in the contact form, and only for typing */
-        if (t.form && t.form.getAttribute('name') === 'contact' && /^(text|email|textarea)$/i.test(t.type || t.tagName)) {
-          var vowel = 'aeiou'.indexOf(k) >= 0;
-          synth.tone(synth.freq((code % 10) + (vowel ? 10 : 5)), { wave: 'sine', dur: 0.22, vel: 0.14 });
-        }
-        return;
-      }
-      synth.tone(synth.freq(code % 15 + 3), { wave: 'triangle', dur: 0.4, vel: 0.42 });
-      burst(code);
-    });
-  })();
-
-  /* ---- the headline is a xylophone ----
-     Sweep across the hero's three words and each letter rings, one
-     step up the scale at a time, and hops. The words stay whole for
-     screen readers: the letters are a decorative copy beside them. */
-  var headline = doc.querySelector('.sqsrte-scaled-text h1');
-  if (headline) (function () {
-    var letters = [];
-    function split(node) {
-      [].slice.call(node.childNodes).forEach(function (n) {
-        if (n.nodeType === 1 && n.tagName !== 'BR') { split(n); return; }
-        if (n.nodeType !== 3 || !n.textContent.trim()) return;
-        var frag = doc.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(function (part) {
-          if (!part) return;
-          if (/^\s+$/.test(part)) { frag.appendChild(doc.createTextNode(part)); return; }
-          var word = doc.createElement('span');
-          word.className = 'er-xylo-word';
-          var said = doc.createElement('span');
-          said.className = 'er-sr';
-          said.textContent = part;
-          var shown = doc.createElement('span');
-          shown.setAttribute('aria-hidden', 'true');
-          part.split('').forEach(function (ch) {
-            var l = doc.createElement('span');
-            l.className = 'er-xylo';
-            l.textContent = ch;
-            l.dataset.i = letters.length;
-            letters.push(l);
-            shown.appendChild(l);
-          });
-          word.appendChild(said); word.appendChild(shown);
-          frag.appendChild(word);
-        });
-        node.replaceChild(frag, n);
-      });
-    }
-    split(headline);
-    headline.classList.add('er-xylo-ready');
-    var last = null;
-    function ring(l) {
-      if (!l || l === last) return;
-      last = l;
-      var i = +l.dataset.i;
-      synth.tone(synth.freq(i % 15 + 5), { wave: 'triangle', dur: 0.3, vel: 0.3 });
-      if (!show.motion) return;
-      l.classList.remove('er-xylo--hop');
-      void l.offsetWidth;
-      l.classList.add('er-xylo--hop');
-    }
-    headline.addEventListener('pointermove', function (e) {
-      var el = doc.elementFromPoint(e.clientX, e.clientY);
-      if (el && el.classList && el.classList.contains('er-xylo')) ring(el);
-    });
-    headline.addEventListener('pointerdown', function (e) {
-      if (e.target.classList && e.target.classList.contains('er-xylo')) { last = null; ring(e.target); }
-    });
-    headline.addEventListener('pointerleave', function () { last = null; });
-  })();
 
   /* ---- the zine is a waveform ----
      Every numbered piece is a bar, oldest on the left, as tall as it is
@@ -1194,7 +663,7 @@
         live.className = 'er-availability-live';
         el.appendChild(live);
       }
-      live.textContent = ' · ' + (open ? 'doors open' : 'after hours') +
+      live.textContent = ' · ' + (open ? 'office hours' : 'after hours') +
                          ', ' + clock + ' in San Francisco';
       el.setAttribute('data-er-open', open ? 'yes' : 'no');
     });

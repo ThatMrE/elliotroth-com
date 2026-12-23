@@ -34,8 +34,6 @@ body:has(.er-reef.is-under) .er-top {
   --er-ink: #062a3a;
 }
 body:has(.er-reef.is-under) .er-menu[open] > .er-nav { background: #062a3a; }
-/* and so does the site's SOUND switch, which reads the same variables */
-body:has(.er-reef.is-under) .er-sound { --er-acid: #8fe0e0; --er-hot: #f08a6a; }
 
 /* Without the water: a grid of captions, so the homepage is not a mile of list. */
 .er-reef:not(.is-live) .er-reef-flow {
@@ -319,8 +317,8 @@ body:has(.er-reef.is-under) .er-sound { --er-acid: #8fe0e0; --er-hot: #f08a6a; }
 .er-reef-tag:hover { background: #fff; }
 .er-reef-pause {
   position: fixed;
-  /* top right, under the header: the foot of the window belongs to the cards on
-     a phone and to the site's SOUND switch everywhere */
+  /* top right, under the header: the foot of the window belongs to the cards
+     on a phone */
   top: calc(var(--reef-top, 0px) + 12px);
   right: 14px;
   z-index: 5;
