@@ -407,7 +407,7 @@ body:has(.er-reef.is-under) .er-menu[open] > .er-nav { background: #062a3a; }
 .er-reef-nav a { padding: 7px 14px; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
 .er-reef-things > summary,
 .er-reef-more summary { padding-inline: 18px; box-shadow: none; }
-.er-reef-tag { padding: 5px 12px; }
+.er-reef-tag { padding: 5px 12px; transition: opacity 0.2s ease; }
 .er-reef-pause { padding: 9px 16px; }
 
 @media (max-width: 760px), (max-height: 520px) {

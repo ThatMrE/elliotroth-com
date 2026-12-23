@@ -733,8 +733,10 @@ async function start() {
       const sx = clamp(raw, half, W - half); // a tag stays whole at the edge of the window
       const show = front && i !== active && (beside() || active < 0) && raw > -40 && raw < W + 40 && sy > 40 && sy < H - 20
         && !covered.some(k => sx > k[0] && sx < k[1] && sy > k[2] && sy < k[3]);
-      c.tag.style.opacity = show ? String(clamp(1.15 - (d - 14) / 26, 0, 1)) : '0';
-      c.tag.style.pointerEvents = show ? 'auto' : 'none';
+      // a name is either readable or absent: a half-faded label is text nobody can read
+      const near = show && d < 36;
+      c.tag.style.opacity = near ? '1' : '0';
+      c.tag.style.pointerEvents = near ? 'auto' : 'none';
       c.tag.style.transform = `translate(${Math.round(sx)}px,${Math.round(sy)}px) translate(-50%,-100%)`;
       const want = Math.max(c.want || 0, i === hover ? 1 : 0);
       if (Math.abs(c.lit.value - want) > 0.005) { c.lit.value += (want - c.lit.value) * 0.12; dirty = true; }

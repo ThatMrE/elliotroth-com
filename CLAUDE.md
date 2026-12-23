@@ -239,6 +239,9 @@ subject. It has no list of its own: it takes the archive's items.
   of fish come from the block's own data (`#er-reef-data`). The ray, the
   jellyfish, the sea grass and the snow stand for nothing, and the script says
   so. Don't give scenery a meaning, and don't feed the reef invented numbers.
+  A coral's name tag over the water is either fully shown or absent (it
+  appears when the camera is near enough); it is never left half-faded,
+  because the contrast check counts `opacity`.
 - **three.js** is vendored as `assets/vendor/three-0.170.0.module.min.js`
   (licence beside it), the last release that ships one minified file. It is
   fetched only when the water can be drawn. Never from a CDN.
@@ -359,8 +362,9 @@ python3 -m http.server 8899
 ```
 
 Then, across `/index.html`, `/archive/`, `/mind/`, `/portfolio/`, `/portfolio/websites/`,
-`/contact/`, `/feedback/`, `/press/`, `/music/`, `/rider/`, `/404.html`, `/research/` and every `/research/<slug>/`,
-`/writing/` and every `/writing/<slug>/`:
+`/contact/`, `/feedback/`, `/press/`, `/music/`, `/rider/`, `/404.html`,
+`/research/` and every `/research/<slug>/`, `/writing/` and every
+`/writing/<slug>/`:
 
 - no horizontal page scroll at 1280, 768, 390 and 360
   (`document.documentElement.scrollWidth <= window.innerWidth`)
@@ -373,7 +377,10 @@ Then, across `/index.html`, `/archive/`, `/mind/`, `/portfolio/`, `/portfolio/we
 - no broken images, and any new link returns 200
 - no contrast failure below WCAG AA — compositing translucent backgrounds,
   and skipping `clip-path: inset(50%)` visually-hidden elements, or the check
-  reports false positives on every card
+  reports false positives on every card. Count `opacity` on the element and
+  its ancestors as well as the colour's own alpha: a label dimmed both ways
+  passes a check that only reads the colour. Text whose opacity comes to
+  0 is not shown at all, so skip it, as with `display: none`
 
 Playwright lives at `/opt/node22/lib/node_modules/playwright` with Chromium
 preinstalled (`PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers`) — don't run
