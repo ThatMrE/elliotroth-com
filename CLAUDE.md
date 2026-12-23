@@ -214,9 +214,11 @@ archive's items, so rebuild it after the archive and it grows with the work.
   button (WCAG 2.2.2). Under `prefers-reduced-motion` it starts paused and the
   camera cuts instead of gliding. A machine that cannot keep up gets a smaller
   picture, not a slower one.
-- Headless Chromium here drops the bottom strip of a WebGL canvas from a
-  full-window screenshot while the site header is fixed. The buffer is whole;
-  capture with `#header{position:absolute}` to see it.
+- **The water starts under the header, never behind it.** The script measures
+  the sticky site header into `--reef-top` and the canvas begins below it. A
+  WebGL canvas half hidden by an opaque sticky bar lost a strip of its picture
+  as tall as the bar, at the bottom edge, in the Chromium used to check this.
+  Don't let the canvas run under the header again.
 
 ## Anonymous feedback (`/feedback/`)
 

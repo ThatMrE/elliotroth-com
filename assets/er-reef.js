@@ -35,6 +35,14 @@ async function start() {
   const V3 = THREE.Vector3;
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'default' });
+  // The water starts under the site header when that header stays on screen.
+  const bar = [...document.querySelectorAll('header')].find(h => !root.contains(h));
+  const clear = () => {
+    const pinned = bar && /sticky|fixed/.test(getComputedStyle(bar).position);
+    root.style.setProperty('--reef-top', (pinned ? Math.round(bar.getBoundingClientRect().height) : 0) + 'px');
+  };
+  clear();
+  window.addEventListener('resize', clear);
   root.classList.add('is-live');
 
   /* ------------------------------------------------------------- palette */
@@ -577,7 +585,7 @@ async function start() {
 
   // Which coral the page is on: the card nearest the middle of the window.
   function locate() {
-    const mid = window.innerHeight * 0.55;
+    const sb = stage.getBoundingClientRect(), mid = sb.top + sb.height * 0.52;
     let now = -1;
     if (sections.length && sections[sections.length - 1].getBoundingClientRect().bottom < mid * 0.6) now = -2; // past the last one
     else for (let i = 0; i < sections.length; i++) {
