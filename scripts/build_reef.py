@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Build /reef/: everything on the site, sorted by subject, as a coral reef.
+"""Build the reef that opens the homepage: everything on the site, sorted by
+subject, as a coral reef.
 
-    python3 scripts/build_reef.py          # write reef/index.html
+    python3 scripts/build_reef.py          # rewrite the reef block in index.html
     python3 scripts/build_reef.py --check  # print what landed where, write nothing
+
+The script owns exactly one block in index.html, between the reef:start and
+reef:end comments, and the two lines in its head that load the reef's
+stylesheet and script. It refuses to run unless each marker appears once.
 
 The things are the archive's own items (scripts/build_archive.py), so the
 reef has no list of its own: add work anywhere on the site, rebuild, and it
@@ -10,8 +15,11 @@ grows. reef/_src/reef.json holds the corals (topics) and the rules that put
 an item on one. Each coral is a subject; each fish is one item, and its
 species is the kind of thing it is.
 
-The page is complete without scripts: every coral is a section with its
-things as links. assets/er-reef.js draws the water over that when it can.
+The block is complete without scripts: every coral is a card whose things
+unfold as links. assets/er-reef.js draws the water over that when it can.
+
+Run it last: it reads the archive's items, which are read from the rest of
+the homepage, the writing and the research.
 """
 import html
 import json
@@ -27,6 +35,10 @@ import build_archive as ba  # noqa: E402
 
 ROOT = bw.ROOT
 CFG = os.path.join(ROOT, 'reef', '_src', 'reef.json')
+PAGE = os.path.join(ROOT, 'index.html')
+START, END = '<!-- reef:start -->', '<!-- reef:end -->'
+HEAD = ('<link href="/assets/er-reef.css" rel="stylesheet"/>\n'
+        '<script src="/assets/er-reef.js" type="module"></script>')
 esc = bw.esc
 FORMS = ('branch', 'fan', 'brain', 'table', 'tube')
 COLOURS = ('seafoam', 'coral', 'sand', 'lilac', 'gold')  # the reef's own calm palette
@@ -137,7 +149,7 @@ def tally(things):
     return ', '.join(parts)
 
 
-def page(topics, reef):
+def block(topics, reef):
     total = sum(len(v) for v in reef.values())
     labels = {o[0]: o[1] for o in ba.OBJECTS}
     species = [o[0] for o in ba.OBJECTS]
@@ -162,8 +174,8 @@ def page(topics, reef):
             f'<p class="er-eyebrow">Coral {ti + 1:02d} of {len(topics):02d}</p>'
             f'<h2 class="er-reef-h">{esc(t["label"])}</h2>'
             f'<p class="er-reef-count"><b>{len(things)}</b> fish: {tally(things)}</p>'
-            # open, so the list is there without scripts; on a phone the script folds it to a caption
-            f'<details class="er-reef-things" open><summary>The {len(things)} things</summary>'
+            # folded, so the homepage is short without scripts; the script unfolds it where there is room
+            f'<details class="er-reef-things"><summary>The {len(things)} things</summary>'
             f'<ul class="er-reef-list">{"".join(rows)}</ul>{more}</details></div>\n</section>')
     nav = ''.join(f'<li><a href="#{esc(t["key"])}"><b>{esc(t["label"])}</b> '
                   f'<span class="er-pill-year">{len(reef[t["key"]])}</span></a></li>' for t in topics)
@@ -178,49 +190,68 @@ def page(topics, reef):
         'fish': fish,
     }
     blob = json.dumps(data, separators=(',', ':')).replace('</', '<\\/')
-    body = f'''<section class="er-reef" id="reef">
+    # The headline, the two buttons and the sticker are the old hero's, word for word.
+    return f'''<section class="er-reef" id="reef">
 <div class="er-reef-stage">
 <canvas aria-hidden="true" class="er-reef-canvas"></canvas>
 </div>
 <div class="er-reef-flow">
 <header class="er-reef-intro">
 <div class="er-reef-card er-reef-card--intro">
-<p class="er-eyebrow">The reef</p>
-<h1 class="er-h2">Everything I do, <span class="er-reef-a">grown into</span> <span class="er-reef-b">one reef.</span></h1>
-<p class="er-lede">Each coral is a subject. Each fish is one thing I built, wrote, said or won, and it lives on the coral it belongs to. Scroll to swim.</p>
+<div class="sqsrte-scaled-text"><h1>Storyteller. <br/><span class="er-reef-a">Inventor.</span> <br/><span class="er-reef-b">Community Builder.</span></h1></div>
+<p class="er-lede">Everything I do, grown into one reef. Each coral is a subject. Each fish is one thing I built, wrote, said or won. Scroll to swim.</p>
+<p class="er-hero-cta"><a href="/contact/">Book me to speak</a><a href="/#work-with-me">Hire me to consult</a></p>
+<p class="er-hero-note"><span class="er-sticker" data-er-availability>Booking now &middot; SF &middot; will travel</span></p>
 <p class="er-zine-count"><span><b>{total}</b> fish</span><span><b>{len(topics)}</b> corals</span><span><b>{sum(1 for s in species if counts[s])}</b> species</span></p>
 <nav aria-label="Corals"><ul class="er-reef-nav">{nav}</ul></nav>
 <p class="er-eyebrow er-reef-key">Who lives here</p>
 <ul class="er-reef-legend">{legend}</ul>
+<p class="er-reef-skip"><a href="#whoami">Skip the reef</a></p>
 </div>
 </header>
 {chr(10).join(cards)}
 <footer class="er-reef-outro">
 <div class="er-reef-card">
 <p class="er-eyebrow">Surfacing</p>
-<p class="er-reef-note">The fish are sorted by Elliot&rsquo;s own groupings first, then by the words in their titles. One on the wrong coral? <a href="/feedback/">Tell me</a>. For the same things in date order, open <a href="/archive/">the archive</a>.</p>
+<p class="er-reef-note">Sorted by my own groupings first, then by the words in each title. One on the wrong coral? <a href="/feedback/">Tell me</a>. For the same things in date order, open <a href="/archive/">the archive</a>.</p>
 </div>
 </footer>
 </div>
 <button aria-pressed="false" class="er-reef-pause" hidden type="button">Pause the water</button>
 <script id="er-reef-data" type="application/json">{blob}</script>
 </section>'''
-    desc = (f'Everything Elliot Roth does, sorted by subject and grown into one coral reef: '
-            f'{total} things on {len(topics)} corals.')
-    head = ('\n<link href="/assets/er-reef.css" rel="stylesheet"/>'
-            '\n<script src="/assets/er-reef.js" type="module"></script>')
-    h = bw.page('The reef', desc, '/reef/', body, extra_head=head)
-    h = h.replace(' aria-current="page"', '')
-    return h.replace('<article class="sections er-zine" id="sections">', '<article class="sections er-reefpage" id="sections">')
+
+
+def install(html):
+    """Put the block between its markers in index.html, and its two lines in the head."""
+    page = open(PAGE, encoding='utf-8').read()
+    for mark in (START, END):
+        if page.count(mark) != 1:
+            fail(f'index.html must hold {mark} exactly once (found {page.count(mark)})')
+    i, j = page.index(START) + len(START), page.index(END)
+    if i > j:
+        fail('the reef markers in index.html are the wrong way round')
+    rest = page[:i] + page[j:]
+    ids = re.findall(r'\bid="([^"]+)"', html)
+    clash = sorted(set(ids) & set(re.findall(r'\bid="([^"]+)"', rest)) | {x for x in ids if ids.count(x) > 1})
+    if clash:
+        fail(f'these ids would appear twice on the homepage: {", ".join(clash)}. Rename the coral.')
+    page = page[:i] + '\n' + html + '\n' + page[j:]
+    if '/assets/er-reef.js' not in page:
+        frame = '<link href="/assets/er-frame.css" rel="stylesheet"/>'
+        if page.count(frame) != 1:
+            fail('cannot find where to load the reef in the head of index.html')
+        page = page.replace(frame, frame + '\n' + HEAD)
+    bw.write('index.html', page)
 
 
 def sitemap():
+    """The reef has no address of its own any more: /reef/ redirects to the homepage."""
     path = os.path.join(ROOT, 'sitemap.xml')
     t = open(path, encoding='utf-8').read()
-    t = re.sub(r'  <url>\s*<loc>' + re.escape(bw.SITE) + r'/reef/</loc>.*?</url>\n', '', t, flags=re.S)
-    block = (f'  <url>\n    <loc>{bw.SITE}/reef/</loc>\n    <changefreq>monthly</changefreq>\n'
-             f'    <priority>0.7</priority>\n  </url>\n')
-    bw.write('sitemap.xml', t.replace('</urlset>', block + '</urlset>'))
+    cut = re.sub(r'  <url>\s*<loc>' + re.escape(bw.SITE) + r'/reef/</loc>.*?</url>\n', '', t, flags=re.S)
+    if cut != t:
+        bw.write('sitemap.xml', cut)
 
 
 def main():
@@ -233,7 +264,7 @@ def main():
             for i in reef[t['key']]:
                 print(f'  {i["kind"]:<10} {i["year"] or "----"}  {i["title"]}')
         return
-    bw.write('reef/index.html', page(topics, reef))
+    install(block(topics, reef))
     sitemap()
     sizes = ', '.join(f'{t["key"]} {len(reef[t["key"]])}' for t in topics)
     print(f'built the reef: {sum(len(v) for v in reef.values())} fish on {len(topics)} corals ({sizes})')

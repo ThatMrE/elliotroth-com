@@ -1,5 +1,5 @@
-/* The reef (/reef/). Progressive enhancement: the page under this is a list
-   of corals with their things as links, and it is complete without it.
+/* The reef that opens the homepage. Progressive enhancement: the block under
+   this is a grid of corals with their things as links, and it is complete without it.
 
    What is drawn is the page's own data (#er-reef-data, printed by
    scripts/build_reef.py): one coral per subject, sized by how much is on it,
@@ -15,7 +15,7 @@ const blob = document.getElementById('er-reef-data');
 if (root && blob) {
   start().catch(err => {
     console.warn('reef: staying as a list', err);
-    root.classList.remove('is-live', 'is-hover');
+    root.classList.remove('is-live', 'is-hover', 'is-under');
   });
 }
 
@@ -776,7 +776,11 @@ async function start() {
     if (should && !running) { running = true; last = performance.now(); dirty = true; requestAnimationFrame(frame); }
     else if (!should) running = false;
   }
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; pauseBtn.hidden = !visible; run(); }).observe(stage);
+  new IntersectionObserver(es => {
+    visible = es[0].isIntersecting; pauseBtn.hidden = !visible;
+    root.classList.toggle('is-under', visible); // the site header wears the reef's colours while the water is up
+    run();
+  }).observe(root); // the section, not the canvas: the canvas is fixed and always "on screen"
   document.addEventListener('visibilitychange', run);
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); running = false; });
   canvas.addEventListener('webglcontextrestored', () => { resize(); run(); });
@@ -834,8 +838,9 @@ async function start() {
   };
   ['pointerover', 'pointerout', 'focusin', 'focusout'].forEach(t => root.addEventListener(t, light));
 
-  // On a phone a card is a caption: its list folds away until it is asked for.
-  if (window.matchMedia('(max-width: 760px), (max-height: 520px)').matches) root.querySelectorAll('.er-reef-things').forEach(d => { d.open = false; });
+  // The lists are folded in the markup, to keep the homepage short without the water.
+  // Beside the water there is room for them; on a phone a card stays a caption.
+  if (!window.matchMedia('(max-width: 760px), (max-height: 520px)').matches) root.querySelectorAll('.er-reef-things').forEach(d => { d.open = true; });
   // Let the shoal find its places before anyone looks, so a paused reef is not a clump.
   setPlaying(playing);
   time = 5; drift(time);
