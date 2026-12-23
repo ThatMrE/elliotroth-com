@@ -333,7 +333,9 @@ Then, across `/index.html`, `/archive/`, `/mind/`, `/portfolio/`, `/portfolio/we
 - no broken images, and any new link returns 200
 - no contrast failure below WCAG AA — compositing translucent backgrounds,
   and skipping `clip-path: inset(50%)` visually-hidden elements, or the check
-  reports false positives on every card
+  reports false positives on every card. Count `opacity` on the element and
+  its ancestors as well as the colour's own alpha: a label dimmed both ways
+  passes a check that only reads the colour
 
 Playwright lives at `/opt/node22/lib/node_modules/playwright` with Chromium
 preinstalled (`PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers`) — don't run
