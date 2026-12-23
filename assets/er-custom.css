@@ -1764,6 +1764,13 @@ button.button {
 }
 .er-section--light .er-stat b { color: #14100a; }
 .er-section--light .er-stat span { color: rgba(20, 16, 10, 0.82); }
+/* The small meta labels take the 70% ink and are then dimmed again with
+   opacity. On black that still reads. On newsprint the two together fell
+   under 4.5:1 (3.09 to 4.19), so here the second dimming is eased. */
+.er-section--light .er-gig-body .er-gig-sub,
+.er-section--light .er-gig-note,
+.er-section--light .er-media .er-media-meta,
+.er-section--light .er-pills .er-pill-year { opacity: 0.88; }
 
 /* ---- the portfolio hero joins the flyer ---- */
 .er-hero-band,
@@ -2924,7 +2931,8 @@ html:not(.er-zine-live) .er-zine-showing { display: none; }
   box-shadow: 4px 4px 0 #14100a;
 }
 
-.er-zine-of { opacity: 0.75; }
+/* 0.88, not lower: this sits on the paper card over a 68% ink, and 0.75 was 3.63:1. */
+.er-zine-of { opacity: 0.88; }
 
 .er-specimen-title {
   margin: 14px 0 12px;
