@@ -806,7 +806,7 @@ def mind_page(pieces, elsewhere, books):
         if k in shelves_used:
             nodes.append({'id': 's:' + k, 'k': 'shelf', 't': SHELVES[k][0], 's': 'a shelf in the zine'})
     for c in classes_used:
-        nodes.append({'id': 'c:' + c, 'k': 'class', 't': c, 'c': c, 's': 'a class in the back catalog'})
+        nodes.append({'id': 'c:' + c, 'k': 'class', 't': c, 'c': c, 's': 'a kind of thing I built'})
     for y in sorted(years):
         nodes.append({'id': 'y' + y, 'k': 'year', 't': y, 'y': y, 's': 'a year'})
     data = json.dumps({'nodes': nodes, 'links': links}, ensure_ascii=False).replace('</', '<\\/')
@@ -844,7 +844,7 @@ def mind_page(pieces, elsewhere, books):
 <dl class="er-map-years">
 {chr(10).join(rows)}
 </dl>
-<div class="er-actions"><a class="er-btn" href="/writing/">The zine</a><a class="er-btn er-btn--ghost" href="/#built">The back catalog</a><a class="er-btn er-btn--ghost" href="/archive/">The whole archive</a></div>
+<div class="er-actions"><a class="er-btn" href="/writing/">The zine</a><a class="er-btn er-btn--ghost" href="/#built">Things I built</a><a class="er-btn er-btn--ghost" href="/archive/">The whole archive</a></div>
 </div>
 </section>'''
     desc = 'A map of everything Elliot Roth has written and built, connected by year and by kind.'

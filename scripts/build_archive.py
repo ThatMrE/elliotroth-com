@@ -395,6 +395,16 @@ BENCH = {
 }
 
 
+def swell(width, top=240, depth=6, step=60):
+    """The bench stands in water: one line of small waves under it, as a closed shape."""
+    d, x, up = [f'M0 {top}'], 0, True
+    while x < width:
+        d.append(f'q{step / 2:g} {-depth if up else depth} {step} 0')
+        x += step
+        up = not up
+    return ''.join(d) + f'V{top + 12}H0Z'
+
+
 def bench(counts):
     slots, w = [], 120
     gap = 12
@@ -407,17 +417,14 @@ def bench(counts):
                      f'aria-label="{esc(label)}: {n} on the archive">'
                      f'<rect class="er-bench-hit" x="0" y="0" width="120" height="190" fill="#000" fill-opacity="0" pointer-events="all"/>'
                      f'<g class="er-bench-art">{BENCH[key]}</g>'
-                     f'<rect class="er-bench-tag" x="4" y="158" width="112" height="30"/>'
+                     f'<rect class="er-bench-tag" x="4" y="158" width="112" height="30" rx="15"/>'
                      f'<text class="er-bench-label" x="60" y="178">{esc(label.upper())} {n}</text></a>')
         x += w + gap
     width = x + 6
     return (f'<svg class="er-bench-svg" viewBox="0 0 {width} 260" role="group" aria-label="The bench: '
             f'pick something up to see where it shows up" style="min-width:{width * 0.62:.0f}px">'
-            '<defs><pattern id="er-haz" width="18" height="18" patternUnits="userSpaceOnUse" '
-            'patternTransform="rotate(45)"><rect width="18" height="18" fill="#0b0b0b"/>'
-            '<rect width="9" height="18" fill="#f2ff3d"/></pattern></defs>'
             f'<path class="er-bench-top" d="M0 230H{width}"/>'
-            f'<path class="er-bench-edge" d="M0 234H{width}v16H0z"/>'
+            f'<path class="er-bench-edge" d="{swell(width)}"/>'
             + ''.join(slots) + '</svg>')
 
 
