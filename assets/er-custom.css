@@ -1750,6 +1750,12 @@ button.button {
 .er-section--light .er-topic span { color: #c4004a; }
 .er-section--light .er-takeaway { border-left-color: #c4004a; background: rgba(196, 0, 74, 0.06); }
 .er-section--light p a { color: var(--er-hot-ink); }
+/* The rule above only reaches a link inside a paragraph. One sitting straight
+   in a list item (the press kit's "Who to email") matched no rule at all and
+   took the browser's own link colour, 2.13:1 on newsprint. :where() keeps this
+   at zero specificity: it fills that gap and cannot outrank any rule that
+   already colours a link, here or on a dark band. */
+:where(.er-section--light) :where(a) { color: var(--er-hot-ink); }
 /* the stat slabs are a half-black panel, which goes muddy on newsprint */
 .er-section--light .er-stat {
   background: rgba(20, 16, 10, 0.04);
