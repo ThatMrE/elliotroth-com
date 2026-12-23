@@ -570,7 +570,7 @@ async function start() {
 
   /* ---------------------------------------------------------------- state */
   let W = 1, H = 1, pr = 1, active = -1, hover = -1, lit = -1, time = 0, last = 0, running = false, visible = true;
-  let playing = !still.matches, dirty = true;
+  let playing = !still.matches, dirty = true, shown = -1;
   const camPos = new V3(0, 9, 34), camLook = new V3(0, 2, 0), wantPos = camPos.clone(), wantLook = camLook.clone();
   const pointer = { on: false, x: 0, y: 0, o: new V3(), d: new V3(0, 0, -1) };
   const caster = new THREE.Raycaster(), tmp = new V3(), tmp2 = new V3();
@@ -583,6 +583,7 @@ async function start() {
     renderer.setPixelRatio(pr); renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.fov = W < H ? 62 : 48; camera.updateProjectionMatrix();
     snowSize.value = pr; dirty = true;
+    surface();
   }
   pr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 760 ? 1.5 : 1.75);
   resize();
@@ -776,11 +777,22 @@ async function start() {
     if (should && !running) { running = true; last = performance.now(); dirty = true; requestAnimationFrame(frame); }
     else if (!should) running = false;
   }
-  new IntersectionObserver(es => {
-    visible = es[0].isIntersecting; pauseBtn.hidden = !visible;
-    root.classList.toggle('is-under', visible); // the site header wears the reef's colours while the water is up
+  // The water is all there or not there at all. While the reef fills the window it
+  // shows whole; over the reef's last stretch it fades out in place, and it is gone
+  // before the page below starts to cover it. A canvas is never left half hidden.
+  function surface() {
+    const sb = stage.getBoundingClientRect(), left = root.getBoundingClientRect().bottom - sb.bottom;
+    const o = sb.height ? clamp(left / (sb.height * 0.45), 0, 1) : 0;
+    if (o === shown) return;
+    shown = o; visible = o > 0;
+    stage.style.opacity = String(o);
+    stage.style.visibility = visible ? 'visible' : 'hidden';
+    pauseBtn.hidden = !visible;
+    root.classList.toggle('is-under', o > 0.5); // the site header wears the reef's colours while the water is up
+    dirty = true;
     run();
-  }).observe(root); // the section, not the canvas: the canvas is fixed and always "on screen"
+  }
+  window.addEventListener('scroll', surface, { passive: true });
   document.addEventListener('visibilitychange', run);
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); running = false; });
   canvas.addEventListener('webglcontextrestored', () => { resize(); run(); });
@@ -847,6 +859,7 @@ async function start() {
   for (let k = 0; k < 150; k++) swim(1 / 30, k / 30);
   pose(1);
   locate(); aim(); camPos.copy(wantPos); camLook.copy(wantLook);
+  surface();
   if (location.hash.length > 1) {
     const at = sections.findIndex(s => s.id === decodeURIComponent(location.hash.slice(1)));
     if (at >= 0) go(at, true);

@@ -230,13 +230,16 @@ subject. It has no list of its own: it takes the archive's items.
   switch wear the reef's colours by having the variables they read
   overridden; below the reef they are the flyer's again. The shared frame is
   not touched, and the reef's colours go nowhere else.
-- **The water does not move.** The canvas is fixed to the window, below the
-  sticky header (measured into `--reef-top`), and the reef section clips it
-  (`clip-path: inset(0)`), so the flyer rises over the water like a curtain.
-  This is on purpose: a WebGL canvas slid under the opaque header lost a
-  strip of its picture as tall as the hidden part, at the bottom edge, in the
-  Chromium used to check this. Don't make the canvas sticky again, and don't
-  let it run under the header.
+- **The water is whole or it is gone.** The canvas is fixed to the window,
+  below the sticky header (measured into `--reef-top`), and shows only while
+  the reef fills the window behind it. Over the reef's last stretch the script
+  fades it out in place (`surface()`), so it is gone before the flyer starts
+  to cover it, and it comes back the same way on the way up. This is on
+  purpose: in the Chromium used to check this, a WebGL canvas that was partly
+  covered lost a strip of its picture as tall as the covered part, whether
+  the cover was the opaque header over a sticky canvas, the next section, or
+  a `clip-path`. Don't make the canvas sticky, clip it, or let anything
+  opaque overlap it.
 - **On a phone** (narrow, or short like a phone on its side) a card is a
   caption: coral, name, tally and one button that unfolds its list. A tap on
   a coral in the water swims to it, and a tap anywhere scatters the fish as a

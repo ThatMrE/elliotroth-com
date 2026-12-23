@@ -59,13 +59,14 @@ body:has(.er-reef.is-under) .er-sound { --er-acid: #86cdbb; --er-hot: #ee9480; }
 .er-reef:not(.is-live) .er-reef-skip { display: none; }
 
 .er-reef-stage { display: none; }
-/* The water does not move. The canvas is fixed to the window, below the site's
-   sticky header (the script measures the header into --reef-top), and the
-   reef section is the hole it shows through: clip-path clips a fixed child
-   to this box. So the page below rises over the water like a curtain, and the
-   canvas is never slid under the opaque header, where some browsers drop a
-   strip of a WebGL picture as tall as the part that is hidden. */
-.er-reef.is-live { clip-path: inset(0); }
+/* The water does not move, and it is never partly hidden. The canvas is fixed
+   to the window, below the site's sticky header (the script measures the
+   header into --reef-top). It only ever shows while the reef fills the window
+   behind it; as the reef's last stretch scrolls up, the script fades it out
+   in place, and the page below arrives over plain water-coloured ground.
+   This is deliberate: in the Chromium used to check this, a WebGL canvas
+   that was partly covered (by the opaque header, by the next section, or by
+   a clip) lost a strip of its picture as tall as the covered part. */
 .er-reef.is-live .er-reef-stage {
   display: block;
   position: fixed;
