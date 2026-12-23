@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Muppet Genomics Lab — Elliot Roth</title>
+<meta content="Felt has a genome. A 3D lab where you breed puppet creatures with real Mendelian rules, and a field guide that treats the Muppets as one family tree." name="description"/>
+<meta content="Muppet Genomics Lab — Elliot Roth" property="og:title"/>
+<meta content="Muppet Genomics Lab — Elliot Roth" itemprop="name"/>
+<meta content="Muppet Genomics Lab — Elliot Roth" name="twitter:title"/>
+<meta content="Elliot Roth" property="og:site_name"/>
+<meta content="https://elliotroth.com/research/muppet-genetics/" property="og:url"/>
+<meta content="https://elliotroth.com/research/muppet-genetics/" itemprop="url"/>
+<meta content="https://elliotroth.com/research/muppet-genetics/" name="twitter:url"/>
+<meta content="website" property="og:type"/>
+<meta content="Felt has a genome. A 3D lab where you breed puppet creatures with real Mendelian rules, and a field guide that treats the Muppets as one family tree." property="og:description"/>
+<meta content="Felt has a genome. A 3D lab where you breed puppet creatures with real Mendelian rules, and a field guide that treats the Muppets as one family tree." name="twitter:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://elliotroth.com/assets/content__v1__66d76c5e99577e5a4b2dc8ee__4575bf6f-d51e-4176-9e44-3387080fa08c__001_d4bb0ba2.jpg" property="og:image"/>
+<meta content="https://elliotroth.com/assets/content__v1__66d76c5e99577e5a4b2dc8ee__4575bf6f-d51e-4176-9e44-3387080fa08c__001_d4bb0ba2.jpg" name="twitter:image"/>
+<meta content="Elliot Roth" property="og:image:alt"/>
+<link href="https://elliotroth.com/research/muppet-genetics/" rel="canonical"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/assets/er-custom.css" rel="stylesheet"/>
+<link href="https://elliotroth.com/writing/feed.xml" rel="alternate" title="Elliot Roth: writing" type="application/rss+xml"/>
+<link href="/assets/er-frame.css" rel="stylesheet"/>
+
+
+</head>
+<body class="er-doc">
+<a class="er-skip" href="#page">Skip to content</a>
+<header class="er-top">
+<a class="er-brand" href="/">Elliot Roth</a>
+<details class="er-menu">
+<summary>Menu</summary>
+<nav class="er-nav" aria-label="Primary">
+<a href="/#work-with-me">Work With Me</a>
+<a href="/writing/">Writing</a>
+<a aria-current="page" href="/research/">Research</a>
+<a href="/music/">Music</a>
+<a href="/portfolio/">Portfolio</a>
+<a href="/community">Community</a>
+<a href="/contact/">Contact</a>
+<a class="er-nav-social" href="https://x.com/thatmre" rel="noopener">X</a>
+<a class="er-nav-social" href="https://www.linkedin.com/in/thatmre" rel="noopener">LinkedIn</a>
+</nav>
+</details>
+</header>
+<main class="container" id="page" role="main">
+<article class="sections er-lab" id="sections">
+<section class="er-section er-section--tint er-section--first er-exp-head" id="top">
+<div class="er-wrap">
+<nav aria-label="Breadcrumb" class="er-lab-crumb"><a href="/research/">research</a> <span aria-hidden="true">/</span> <a href="/research/#commons">commons</a></nav>
+<p class="er-exp-tag"><span>exp-21</span><span>commons</span><span>2026</span><span class="er-exp-status er-exp-status--on">live</span></p>
+<h1 class="er-h2">Muppet Genomics Lab</h1>
+<p class="er-lede">Felt has a genome. A 3D lab where you breed puppet creatures with real Mendelian rules, and a field guide that treats the Muppets as one family tree.</p>
+<dl class="er-readouts"><div><dt>genes</dt><dd>9</dd></div><div><dt>founders</dt><dd>5</dd></div><div><dt>characters to cross</dt><dd>25</dd></div><div><dt>lineages</dt><dd>5</dd></div><div><dt>mutation rate</dt><dd>8%</dd></div><div><dt>servers</dt><dd>0</dd></div></dl>
+<div class="er-actions"><a class="er-btn" href="https://muppet-genetics.netlify.app/" rel="noopener" target="_blank">Enter the lab &#8599;</a><a class="er-btn er-btn--ghost" href="https://muppet-genetics.netlify.app/lab/" rel="noopener" target="_blank">Breed in 3D &#8599;</a><a class="er-btn er-btn--ghost" href="https://muppet-genetics.netlify.app/field-guide/" rel="noopener" target="_blank">The field guide &#8599;</a><a class="er-btn er-btn--ghost" href="https://github.com/ThatMrE/muppet-genetics" rel="noopener" target="_blank">The code &#8599;</a></div>
+</div>
+</section>
+<section class="er-section er-section--light" id="notes">
+<div class="er-wrap er-wrap--read">
+<div class="er-prose">
+<h2>What it is</h2>
+<p>A joke that turned into a genetics teaching toy. Every creature in the 3D lab is a genome: nine genes, from head plan and colour to covering, eyes, mouth and temperament. Each gene is a pair of alleles. Pick two parents, breed them, and the child gets one allele from each. Founder alleles dominate. Colour blends. A recessive sincerity allele hides under every temperament until two copies meet. Each allele passed down has an 8% chance to mutate.</p>
+<p>The Punnett square for every gene sits beside the child, so you can see the odds before the roll and the result after. Keep a child, breed it again, and the pedigree rides along in the link.</p>
+<p>The field guide is the other half. It reads the Muppets, Sesame Street, Fraggle Rock, Dinosaurs and The Dark Crystal as one lineage: a phylogeny, a germline of the performers who carried each character, and a cross lab where any two of 25 characters can be bred, kept and bred again across generations.</p>
+<h2>How it is built</h2>
+<p>Static pages, no server, no build step. The creatures are rendered in the browser with Three.js: felt sheen, shell-texture fur, a hinged jaw. A genome is a short key in the URL, so a creature is a link. On phones it renders lighter and pauses when it is off screen.</p>
+<h2>What it is not</h2>
+<ul><li>Not real genetics. Mendel&#x27;s rules are real. The genes are invented.</li><li>Not canon. Canon notes appear only where a pairing exists on screen. Everything else is extrapolated.</li><li>Not affiliated with or endorsed by The Muppets Studio, Disney, Sesame Workshop or The Jim Henson Company. A fan project.</li></ul>
+</div>
+</div>
+</section>
+<section class="er-section er-section--light er-exp-foot" id="more">
+<div class="er-wrap er-wrap--read">
+
+<nav aria-label="More experiments" class="er-pager"><a href="/research/venus-clouds/" rel="prev"><span class="er-pager-k">&larr; exp-20</span><span class="er-pager-t">Venus cloud evidence</span></a></nav>
+<p class="er-sub-links"><a href="/research/">every experiment</a> <span aria-hidden="true">&middot;</span> <a href="/contact/">tell me where I am wrong</a></p>
+</div>
+</section>
+</article>
+</main>
+<footer class="er-foot">
+<p>Questions? <a href="/contact/">Say hi.</a></p>
+</footer>
+<svg aria-hidden="true" class="er-sprite" focusable="false" style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="er-i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></symbol>
+<symbol id="er-i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+<symbol id="er-i-hands" viewBox="0 0 24 24"><path d="M9 8a3 3 0 1 1 6 0M4 20v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/><circle cx="5.5" cy="8.5" r="2"/><circle cx="18.5" cy="8.5" r="2"/></symbol>
+<symbol id="er-i-pen" viewBox="0 0 24 24"><path d="M4 20h4L20 8a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m14 6 4 4"/></symbol>
+<symbol id="er-i-biohazard" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="6.4" r="4.3"/><circle cx="7.2" cy="14.8" r="4.3"/><circle cx="16.8" cy="14.8" r="4.3"/></symbol>
+<symbol id="er-i-hazard" viewBox="0 0 24 24"><path d="M12 3.2 22 20.4H2Z"/><path d="M12 10v4.2"/><path d="M12 17.2h.01"/></symbol>
+<symbol id="er-i-flask" viewBox="0 0 24 24"><path d="M10 3v6L4.5 18A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M9 3h6M7.5 14h9"/></symbol>
+<symbol id="er-i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3A4.5 4.5 0 0 1 15 18.5V20"/><path d="M16 5.5a3 3 0 0 1 0 5M18 20v-1.5a4.5 4.5 0 0 0-2-3.7"/></symbol>
+<symbol id="er-i-loop" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 15.5"/><path d="M4 20v-4.5h4.5"/></symbol>
+<symbol id="er-i-calendar" viewBox="0 0 24 24"><rect height="15" rx="2" width="17" x="3.5" y="5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="er-i-message" viewBox="0 0 24 24"><path d="M20.5 12.5a7.5 7.5 0 0 1-10.9 6.7L4 20.5l1.3-5A7.5 7.5 0 1 1 20.5 12.5Z"/></symbol>
+<symbol id="er-i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9.5h17M3.5 14.5h17"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></symbol>
+<symbol id="er-i-ticket" viewBox="0 0 24 24"><path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h14a1.5 1.5 0 0 1 1.5 1.5v1.2a2.3 2.3 0 0 0 0 4.6v1.2A1.5 1.5 0 0 1 19 17H5a1.5 1.5 0 0 1-1.5-1.5v-1.2a2.3 2.3 0 0 0 0-4.6Z"/><path d="M9 7v10" stroke-dasharray="2 2.2"/></symbol>
+<symbol id="er-i-stamp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.4"/><path d="M12 9.4v5.2M9.4 12h5.2"/></symbol>
+<symbol id="er-i-tape" viewBox="0 0 24 24"><path d="M3 9.5 21 6.3v8.2L3 17.7Z"/><path d="M7.5 10.2v6.3M12 9.4v6.3M16.5 8.6v6.3"/></symbol>
+<symbol id="er-i-cassette" viewBox="0 0 24 24"><rect height="14" rx="1.5" width="18" x="3" y="5"/><circle cx="8.5" cy="11.5" r="2"/><circle cx="15.5" cy="11.5" r="2"/><path d="M10.5 11.5h3M6.5 19l1.5-3h8l1.5 3"/></symbol>
+<symbol id="er-i-shoe" viewBox="0 0 24 24"><path d="M3 17c0-2.2 1.6-3.2 4.2-3.7l2.3-.5 1.8-4.3h3l1 3.4c2.4 1 5.3 2.2 5.7 4.6V18H3Z"/><path d="M3 19h18.5"/></symbol>
+<symbol id="er-i-chair" viewBox="0 0 24 24"><path d="M7.5 3.5h9l-1 9.5h-7Z"/><path d="M8.5 13 5 21M15.5 13l3.5 8M6.2 17.5h11.6"/></symbol>
+<symbol id="er-i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="er-i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="er-i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+<symbol id="er-i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5-12-7.5Z"/></symbol>
+</defs></svg>
+
+<script>
+(function () {
+  var menu = document.querySelector('.er-menu');
+  if (!menu || !window.matchMedia) return;
+  var wide = window.matchMedia('(min-width: 980px)');
+  function sync() { if (wide.matches) menu.open = true; }
+  sync();
+  if (wide.addEventListener) wide.addEventListener('change', sync);
+})();
+</script>
+</body>
+</html>

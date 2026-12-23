@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lineage Map</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Animate where your ancestors were born and how they migrated, from deep DNA lineages to today.">
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
@@ -20,16 +20,23 @@
   --line: #c3cfcc;
   --fg: #182628;
   --muted: #566a6c;
-  --direct: #b87d07;
-  --direct-soft: rgba(184, 125, 7, 0.16);
-  --kin: #2f7686;
-  --kin-soft: rgba(47, 118, 134, 0.14);
-  --deep: #7354a6;
-  --deep-soft: rgba(115, 84, 166, 0.14);
-  --direct-glow: #f2a900;
-  --kin-glow: #1a9cb8;
-  --event: #9a3a4c;
-  --event-soft: rgba(154, 58, 76, 0.12);
+  /* Figure colours follow Iris (github.com/JLSteenwyk/iris): its deep_three
+     navy, berry and gold (the gold deepened to clear 3:1 on the sea), plus the
+     pine from its ink_pine_teal set. Dark mode uses the ggpubfigs
+     contrast_three / muted_nine tints. Each role also has a non-colour cue:
+     line weight, dash pattern, dot size and outline, stripe width. */
+  --direct: #9f6b05;
+  --direct-ink: #8f5f08;
+  --danger: #b3261e;
+  --direct-soft: rgba(159, 107, 5, 0.16);
+  --kin: #041840;
+  --kin-soft: rgba(4, 24, 64, 0.12);
+  --deep: #005300;
+  --deep-soft: rgba(0, 83, 0, 0.12);
+  --direct-glow: #ddaa33;
+  --kin-glow: #004488;
+  --event: #993052;
+  --event-soft: rgba(153, 48, 82, 0.12);
   --halo: #ffffff;
   --shadow: 0 8px 28px rgba(18, 38, 40, 0.12);
   --f-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
@@ -40,19 +47,19 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0b1518; --sea: #0e1d22; --land: #1d2f34; --land-edge: #2b4248; --panel: #101e23; --line: #26393f;
-    --fg: #e2ecec; --muted: #8fa5a8; --direct: #e8b43e; --direct-soft: rgba(232, 180, 62, 0.18);
-    --kin: #6cb8c7; --kin-soft: rgba(108, 184, 199, 0.16); --deep: #b29ce0; --deep-soft: rgba(178, 156, 224, 0.16);
+    --fg: #e2ecec; --muted: #8fa5a8; --direct: #ddaa33; --direct-ink: #ddaa33; --danger: #ffb4ab; --direct-soft: rgba(221, 170, 51, 0.18);
+    --kin: #88ccee; --kin-soft: rgba(136, 204, 238, 0.16); --deep: #44aa99; --deep-soft: rgba(68, 170, 153, 0.16);
     --halo: #0b1518; --shadow: 0 8px 28px rgba(0, 0, 0, 0.45); color-scheme: dark;
-    --event: #e48a9a; --event-soft: rgba(228, 138, 154, 0.14);
-    --direct-glow: #ffd45c; --kin-glow: #8fe6f5;
+    --event: #cc6677; --event-soft: rgba(204, 102, 119, 0.14);
+    --direct-glow: #eecc66; --kin-glow: #bbe4f7;
   }
 }
 :root[data-theme="dark"] {
-  --direct-glow: #ffd45c; --kin-glow: #8fe6f5;
-  --event: #e48a9a; --event-soft: rgba(228, 138, 154, 0.14);
+  --direct-glow: #eecc66; --kin-glow: #bbe4f7;
+  --event: #cc6677; --event-soft: rgba(204, 102, 119, 0.14);
   --bg: #0b1518; --sea: #0e1d22; --land: #1d2f34; --land-edge: #2b4248; --panel: #101e23; --line: #26393f;
-  --fg: #e2ecec; --muted: #8fa5a8; --direct: #e8b43e; --direct-soft: rgba(232, 180, 62, 0.18);
-  --kin: #6cb8c7; --kin-soft: rgba(108, 184, 199, 0.16); --deep: #b29ce0; --deep-soft: rgba(178, 156, 224, 0.16);
+  --fg: #e2ecec; --muted: #8fa5a8; --direct: #ddaa33; --direct-ink: #ddaa33; --danger: #ffb4ab; --direct-soft: rgba(221, 170, 51, 0.18);
+  --kin: #88ccee; --kin-soft: rgba(136, 204, 238, 0.16); --deep: #44aa99; --deep-soft: rgba(68, 170, 153, 0.16);
   --halo: #0b1518; --shadow: 0 8px 28px rgba(0, 0, 0, 0.45); color-scheme: dark;
 }
 
@@ -63,6 +70,12 @@ body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--f-
 .app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--kin); outline-offset: 2px; }
+.skip {
+  position: absolute; left: 8px; top: 8px; z-index: 40;
+  padding: 6px 12px; background: var(--fg); color: var(--bg); border-radius: 8px;
+  transform: translateY(-160%);
+}
+.skip:focus { transform: none; }
 
 /* ---------- header */
 .bar {
@@ -81,7 +94,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn:hover { border-color: var(--kin); }
 .btn.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .btn.ghost { background: transparent; }
-.btn.danger { color: #b3261e; }
+.btn.danger { color: var(--danger); }
 
 /* ---------- stage */
 .stage { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: minmax(0, 1fr) auto; }
@@ -114,7 +127,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .comp-label { font: 500 11px var(--f-body); fill: var(--deep); paint-order: stroke; stroke: var(--halo); stroke-width: 3px; }
 .dot { cursor: pointer; vector-effect: non-scaling-stroke; stroke: var(--halo); stroke-width: 1.5px; }
 .dot.kin { fill: var(--kin); }
-.dot.direct { fill: var(--direct); }
+.dot.direct { fill: var(--direct); stroke: var(--fg); stroke-width: 1.2px; }
 .dot.gone { fill: none; stroke-width: 1.2px; opacity: 0.35; }
 .dot.gone.kin { stroke: var(--kin); }
 .dot.gone.direct { stroke: var(--direct); }
@@ -122,7 +135,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .ring { fill: none; stroke: var(--fg); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
 .deep-head { fill: var(--deep); stroke: var(--halo); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
 .lbl { font: 500 12px var(--f-body); fill: var(--fg); paint-order: stroke; stroke: var(--halo); stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; }
-.lbl.deep { fill: var(--deep); font-style: italic; }
+.lbl.deep { fill: var(--deep); font-weight: 600; }
 .lbl.world { fill: var(--event); font-weight: 600; }
 .wev { fill: var(--event-soft); stroke: var(--event); stroke-width: 1.2px; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; }
 .wev.touch { stroke-dasharray: none; stroke-width: 2px; }
@@ -153,9 +166,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .legend:not([open]) summary::after { content: " ▸"; }
 .legend[open] summary { margin-bottom: 2px; }
 .legend label { display: flex; align-items: center; gap: 7px; cursor: pointer; white-space: nowrap; }
-.legend .sw { width: 18px; height: 0; border-top: 3px solid; }
+.legend .sw { width: 18px; height: 0; border-top: 4px solid; }
 .sw.direct { border-color: var(--direct); }
-.sw.kin { border-color: var(--kin); border-top-width: 2px; }
+.sw.kin { border-color: var(--kin); border-top-width: 1.5px; }
 .sw.deep { border-color: var(--deep); border-top-style: dotted; }
 .sw.world { border-color: var(--event); border-top-style: dashed; }
 .mapbtns { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 4px; }
@@ -164,7 +177,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .notice .btn { background: var(--panel); padding: 4px 10px; }
 
 /* ---------- story mode */
-.story-btn { border-color: var(--direct); color: var(--direct); background: transparent; }
+.story-btn { border-color: var(--direct); color: var(--direct-ink); background: transparent; }
 .story-btn:hover { background: var(--direct-soft); }
 .story {
   position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 12px; z-index: 5;
@@ -172,7 +185,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--direct); border-radius: var(--r);
   box-shadow: var(--shadow); padding: 12px 14px 12px; box-sizing: border-box;
 }
-.story .st-kick { font: 600 10.5px var(--f-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--direct); }
+.story .st-kick { font: 600 10.5px var(--f-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--direct-ink); }
 .story h3 { font-family: var(--f-display); font-weight: 400; font-size: 28px; line-height: 1.05; margin: 2px 0 0; text-wrap: balance; }
 .story .st-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
 .story p { margin: 8px 0 0; font-size: 13.5px; max-width: 62ch; }
@@ -326,8 +339,8 @@ textarea { resize: vertical; }
   font-size: 11.5px; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 4px 9px; pointer-events: none; }
 .fam-key span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .fam-key i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; border: 1px solid var(--line); background: var(--panel); }
-.fam-key .k-direct { background: var(--direct); border-color: var(--direct); }
-.fam-key .k-kin { background: var(--kin); border-color: var(--kin); }
+.fam-key .k-direct { background: var(--direct); border-color: var(--direct); width: 7px; }
+.fam-key .k-kin { background: var(--kin); border-color: var(--kin); width: 3px; }
 .fam-key .k-alive { border: 1.6px solid var(--fg); }
 .fam-key .k-unborn { border-style: dashed; opacity: 0.6; }
 .fam-card { position: absolute; left: 10px; bottom: 10px; width: min(340px, calc(100% - 20px)); background: var(--panel); border: 1px solid var(--line);
@@ -384,9 +397,9 @@ textarea { resize: vertical; }
 .lbl.deep { font-style: normal; }
 a.btn { text-decoration: none; }
 </style>
-
 </head>
 <body>
+<a class="skip" href="#people">Skip to people</a>
 <div class="app">
 <header class="bar">
   <div class="brand">
@@ -427,7 +440,7 @@ a.btn { text-decoration: none; }
     <section class="story" id="story" aria-live="polite" aria-label="Story mode" hidden></section>
   </section>
 
-  <aside class="panel" aria-label="People">
+  <aside class="panel" id="people" tabindex="-1" aria-label="People">
     <div class="panel-head">
       <h2>People <small id="countLabel"></small></h2>
       <div class="seg-ctl" role="group" aria-label="Who to show">
@@ -3397,6 +3410,8 @@ window.LM_PRESETS = [{"key":"demo","label":"The Halloran family (fictional demo)
     const hot = sel ? LM.pedigree.lineage(FAM.lay, sel) : null;
     FAM.nodeSel
       .classed("direct", (p) => isDirect(p.id))
+      // A wider stripe marks the direct line, so colour isn't the only cue (Iris).
+      .each(function (p) { this.querySelector(".stripe").setAttribute("width", isDirect(p.id) ? 7 : 3); })
       .classed("off", (p) => S.filter === "direct" && !isDirect(p.id))
       .classed("sel", (p) => p.id === sel)
       .classed("dim", (p) => !!hot && !hot.has(p.id))
@@ -3519,6 +3534,5 @@ window.LM_PRESETS = [{"key":"demo","label":"The Halloran family (fictional demo)
   window.LineageMap = { state: S, setYear, loadTree, step, startStory, endStory, story: ST, viewHash, applyHash };
 })();
 </script>
-
 </body>
 </html>
