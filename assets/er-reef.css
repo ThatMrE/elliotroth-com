@@ -1,0 +1,385 @@
+/* The reef: the opening of the homepage. Loaded by that page only.
+   Without scripts it is a short grid of captions, one per coral, each
+   unfolding its things. With them, assets/er-reef.js adds .is-live and the
+   water is drawn behind the cards. */
+
+.er-reef {
+  /* The reef's own colours, after a shallow tropical reef by day: turquoise
+     water, warm coral, pale sand. The flyer's acid and magenta stop at the
+     waterline. The fish colours below are only for the key. */
+  --reef-aqua: #8fe0e0;
+  --reef-coral: #f08a6a;
+  --reef-sand: #f3e7c9;
+  --reef-ink: #07202e;
+  --reef-lemon: #e6c74a;
+  --reef-rust: #d4613f;
+  --reef-silver: #c9d4d9;
+  --reef-sky: #87badb;
+  --reef-violet: #8a63b3;
+  --reef-rose: #e08a99;
+  --reef-stripe: #1a2933;
+  --reef-muted: rgba(255, 255, 255, 0.82);
+  position: relative;
+  color: #fff;
+  background: linear-gradient(#2f9fc4, #1b7fa8 40%, #135f86);
+}
+
+/* The site header takes the reef's colours while the water is on screen
+   (the script sets .is-under) and the flyer's again below it. It reads its
+   colours from these variables, so nothing in the shared frame changes. */
+body:has(.er-reef) .er-top { transition: background-color 0.5s ease, border-color 0.5s ease; }
+body:has(.er-reef.is-under) .er-top {
+  --er-acid: #8fe0e0;
+  --er-hot: #f08a6a;
+  --er-ink: #062a3a;
+}
+body:has(.er-reef.is-under) .er-menu[open] > .er-nav { background: #062a3a; }
+
+/* Without the water: a grid of captions, so the homepage is not a mile of list. */
+.er-reef:not(.is-live) .er-reef-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+  padding-top: 28px;
+}
+.er-reef:not(.is-live) .er-reef-intro,
+.er-reef:not(.is-live) .er-reef-outro { grid-column: 1 / -1; padding: 0; }
+.er-reef:not(.is-live) .er-reef-topic { padding: 0; }
+.er-reef:not(.is-live) .er-reef-card { max-width: none; height: 100%; }
+.er-reef:not(.is-live) .er-reef-things > summary,
+.er-reef-skip a {
+  display: inline-block;
+  padding: 8px 0;
+  font-family: var(--er-mono, ui-monospace, Menlo, Consolas, monospace);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--reef-aqua);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.er-reef:not(.is-live) .er-reef-things[open] > summary { margin-bottom: 10px; }
+.er-reef-skip { margin: 18px 0 0; }
+.er-reef:not(.is-live) .er-reef-skip { display: none; }
+
+.er-reef-stage { display: none; }
+/* The water does not move, and it is never partly hidden. The canvas is fixed
+   to the window, below the site's sticky header (the script measures the
+   header into --reef-top). It only ever shows while the reef fills the window
+   behind it; as the reef's last stretch scrolls up, the script fades it out
+   in place, and the page below arrives over plain water-coloured ground.
+   This is deliberate: in the Chromium used to check this, a WebGL canvas
+   that was partly covered (by the opaque header, by the next section, or by
+   a clip) lost a strip of its picture as tall as the covered part. */
+.er-reef.is-live .er-reef-stage {
+  display: block;
+  position: fixed;
+  top: var(--reef-top, 0px);
+  left: 0;
+  right: 0;
+  height: calc(100vh - var(--reef-top, 0px));
+  height: calc(100svh - var(--reef-top, 0px));
+  overflow: hidden;
+  z-index: 0;
+}
+.er-reef-canvas { display: block; width: 100%; height: 100%; }
+.er-reef.is-live.is-hover .er-reef-stage { cursor: pointer; }
+
+.er-reef-flow {
+  position: relative;
+  z-index: 1;
+  padding: 0 clamp(16px, 4vw, 56px) 64px;
+}
+.er-reef.is-live .er-reef-flow { pointer-events: none; }
+
+.er-reef-card {
+  box-sizing: border-box;
+  pointer-events: auto;
+  max-width: 760px;
+  padding: 22px 22px 20px;
+  background: rgba(7, 32, 46, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-left: 4px solid var(--reef-coral);
+}
+.er-reef.is-live .er-reef-card { width: 100%; min-width: 0; max-width: min(430px, 50vw); }
+.er-reef.is-live .er-reef-card--intro { max-width: min(680px, 56vw); }
+.er-reef-card .er-eyebrow { margin-top: 0; }
+
+.er-reef-intro { padding: clamp(40px, 9vh, 110px) 0 28px; }
+.er-reef.is-live .er-reef-intro { min-height: 100vh; min-height: 100svh; }
+/* The old hero's headline, buttons and sticker, in the reef's colours and
+   sized for a card, not a band. */
+.er-reef .sqsrte-scaled-text h1 {
+  max-width: none;
+  margin: 0 0 16px;
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  color: #fff;
+}
+.er-reef .sqsrte-scaled-text h1 .er-reef-a { color: var(--reef-aqua); }
+.er-reef .sqsrte-scaled-text h1 .er-reef-b { color: var(--reef-coral); }
+.er-reef .er-hero-cta { margin: 20px 0 0 !important; }
+.er-reef .er-hero-cta a {
+  color: var(--reef-ink) !important;
+  background: var(--reef-aqua);
+  border: 2px solid var(--reef-aqua);
+  box-shadow: 4px 4px 0 var(--reef-coral);
+  text-decoration: none;
+}
+.er-reef .er-hero-cta a:hover { box-shadow: 2px 2px 0 var(--reef-coral); }
+.er-reef .er-hero-cta a + a {
+  color: var(--reef-aqua) !important;
+  background: transparent;
+  border-color: var(--reef-aqua);
+  box-shadow: 4px 4px 0 rgba(143, 224, 224, 0.3);
+}
+.er-reef .er-hero-cta a + a:hover { box-shadow: 2px 2px 0 rgba(143, 224, 224, 0.3); }
+.er-reef .er-sticker { color: var(--reef-sand); font-size: 12px; }
+.er-reef .er-hero-note { margin: 16px 0 22px !important; }
+/* The shell's stickers and counts, in the reef's colours. */
+.er-reef .er-eyebrow { color: var(--reef-ink); background: var(--reef-aqua); }
+.er-reef .er-zine-count b { color: var(--reef-aqua); }
+.er-reef-intro .er-lede { color: var(--reef-muted); }
+.er-reef-intro .er-zine-count { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.er-reef-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.er-reef-nav li { margin: 0; }
+.er-reef-nav a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+}
+.er-reef-nav a:hover,
+.er-reef-nav a:focus-visible { color: var(--reef-ink); background: var(--reef-aqua); border-color: var(--reef-aqua); }
+.er-reef-nav .er-pill-year { font-family: var(--er-mono, ui-monospace, Menlo, Consolas, monospace); font-size: 12px; color: var(--reef-muted); }
+.er-reef-nav a:hover .er-pill-year,
+.er-reef-nav a:focus-visible .er-pill-year { color: var(--reef-ink); }
+.er-reef-key { margin: 22px 0 8px; }
+
+.er-reef-legend,
+.er-reef-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.er-reef-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-family: var(--er-mono, ui-monospace, Menlo, Consolas, monospace);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.er-reef-legend li { display: flex; align-items: center; gap: 8px; }
+
+.er-reef-topic { padding: 14px 0; scroll-margin-top: 84px; }
+.er-reef.is-live .er-reef-topic {
+  display: flex;
+  align-items: center;
+  min-height: 120vh;
+  min-height: 120svh;
+  padding: 0;
+}
+
+.er-reef-h {
+  margin: 4px 0 8px;
+  font-family: var(--er-sans, "Ubuntu", "Helvetica Neue", Helvetica, Arial, sans-serif);
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.er-reef-count {
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--reef-muted);
+}
+.er-reef-count b { color: var(--reef-aqua); }
+
+.er-reef-list { display: grid; gap: 9px; }
+.er-reef-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+.er-reef-t { min-width: 0; overflow-wrap: anywhere; }
+.er-reef-t a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--reef-coral);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.er-reef-t a:hover,
+.er-reef-t a:focus-visible { color: var(--reef-aqua); }
+.er-reef-t b { font-weight: 600; }
+.er-reef-list li.is-lit .er-reef-t a,
+.er-reef-list li.is-lit .er-reef-t b { color: var(--reef-aqua); }
+.er-reef-meta {
+  margin-left: 8px;
+  font-family: var(--er-mono, ui-monospace, Menlo, Consolas, monospace);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--reef-muted);
+}
+
+.er-reef-things > summary { display: none; }
+.er-reef-more { margin-top: 12px; }
+.er-reef-more summary {
+  display: inline-block;
+  padding: 6px 10px;
+  font-family: var(--er-mono, ui-monospace, Menlo, Consolas, monospace);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--reef-ink);
+  background: var(--reef-sand);
+  box-shadow: 3px 3px 0 var(--reef-coral);
+  cursor: pointer;
+  list-style: none;
+}
+.er-reef-more summary::-webkit-details-marker { display: none; }
+.er-reef-more[open] summary { margin-bottom: 12px; }
+.er-reef.is-live .er-reef-more[open] .er-reef-list {
+  max-height: 46vh;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.er-reef-outro { padding: 24px 0 0; }
+.er-reef.is-live .er-reef-outro {
+  display: flex;
+  align-items: flex-end;
+  min-height: 90vh;
+  min-height: 90svh;
+}
+.er-reef-note { margin: 0; line-height: 1.5; color: var(--reef-muted); }
+.er-reef-note a { display: inline-block; padding: 3px 0; color: #fff; text-decoration-color: var(--reef-coral); text-underline-offset: 3px; }
+
+/* A fish, as a swatch: body colour, then a stripe for the striped species. */
+.er-reef-fish {
+  --a: var(--reef-lemon);
+  --b: var(--a);
+  flex: none;
+  display: inline-block;
+  width: 22px;
+  height: 11px;
+  transform: translateY(1px);
+  background: linear-gradient(90deg, var(--a) 0 34%, var(--b) 34% 50%, var(--a) 50%);
+  clip-path: polygon(0 50%, 22% 8%, 60% 0, 78% 36%, 100% 4%, 100% 96%, 78% 64%, 60% 100%, 22% 92%);
+}
+.er-reef-fish--experiment { --a: var(--reef-rust); --b: var(--reef-sand); }
+.er-reef-fish--role { --a: var(--reef-silver); width: 28px; height: 13px; }
+.er-reef-fish--stage { --a: var(--reef-sky); --b: var(--reef-lemon); height: 15px; }
+.er-reef-fish--prize { --a: var(--reef-lemon); --b: var(--reef-stripe); }
+.er-reef-fish--press { --a: var(--reef-silver); --b: var(--reef-stripe); width: 18px; }
+.er-reef-fish--writing { --a: var(--reef-violet); --b: var(--reef-lemon); width: 27px; height: 9px; }
+.er-reef-fish--site { --a: var(--reef-sky); width: 15px; height: 9px; }
+.er-reef-fish--community { --a: var(--reef-rose); --b: var(--reef-sand); }
+
+/* Drawn over the water by the script: a name on each coral, and the pause. */
+.er-reef-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 4px 8px;
+  font-family: var(--er-mono, ui-monospace, Menlo, Consolas, monospace);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--reef-ink);
+  background: var(--reef-sand);
+  will-change: transform, opacity;
+}
+.er-reef-tag:hover { background: #fff; }
+.er-reef-pause {
+  position: fixed;
+  /* top right, under the header: the foot of the window belongs to the cards
+     on a phone */
+  top: calc(var(--reef-top, 0px) + 12px);
+  right: 14px;
+  z-index: 5;
+  padding: 9px 12px;
+  font-family: var(--er-mono, ui-monospace, Menlo, Consolas, monospace);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(7, 32, 46, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+}
+.er-reef-pause:hover,
+.er-reef-pause:focus-visible { color: var(--reef-ink); background: var(--reef-aqua); border-color: var(--reef-aqua); }
+
+/* A phone, upright or on its side: fingers, not a pointer. The card is a
+   caption and its list is one tap away, nothing is smaller than 12px, and an
+   opened list grows the card instead of scrolling inside it. */
+@media (max-width: 760px), (max-height: 520px) {
+  .er-reef .er-eyebrow { font-size: 12px; }
+  .er-reef-things > summary,
+  .er-reef-more summary {
+    display: inline-block;
+    padding: 12px 14px;
+    font-family: var(--er-mono, ui-monospace, Menlo, Consolas, monospace);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--reef-ink);
+    background: var(--reef-sand);
+    box-shadow: 3px 3px 0 var(--reef-coral);
+    cursor: pointer;
+    list-style: none;
+  }
+  .er-reef-things > summary::-webkit-details-marker { display: none; }
+  .er-reef-things > summary::after { content: " +"; }
+  .er-reef-things[open] > summary::after { content: " \2013"; }
+  .er-reef-things[open] > summary { margin-bottom: 16px; }
+  .er-reef-count { margin-bottom: 12px; }
+  .er-reef-list { gap: 10px; }
+  .er-reef-t a { display: inline-block; padding: 6px 0; }
+  .er-reef-meta { font-size: 12px; }
+  .er-reef-nav a { padding: 10px 12px; }
+  .er-reef.is-live .er-reef-more[open] .er-reef-list { max-height: none; overflow: visible; padding-right: 0; }
+  .er-reef-pause { top: calc(var(--reef-top, 0px) + 10px); right: 10px; padding: 12px; }
+}
+
+/* Upright: the card spans the window and rides at the foot of its stretch of water. */
+@media (max-width: 559px), (max-width: 760px) and (min-height: 521px) {
+  .er-reef.is-live .er-reef-card,
+  .er-reef.is-live .er-reef-card--intro { max-width: none; }
+  .er-reef.is-live .er-reef-topic {
+    align-items: flex-end;
+    min-height: 135vh;
+    min-height: 135svh;
+  }
+}
+
+/* On its side: the card stays beside the water, and starts at the top of it. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .er-reef.is-live .er-reef-topic { align-items: flex-start; padding-top: 16px; }
+  .er-reef-intro { padding-top: 16px; }
+}

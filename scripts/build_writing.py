@@ -910,7 +910,7 @@ def homepage_strip(pieces):
 <div class="er-wrap">
 <div class="er-head">
 <p class="er-eyebrow">The zine</p>
-<h2 class="er-h2">Liner notes.</h2>
+<h2 class="er-h2">Latest writing.</h2>
 <p class="er-lede">What I&rsquo;ve been writing down. Essays, short fiction, field notes.</p>
 </div>
 <div class="er-zine-cards">{cards}</div>

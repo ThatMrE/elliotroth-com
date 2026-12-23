@@ -1,0 +1,127 @@
+{
+  "_how": [
+    "Each topic is one coral. An item from the archive goes on the first coral that claims it, in three passes:",
+    "1. Elliot's own groupings: a research category (`research`) or a group on the websites page (`sites`).",
+    "2. Words in the item's title or note (`match`, regular expressions, case ignored). Order in this file decides ties.",
+    "3. What kind of thing it is (`kinds`): the fallback, so nothing is left in open water.",
+    "`form` is the coral's shape (branch, fan, brain, table, tube). `colour` is its body and `tip` its growing edge, after real reef colours: ochre, olive, violet, rust, rose, lemon, lavender for bodies; cream and sky as well for tips. A body is never cream: a pale coral reads as a bleached one.",
+    "Move a thing by editing the rules, then run scripts/build_reef.py. The build prints what landed where."
+  ],
+  "exclude_site_groups": ["Personal"],
+  "topics": [
+    {
+      "key": "off-world",
+      "label": "Off-world",
+      "form": "table",
+      "colour": "lavender",
+      "tip": "cream",
+      "research": ["off-world"],
+      "match": ["space", "\\bmoon\\b", "analog astronaut", "\\bnasa\\b", "terraform"]
+    },
+    {
+      "key": "algae",
+      "label": "Algae",
+      "form": "branch",
+      "colour": "olive",
+      "tip": "cream",
+      "match": ["algae", "\\bspira\\b", "spirulina", "photobioreactor"]
+    },
+    {
+      "key": "community",
+      "label": "Community, labs & open science",
+      "form": "brain",
+      "colour": "ochre",
+      "tip": "lemon",
+      "sites": ["Community, labs & open science"],
+      "match": [
+        "biopunk",
+        "indie lab",
+        "community lab",
+        "community bio",
+        "biohack",
+        "hackrva",
+        "diybio"
+      ],
+      "kinds": ["community"]
+    },
+    {
+      "key": "n-of-1",
+      "label": "N of 1",
+      "form": "brain",
+      "colour": "olive",
+      "tip": "lemon",
+      "research": ["n-of-1"],
+      "match": ["longevity", "transhuman"]
+    },
+    {
+      "key": "ventures",
+      "label": "Ventures, funds & day jobs",
+      "form": "tube",
+      "colour": "lemon",
+      "tip": "ochre",
+      "sites": ["Ventures, products & funds"],
+      "match": [
+        "accelerator",
+        "incubator",
+        "\\bfund",
+        "venture",
+        "\\bpitch",
+        "startup",
+        "\\bsbir\\b",
+        "competition"
+      ],
+      "kinds": ["role", "site"]
+    },
+    {
+      "key": "bench",
+      "label": "Builds & experiments",
+      "form": "branch",
+      "colour": "ochre",
+      "tip": "sky",
+      "research": ["molecules", "proposals"],
+      "kinds": ["build", "experiment"]
+    },
+    {
+      "key": "tools",
+      "label": "Maps, tools & research",
+      "form": "fan",
+      "colour": "violet",
+      "tip": "lavender",
+      "research": ["commons", "instruments"],
+      "sites": ["Maps, tools & research"]
+    },
+    {
+      "key": "stages",
+      "label": "Stages & classrooms",
+      "form": "fan",
+      "colour": "rust",
+      "tip": "rose",
+      "match": ["tedx"],
+      "kinds": ["talk", "teaching"]
+    },
+    {
+      "key": "writing",
+      "label": "Writing",
+      "form": "tube",
+      "colour": "lavender",
+      "tip": "cream",
+      "kinds": ["writing"]
+    },
+    {
+      "key": "receipts",
+      "label": "Press & prizes",
+      "form": "table",
+      "colour": "ochre",
+      "tip": "cream",
+      "kinds": ["press", "prize"]
+    },
+    {
+      "key": "culture",
+      "label": "Events, games & culture",
+      "form": "tube",
+      "colour": "rose",
+      "tip": "cream",
+      "sites": ["Events, games & culture"]
+    }
+  ]
+}
