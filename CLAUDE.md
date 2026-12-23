@@ -221,15 +221,20 @@ subject. It has no list of its own: it takes the archive's items.
   (licence beside it), the last release that ships one minified file. It is
   fetched only when the water can be drawn. Never from a CDN.
 - **Colour.** The reef is the one place that steps off the flyer's palette,
-  at Elliot's call: calm beneath the waves. Its own five colours are seafoam
-  `#86cdbb`, coral `#ee9480`, sand `#f1e4c6`, lilac `#b0a3e0` and gold
-  `#e6c676`, on deep teal water. They are set once each in `er-reef.css`
-  (`--reef-*`), `er-reef.js` (`C`) and `build_reef.py` (`COLOURS`). A coral's
-  body is never sand: a pale coral reads as a bleached one. While the water
-  is on screen the script sets `.is-under`, and the site header and the SOUND
-  switch wear the reef's colours by having the variables they read
+  at Elliot's call, and it looks like a reef in nature: a shallow tropical
+  one by day. Clear blue-turquoise water, brighter toward the surface and
+  deeper blue looking down, sun shafts, pale sand, grey rock with pink
+  coralline crust. Coral bodies are ochre, olive, violet, rust, rose, lemon
+  or lavender, with cream or sky for growing tips; a body is never cream,
+  because a pale coral reads as a bleached one. Fish are coloured after real
+  reef fish. The scene's colours are `C` in `er-reef.js`, the names a coral
+  may use are `BODIES` and `COLOURS` in `build_reef.py`, and the cards use
+  `--reef-aqua`, `--reef-coral` and `--reef-sand` in `er-reef.css`. While the
+  water is on screen the script sets `.is-under`, and the site header and the
+  SOUND switch wear the reef's colours by having the variables they read
   overridden; below the reef they are the flyer's again. The shared frame is
-  not touched, and the reef's colours go nowhere else.
+  not touched, and the reef's colours go nowhere else. Neon does not come
+  back to the water.
 - **The water is whole or it is gone.** The canvas is fixed to the window,
   below the sticky header (measured into `--reef-top`), and shows only while
   the reef fills the window behind it. Over the reef's last stretch the script

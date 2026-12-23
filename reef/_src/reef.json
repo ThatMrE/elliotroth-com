@@ -4,7 +4,7 @@
     "1. Elliot's own groupings: a research category (`research`) or a group on the websites page (`sites`).",
     "2. Words in the item's title or note (`match`, regular expressions, case ignored). Order in this file decides ties.",
     "3. What kind of thing it is (`kinds`): the fallback, so nothing is left in open water.",
-    "`form` is the coral's shape (branch, fan, brain, table, tube). `colour` is its body (seafoam, coral, lilac or gold; never sand, a pale coral reads as a bleached one), `tip` its growing edge (any of the five).",
+    "`form` is the coral's shape (branch, fan, brain, table, tube). `colour` is its body and `tip` its growing edge, after real reef colours: ochre, olive, violet, rust, rose, lemon, lavender for bodies; cream and sky as well for tips. A body is never cream: a pale coral reads as a bleached one.",
     "Move a thing by editing the rules, then run scripts/build_reef.py. The build prints what landed where."
   ],
   "exclude_site_groups": ["Personal"],
@@ -13,8 +13,8 @@
       "key": "off-world",
       "label": "Off-world",
       "form": "table",
-      "colour": "lilac",
-      "tip": "sand",
+      "colour": "lavender",
+      "tip": "cream",
       "research": ["off-world"],
       "match": ["space", "\\bmoon\\b", "analog astronaut", "\\bnasa\\b", "terraform"]
     },
@@ -22,16 +22,16 @@
       "key": "algae",
       "label": "Algae",
       "form": "branch",
-      "colour": "seafoam",
-      "tip": "sand",
+      "colour": "olive",
+      "tip": "cream",
       "match": ["algae", "\\bspira\\b", "spirulina", "photobioreactor"]
     },
     {
       "key": "community",
       "label": "Community, labs & open science",
       "form": "brain",
-      "colour": "coral",
-      "tip": "sand",
+      "colour": "ochre",
+      "tip": "lemon",
       "sites": ["Community, labs & open science"],
       "match": [
         "biopunk",
@@ -48,8 +48,8 @@
       "key": "n-of-1",
       "label": "N of 1",
       "form": "brain",
-      "colour": "gold",
-      "tip": "coral",
+      "colour": "olive",
+      "tip": "lemon",
       "research": ["n-of-1"],
       "match": ["longevity", "transhuman"]
     },
@@ -57,8 +57,8 @@
       "key": "ventures",
       "label": "Ventures, funds & day jobs",
       "form": "tube",
-      "colour": "seafoam",
-      "tip": "gold",
+      "colour": "lemon",
+      "tip": "ochre",
       "sites": ["Ventures, products & funds"],
       "match": [
         "accelerator",
@@ -76,8 +76,8 @@
       "key": "bench",
       "label": "Builds & experiments",
       "form": "branch",
-      "colour": "coral",
-      "tip": "gold",
+      "colour": "ochre",
+      "tip": "sky",
       "research": ["molecules", "proposals"],
       "kinds": ["build", "experiment"]
     },
@@ -85,8 +85,8 @@
       "key": "tools",
       "label": "Maps, tools & research",
       "form": "fan",
-      "colour": "lilac",
-      "tip": "seafoam",
+      "colour": "violet",
+      "tip": "lavender",
       "research": ["commons", "instruments"],
       "sites": ["Maps, tools & research"]
     },
@@ -94,8 +94,8 @@
       "key": "stages",
       "label": "Stages & classrooms",
       "form": "fan",
-      "colour": "coral",
-      "tip": "sand",
+      "colour": "rust",
+      "tip": "rose",
       "match": ["tedx"],
       "kinds": ["talk", "teaching"]
     },
@@ -103,24 +103,24 @@
       "key": "writing",
       "label": "Writing",
       "form": "tube",
-      "colour": "lilac",
-      "tip": "sand",
+      "colour": "lavender",
+      "tip": "cream",
       "kinds": ["writing"]
     },
     {
       "key": "receipts",
       "label": "Press & prizes",
       "form": "table",
-      "colour": "gold",
-      "tip": "sand",
+      "colour": "ochre",
+      "tip": "cream",
       "kinds": ["press", "prize"]
     },
     {
       "key": "culture",
       "label": "Events, games & culture",
       "form": "tube",
-      "colour": "seafoam",
-      "tip": "coral",
+      "colour": "rose",
+      "tip": "cream",
       "sites": ["Events, games & culture"]
     }
   ]

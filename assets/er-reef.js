@@ -46,10 +46,14 @@ async function start() {
   root.classList.add('is-live');
 
   /* ------------------------------------------------------------- palette */
-  // A calm palette, the reef's own: the site's acid and magenta stay on the flyer.
-  const C = { seafoam: [0.525, 0.804, 0.733], coral: [0.933, 0.58, 0.502], sand: [0.945, 0.894, 0.776],
-    lilac: [0.69, 0.639, 0.878], gold: [0.902, 0.776, 0.463] };
-  const WATER = [0.035, 0.105, 0.14];
+  // The colours of a shallow tropical reef by day, not the flyer's acid and magenta.
+  // Corals: ochre and olive staghorn and brain, violet and rust sea fans, lemon and
+  // lavender tube sponges, rose soft coral; cream and sky for growing tips.
+  // Fish add silver and an ink stripe.
+  const C = { ochre: [0.78, 0.6, 0.33], olive: [0.56, 0.61, 0.31], violet: [0.54, 0.39, 0.7], rust: [0.83, 0.38, 0.25],
+    rose: [0.88, 0.54, 0.6], lemon: [0.9, 0.78, 0.29], lavender: [0.66, 0.57, 0.81], cream: [0.95, 0.91, 0.79],
+    sky: [0.53, 0.73, 0.86], silver: [0.79, 0.83, 0.85], ink: [0.1, 0.16, 0.2] };
+  const WATER = [0.11, 0.5, 0.66]; // open water at a distance: clear blue-turquoise
   const vec = a => new V3(a[0], a[1], a[2]);
   renderer.setClearColor(new THREE.Color().setRGB(WATER[0], WATER[1], WATER[2], THREE.SRGBColorSpace), 1);
 
@@ -68,7 +72,7 @@ async function start() {
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   /* --------------------------------------------------------------- water */
-  const U = { uTime: { value: 0 }, uFog: { value: vec(WATER) }, uFogD: { value: 0.024 } };
+  const U = { uTime: { value: 0 }, uFog: { value: vec(WATER) }, uFogD: { value: 0.019 } };
   const GLSL = `
     uniform float uTime; uniform vec3 uFog; uniform float uFogD;
     float caustic(vec2 p, float t) {
@@ -89,15 +93,16 @@ async function start() {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 160);
 
-  /* The water column: near-black at depth, a cold blue toward the surface. */
+  /* The water column: turquoise and sunlit toward the surface, a deeper blue looking down. */
   {
     const dome = new THREE.Mesh(new THREE.SphereGeometry(140, 24, 16), new THREE.ShaderMaterial({
       uniforms: shared(), side: THREE.BackSide, depthWrite: false,
       vertexShader: `varying vec3 vD; void main() { vD = normalize(position);
         gl_Position = projectionMatrix * viewMatrix * vec4(position + cameraPosition, 1.0); }`,
       fragmentShader: `uniform vec3 uFog; varying vec3 vD; void main() {
-        float up = smoothstep(-0.05, 0.75, normalize(vD).y);
-        gl_FragColor = vec4(mix(uFog, vec3(0.13, 0.36, 0.43), up * up), 1.0); }`,
+        float y = normalize(vD).y, up = smoothstep(-0.05, 0.8, y), down = smoothstep(0.0, -0.7, y);
+        vec3 col = mix(uFog, vec3(0.5, 0.86, 0.9), up);
+        gl_FragColor = vec4(mix(col, vec3(0.05, 0.33, 0.5), down), 1.0); }`,
     }));
     dome.renderOrder = -10; dome.frustumCulled = false;
     scene.add(dome);
@@ -120,9 +125,9 @@ async function start() {
         float grain(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
           return mix(mix(hash2(i), hash2(i + vec2(1.0, 0.0)), f.x), mix(hash2(i + vec2(0.0, 1.0)), hash2(i + vec2(1.0, 1.0)), f.x), f.y); }
         void main() {
-          vec3 sand = vec3(0.105, 0.15, 0.165) * (0.74 + 0.3 * grain(vW.xz * 1.9) + 0.16 * grain(vW.xz * 7.3));
+          vec3 sand = vec3(0.8, 0.74, 0.59) * (0.8 + 0.2 * grain(vW.xz * 1.9) + 0.1 * grain(vW.xz * 7.3));
           float c = caustic(vW.xz * 0.55, uTime);
-          gl_FragColor = vec4(fogged(sand + c * vec3(0.42, 0.6, 0.6) * 0.5, vW), 1.0);
+          gl_FragColor = vec4(fogged(sand * vec3(0.72, 0.9, 0.95) + c * vec3(0.5, 0.52, 0.42), vW), 1.0);
         }`,
     })));
   }
@@ -137,9 +142,9 @@ async function start() {
         gl_Position = projectionMatrix * viewMatrix * w; }`,
       fragmentShader: GLSL + `varying vec3 vW; void main() {
         float c = caustic(vW.xz * 0.16, uTime * 0.8);
-        vec3 col = vec3(0.1, 0.27, 0.33) + c * vec3(0.55, 0.72, 0.72);
+        vec3 col = vec3(0.45, 0.82, 0.88) + c * vec3(0.5, 0.3, 0.25);
         float d = length(vW - cameraPosition);
-        gl_FragColor = vec4(mix(col, uFog, 1.0 - exp(-0.00042 * d * d)), 1.0); }`,
+        gl_FragColor = vec4(mix(col, uFog, 1.0 - exp(-0.0003 * d * d)), 1.0); }`,
     }));
     m.position.y = 17;
     scene.add(m);
@@ -154,7 +159,7 @@ async function start() {
         fragmentShader: `uniform float uTime; uniform float uPhase; varying vec2 vUv; void main() {
           float across = 1.0 - abs(vUv.x - 0.5) * 2.0;
           float a = across * across * smoothstep(0.0, 0.35, vUv.y) * (0.085 + 0.05 * sin(uTime * 0.45 + uPhase));
-          gl_FragColor = vec4(vec3(0.62, 0.86, 0.86) * a, 1.0); }`,
+          gl_FragColor = vec4(vec3(0.85, 0.97, 1.0) * a * 1.5, 1.0); }`,
       });
       const a = r() * 6.28, d = 4 + r() * 20, w = 2.5 + r() * 4;
       for (let k = 0; k < 2; k++) {
@@ -184,7 +189,7 @@ async function start() {
         vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mv;
         gl_PointSize = clamp(uPx * aS * 34.0 / -mv.z, 1.0, 7.0); vA = clamp(1.0 - (-mv.z) / 38.0, 0.0, 1.0); }`,
       fragmentShader: `varying float vA; void main() { vec2 q = gl_PointCoord - 0.5;
-        float a = smoothstep(0.5, 0.1, length(q)) * 0.34 * vA; gl_FragColor = vec4(vec3(0.9, 0.92, 0.86), a); }`,
+        float a = smoothstep(0.5, 0.1, length(q)) * 0.3 * vA; gl_FragColor = vec4(vec3(1.0), a); }`,
     }));
     pts.frustumCulled = false;
     scene.add(pts);
@@ -350,7 +355,7 @@ async function start() {
     void main() {
       vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
       float t = clamp(vTip, 0.0, 1.0);
-      vec3 deep = uBase * vec3(0.34, 0.36, 0.46) + vec3(0.0, 0.02, 0.04);
+      vec3 deep = uBase * vec3(0.5, 0.56, 0.66) + vec3(0.0, 0.03, 0.06);
       vec3 col = mix(deep, uBase, smoothstep(0.0, 0.66, t));
       col = mix(col, uTip, smoothstep(0.78, 1.0, t) * 0.85);
       if (uGroove > 0.0) {
@@ -362,15 +367,16 @@ async function start() {
       }
       if (uRock > 0.5) { // bare rock, and the pink crust that settles on it first
         float crust = smoothstep(0.5, 0.75, noise3(vO * 1.6 + 7.0));
-        col = mix(vec3(0.1, 0.135, 0.15) * (0.7 + 0.6 * noise3(vO * 5.0)), vec3(0.42, 0.27, 0.36), crust * 0.55);
+        col = mix(vec3(0.4, 0.37, 0.33) * (0.72 + 0.5 * noise3(vO * 5.0)), vec3(0.72, 0.47, 0.56), crust * 0.6);
+        col = mix(col, vec3(0.3, 0.42, 0.24), smoothstep(0.55, 0.8, noise3(vO * 2.3 + 31.0)) * 0.5); // and a little turf algae
       }
       vec3 view = normalize(cameraPosition - vW);
-      float light = 0.16 + 0.62 * clamp(n.y * 0.55 + 0.5, 0.0, 1.0) + 0.3 * pow(clamp(dot(n, normalize(view + vec3(0.0, 1.2, 0.0))), 0.0, 1.0), 2.0);
+      float light = 0.42 + 0.5 * clamp(n.y * 0.55 + 0.5, 0.0, 1.0) + 0.22 * pow(clamp(dot(n, normalize(view + vec3(0.0, 1.2, 0.0))), 0.0, 1.0), 2.0);
       float c = caustic(vW.xz * 0.55 + vW.y * 0.2, uTime);
-      col = col * light + col * c * 0.6 + uTip * pow(t, 7.0) * 0.2 * (1.0 - uRock);
+      col = col * light + col * c * 0.35 + uTip * pow(t, 7.0) * 0.08 * (1.0 - uRock);
       col += uBase * pow(1.0 - clamp(dot(n, view), 0.0, 1.0), 3.0) * 0.16 * (1.0 - uRock);
       col *= 1.0 + uLit * 0.28;
-      if (vTip < 0.0) col = vec3(0.03, 0.07, 0.09);
+      if (vTip < 0.0) col = uBase * 0.22;
       gl_FragColor = vec4(fogged(col, vW), 1.0);
     }`;
 
@@ -416,8 +422,8 @@ async function start() {
           w.x += sin(uTime * 0.9 + w.x * 0.7 + w.z * 0.5) * 0.24 * s; w.z += cos(uTime * 0.7 + w.x * 0.4) * 0.17 * s;
           vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
       fragmentShader: GLSL + `varying vec3 vW; varying float vH; void main() {
-        vec3 col = mix(vec3(0.03, 0.12, 0.11), vec3(0.3, 0.55, 0.42), vH * vH);
-        col += col * caustic(vW.xz * 0.55, uTime) * 0.8;
+        vec3 col = mix(vec3(0.07, 0.3, 0.16), vec3(0.42, 0.68, 0.3), vH);
+        col += col * caustic(vW.xz * 0.55, uTime) * 0.5;
         gl_FragColor = vec4(fogged(col, vW), 1.0); }`,
     }), N);
     for (let i = 0; i < N; i++) {
@@ -482,7 +488,7 @@ async function start() {
       void main() {
         vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
         float stripe = step(abs(vX - 0.1), 0.075);
-        vec3 col = mix(vA, vB, stripe) * (0.42 + 0.58 * clamp(n.y * 0.5 + 0.55, 0.0, 1.0));
+        vec3 col = mix(vA, vB, stripe) * (0.6 + 0.45 * clamp(n.y * 0.5 + 0.55, 0.0, 1.0));
         col = mix(col, vec3(1.0), vG * 0.45) * (1.0 + vG * 0.5);
         gl_FragColor = vec4(fogged(col, vW), 1.0);
       }`,
@@ -512,7 +518,7 @@ async function start() {
           p.y += sin(uTime * 1.5 - s * 0.9 + p.x * 0.5) * s * 0.24 + (1.0 - min(s, 1.0)) * 0.12;
           vY = p.y; vec4 w = modelMatrix * vec4(p, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
       fragmentShader: GLSL + `varying vec3 vW; varying float vY; void main() {
-        vec3 col = gl_FrontFacing ? vec3(0.2, 0.29, 0.33) : vec3(0.82, 0.84, 0.8);
+        vec3 col = gl_FrontFacing ? vec3(0.27, 0.34, 0.4) : vec3(0.93, 0.94, 0.92);
         col += caustic(vW.xz * 0.5, uTime) * 0.12;
         gl_FragColor = vec4(fogged(col, vW), 1.0); }`,
     }));
@@ -534,10 +540,10 @@ async function start() {
     }
     const geo = b.geometry(), r = rng('jelly'), out = [];
     for (let i = 0; i < 7; i++) {
-      const tint = i % 3 === 0 ? C.lilac : i % 3 === 1 ? C.sand : C.seafoam;
+      const tint = i % 3 === 0 ? C.cream : i % 3 === 1 ? C.sky : C.rose;
       const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({
         uniforms: shared({ uCol: { value: vec(tint) }, uPh: { value: r() * 6.28 } }),
-        transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+        transparent: true, depthWrite: false, side: THREE.DoubleSide,
         vertexShader: `uniform float uTime; uniform float uPh; attribute float aTip; varying float vT; varying vec3 vW; varying vec3 vN;
           void main() { vec3 p = position; float pulse = sin(uTime * 1.3 + uPh); vT = aTip;
             if (aTip >= 0.0) { p.xz *= 1.0 + 0.2 * pulse * aTip; p.y *= 1.0 - 0.14 * pulse; }
@@ -547,9 +553,9 @@ async function start() {
             gl_Position = projectionMatrix * viewMatrix * w; }`,
         fragmentShader: `uniform vec3 uCol; uniform vec3 uFog; uniform float uFogD; varying float vT; varying vec3 vW; varying vec3 vN;
           void main() { vec3 view = normalize(cameraPosition - vW); float rim = 1.0 - abs(dot(normalize(vN), view));
-            float a = vT >= 0.0 ? 0.16 + 0.5 * rim * rim : 0.3;
+            float a = vT >= 0.0 ? 0.22 + 0.6 * rim * rim : 0.42;
             float d = length(vW - cameraPosition); a *= exp(-uFogD * uFogD * d * d) * smoothstep(2.5, 7.0, d);
-            gl_FragColor = vec4(uCol * a, 1.0); }`,
+            gl_FragColor = vec4(mix(uCol, vec3(1.0), 0.25), a); }`,
       }));
       const an = r() * 6.28, d = 6 + r() * 16, s = 0.34 + r() * 0.3;
       m.scale.setScalar(s);

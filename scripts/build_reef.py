@@ -41,22 +41,22 @@ HEAD = ('<link href="/assets/er-reef.css" rel="stylesheet"/>\n'
         '<script src="/assets/er-reef.js" type="module"></script>')
 esc = bw.esc
 FORMS = ('branch', 'fan', 'brain', 'table', 'tube')
-COLOURS = ('seafoam', 'coral', 'sand', 'lilac', 'gold')  # the reef's own calm palette
-BODIES = ('seafoam', 'coral', 'lilac', 'gold')  # a pale coral reads as a bleached one
+BODIES = ('ochre', 'olive', 'violet', 'rust', 'rose', 'lemon', 'lavender')  # real reef colours
+COLOURS = BODIES + ('cream', 'sky')  # tips may be pale; a pale body reads as a bleached coral
 SHOWN = 6  # things listed before the fold of a coral's card
 
 # One species per object on the archive's bench: body colour, stripe colour
 # (or none), length and height relative to the plainest fish.
-SPECIES = {
-    'build': ('gold', '', 1.0, 1.0),
-    'experiment': ('gold', 'coral', 0.9, 0.8),
-    'role': ('sand', '', 1.5, 1.15),
-    'stage': ('coral', '', 1.0, 1.5),
-    'prize': ('coral', 'gold', 1.1, 1.0),
-    'press': ('sand', 'coral', 0.8, 0.9),
-    'writing': ('sand', 'seafoam', 1.25, 0.7),
-    'site': ('seafoam', 'sand', 0.65, 0.9),
-    'community': ('lilac', 'sand', 0.9, 1.1),
+SPECIES = {  # after real reef fish
+    'build': ('lemon', '', 1.0, 1.0),            # yellow tang
+    'experiment': ('rust', 'cream', 0.9, 0.8),   # clownfish
+    'role': ('silver', '', 1.5, 1.15),           # snapper
+    'stage': ('sky', 'lemon', 1.0, 1.5),         # blue tang
+    'prize': ('lemon', 'ink', 1.1, 1.0),         # butterflyfish
+    'press': ('silver', 'ink', 0.8, 0.9),        # sergeant major
+    'writing': ('violet', 'lemon', 1.25, 0.7),   # royal gramma
+    'site': ('sky', '', 0.65, 0.9),              # blue chromis
+    'community': ('rose', 'cream', 0.9, 1.1),    # anthias
 }
 
 
