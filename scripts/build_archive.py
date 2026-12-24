@@ -39,6 +39,7 @@ SRC = os.path.join(ROOT, 'archive', '_src')
 ME = os.path.join(SRC, 'elliotroth-me')
 ME_FILES = ('work', 'artifacts', 'workbench', 'press', 'awards', 'talks', 'teaching', 'writing', 'communities')
 LINKS = os.path.join(SRC, 'links.json')
+LISTS = os.path.join(SRC, 'site-lists.html')
 HELD = os.path.join(SRC, 'held.txt')
 esc = bw.esc
 
@@ -46,13 +47,13 @@ esc = bw.esc
 # key is what the filter and the sound use, `home` is where the same things
 # live on the site when scripts are off.
 OBJECTS = [
-    # key, label, kinds, home
-    ('build', 'Builds', ('build',), '/#built'),
+    # key, label, kinds, home (where that kind lives without scripts: its page, or its coral on the reef)
+    ('build', 'Builds', ('build',), '/#bench'),
     ('experiment', 'Research', ('experiment',), '/research/'),
-    ('role', 'Day jobs', ('role',), '/#roles'),
-    ('stage', 'Stages', ('talk', 'teaching'), '/#speaking'),
-    ('prize', 'Prizes', ('prize',), '/#speaking'),
-    ('press', 'Press', ('press',), '/#speaking'),
+    ('role', 'Day jobs', ('role',), '/#ventures'),
+    ('stage', 'Stages', ('talk', 'teaching'), '/#stages'),
+    ('prize', 'Prizes', ('prize',), '/#receipts'),
+    ('press', 'Press', ('press',), '/#receipts'),
     ('writing', 'Writing', ('writing',), '/writing/'),
     ('site', 'Websites', ('site',), '/portfolio/websites/'),
     ('community', 'Crews', ('community',), '#undated'),
@@ -85,7 +86,7 @@ def text(s):
 def section(page, sid):
     m = re.search(r'<section[^>]*id="%s"[^>]*>(.*?)</section>' % sid, page, re.S)
     if not m:
-        fail(f'index.html has no section #{sid}')
+        fail(f'archive/_src/site-lists.html has no section #{sid}')
     return m.group(1)
 
 
@@ -148,11 +149,15 @@ def load_me(f):
 
 def from_this_site():
     """Every dated (and undated) thing this site already states, with its link."""
-    page = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    # The lists that used to be homepage sections: day jobs, built things, talks,
+    # recordings, prizes, press. The reef and this archive are where they show now.
+    page = open(LISTS, encoding='utf-8').read()
     items = []
 
     for a in bw.catalog():
-        items.append(dict(kind='build', year=a['year'], title=a['title'], url=a['url'], note=a['cls'], src='site'))
+        # the blurb is the one sentence the homepage card carried; it is shown here now
+        items.append(dict(kind='build', year=a['year'], title=a['title'], url=a['url'], note=a['cls'],
+                          blurb=a.get('blurb', ''), src='site'))
 
     talks = section(page, 'speaking')
     for m in re.finditer(r'<li class="er-gig"><span class="er-gig-year">(\d{4})</span>'
@@ -435,6 +440,8 @@ def item_li(i):
     name = f'<a href="{esc(i["url"])}"{attrs}>{esc(i["title"])}{mark}</a>' if i['url'] else f'<b>{esc(i["title"])}</b>'
     tag = NOUN[i['kind']][0] if i['kind'] != 'talk' else 'stage'
     note = f'<span class="er-arc-note">{esc(i["note"])}</span>' if i.get('note') else ''
+    if i.get('blurb'):
+        note += f'<span class="er-arc-note er-arc-blurb">{esc(i["blurb"])}</span>'
     return (f'<li class="er-arc-item" data-obj="{KIND_OBJ[i["kind"]]}"><span class="er-arc-k er-arc-k--{KIND_OBJ[i["kind"]]}">'
             f'{tag}</span><span class="er-arc-t">{name}{note}</span></li>')
 

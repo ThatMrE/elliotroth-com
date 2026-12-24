@@ -738,16 +738,19 @@ def index_page(pieces, elsewhere, desk, books=()):
 
 
 def catalog():
-    """The back catalog as the homepage states it: one dict per .er-artifact card."""
-    text = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    """The back catalog, one dict per .er-artifact card. The cards live in a source
+    file now (archive/_src/site-lists.html), not on the homepage."""
+    text = open(os.path.join(ROOT, 'archive', '_src', 'site-lists.html'), encoding='utf-8').read()
     out = []
     for m in re.finditer(r'<div class="er-artifact" data-class="([a-z]+)">(.*?)</div>', text, re.S):
         meta = re.findall(r'<span>(.*?)</span>', m.group(2))
         title = re.search(r'<h3>(.*?)</h3>', m.group(2), re.S)
         link = re.search(r'<a href="([^"]+)"', m.group(2))
+        blurb = re.search(r'</h3>\s*<p>(.*?)</p>', m.group(2), re.S)
         if title and meta and re.fullmatch(r'\d{4}', meta[0].strip()):
             out.append({'year': meta[0].strip(), 'cls': m.group(1),
                         'title': html.unescape(re.sub(r'<[^>]+>', '', title.group(1))).strip(),
+                        'blurb': html.unescape(re.sub(r'<[^>]+>', '', blurb.group(1))).strip() if blurb else '',
                         'url': html.unescape(link.group(1)) if link else ''})
     return out
 
@@ -844,7 +847,7 @@ def mind_page(pieces, elsewhere, books):
 <dl class="er-map-years">
 {chr(10).join(rows)}
 </dl>
-<div class="er-actions"><a class="er-btn" href="/writing/">The zine</a><a class="er-btn er-btn--ghost" href="/#built">Things I built</a><a class="er-btn er-btn--ghost" href="/archive/">The whole archive</a></div>
+<div class="er-actions"><a class="er-btn" href="/writing/">The zine</a><a class="er-btn er-btn--ghost" href="/archive/#build">Things I built</a><a class="er-btn er-btn--ghost" href="/archive/">The whole archive</a></div>
 </div>
 </section>'''
     desc = 'A map of everything Elliot Roth has written and built, connected by year and by kind.'

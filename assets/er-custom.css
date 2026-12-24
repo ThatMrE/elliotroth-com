@@ -1061,111 +1061,8 @@ button.button {
 /* ---------------------------------------------------------
    Websites slider. One screenshot at a time, so nothing can
    overlap. It is a scroll-snap track first: swipe or scroll
-   works with no script at all, and the script only adds
-   auto-advance and the buttons.
-   --------------------------------------------------------- */
-.er-slider { margin: 0 0 clamp(36px, 5vw, 60px); }
+   works with no script at all { margin: 0 0 clamp(36px, 5vw, 60px); }
 
-.er-slider-head { margin-bottom: 18px; }
-
-.er-slider-head h3 {
-  font-family: var(--er-sans);
-  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
-  margin: 0;
-  color: var(--er-ink);
-}
-
-.er-slider-frame {
-  border: 1px solid var(--er-line);
-  border-radius: 18px;
-  overflow: hidden;
-  background: #07070d;
-}
-
-.er-slider-track {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.er-slider-track::-webkit-scrollbar { display: none; }
-
-.er-slide {
-  flex: 0 0 100%;
-  scroll-snap-align: center;
-  position: relative;
-  margin: 0;
-}
-
-.er-slide-link {
-  display: block;
-  position: relative;
-  text-decoration: none;
-}
-
-.er-slide img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top center;
-}
-
-.er-slide-caption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  align-items: baseline;
-  padding: 14px 18px;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
-  font-family: var(--er-sans);
-  color: #fff;
-}
-
-.er-section .er-slide-caption b { color: #fff; font-weight: 600; font-size: 1rem; }
-.er-section .er-slide-caption span { color: rgba(255, 255, 255, 0.75); font-size: 0.85rem; }
-
-.er-slider-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.er-slider-btn {
-  font-family: var(--er-sans);
-  font-size: 0.9rem;
-  line-height: 1;
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--er-line);
-  background: transparent;
-  color: var(--er-muted);
-  cursor: pointer;
-}
-
-.er-slider-btn:hover { border-color: var(--er-accent); color: var(--er-ink); }
-
-.er-slider-count {
-  margin: 0 auto 0 6px;
-  font-family: var(--er-sans);
-  font-size: 0.88rem;
-  color: var(--er-muted);
-}
-
-@media (max-width: 600px) {
-  .er-slider-controls { flex-wrap: wrap; }
-  .er-slider-count { margin: 0; order: -1; width: 100%; }
-}
 
 /* ---------------------------------------------------------
    Icons. One inline sprite per page, drawn in currentColor,
@@ -1199,7 +1096,6 @@ button.button {
 .er-kicker .er-icon { font-size: 1.15em; margin-right: 4px; }
 .er-eyebrow .er-icon { font-size: 1.2em; margin-right: 5px; }
 .er-btn .er-icon { font-size: 1.15em; margin-right: 2px; }
-.er-slider-btn .er-icon { font-size: 1.05em; vertical-align: -0.18em; }
 
 /* ---- instagram ---- */
 .er-ig {
@@ -1269,15 +1165,11 @@ button.button {
   .er-areas { gap: 0; }
   .er-sites { gap: 14px; }
   .er-site { padding: 20px; }
-
-  .er-slider-frame { border-radius: 14px; }
-  .er-slide-caption { padding: 11px 14px; }
 }
 
 /* every control stays a comfortable tap target */
 @media (pointer: coarse) {
-  .er-btn, .er-slider-btn, .er-filter, .er-card-link, .er-url { min-height: 44px; display: inline-flex; align-items: center; }
-  .er-slider-btn { padding-inline: 18px; }
+  .er-btn, .er-filter, .er-card-link, .er-url { min-height: 44px; display: inline-flex; align-items: center; }
 }
 
 
@@ -1311,11 +1203,7 @@ button.button {
   max-width: 16ch;
 }
 
-.er-dive h3,
-.er-gigs-head h3,
-.er-watch h3,
-.er-credits h3,
-.er-slider-head h3 {
+.er-dive h3, .er-gigs-head h3, .er-watch h3, .er-credits h3 {
   text-transform: uppercase;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -1512,8 +1400,8 @@ button.button {
 .er-proof li::before { border-radius: 0; background: var(--er-acid); }
 .er-pills a, .er-pills span { border-radius: 2px; }
 .er-genotype li { border-radius: 2px; }
-.er-slider-frame, .er-video, .er-shot, .er-ig-follow { border-radius: 2px; }
-.er-slider-btn, .er-filter { border-radius: 2px; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; }
+.er-video, .er-shot, .er-ig-follow { border-radius: 2px; }
+.er-filter { border-radius: 2px; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; }
 .er-filter[aria-pressed="true"] { background: var(--er-acid); border-color: var(--er-acid); color: #0b0b0b; }
 .er-card-link, .er-url, .er-artifact a { font-family: var(--er-mono); color: var(--er-acid) !important; }
 .er-section--light .er-card-link, .er-section--light .er-url { color: #8a0038 !important; }
@@ -1669,7 +1557,6 @@ button.button {
 .er-artifact a:hover { text-decoration: underline; }
 
 .er-actions--right { justify-content: flex-end; }
-.er-slider-btn--play { min-width: 46px; justify-content: center; }
 
 /* ---- the light band is newsprint, not a white paper ---- */
 .er-section--light {
@@ -3927,7 +3814,7 @@ html:not(.er-arc-live) .er-bench-hint { display: none; }
   text-transform: uppercase;
   white-space: nowrap;
 }
-.er-arc-year--undated .er-arc-y { font-size: clamp(1.4rem, 3.4vw, 2.2rem); }
+.er-section.er-arc .er-arc-year--undated .er-arc-y { font-size: clamp(1.4rem, 3.4vw, 2.2rem); white-space: normal; }
 .er-section.er-arc .er-arc-theme { grid-area: theme; display: block; font-size: 1.12rem; color: var(--er-ink); }
 .er-section.er-arc .er-arc-more { color: var(--er-muted); }
 .er-section.er-arc .er-arc-counts {
@@ -4227,11 +4114,7 @@ h1, h2, h3, h4,
   max-width: 18ch;
 }
 
-.er-dive h3,
-.er-gigs-head h3,
-.er-watch h3,
-.er-credits h3,
-.er-slider-head h3 { line-height: 1.08; letter-spacing: 0.02em; }
+.er-dive h3, .er-gigs-head h3, .er-watch h3, .er-credits h3 { line-height: 1.08; letter-spacing: 0.02em; }
 
 .er-section { font-size: 1.06rem; }
 .er-lede { line-height: 1.6; }
@@ -4499,4 +4382,31 @@ dialog.er-arc-share,
 
 @media (max-width: 430px) {
   .er-h2 { font-size: 7.9vw; }
+}
+
+/* the featured talk stands alone now: the recordings list went to the archive */
+.er-watch { grid-template-columns: minmax(0, 760px); }
+
+/* a built thing's one-line description, under its class, in the archive */
+.er-section.er-arc .er-arc-blurb { display: block; max-width: 46ch; }
+
+/* a website's screenshot sits on its own card: one entry per site, not a
+   slideshow above a list of the same sites */
+.er-site { --er-site-pad: 24px; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--er-pool-a); }
+.er-site:nth-child(even) { border-radius: var(--er-pool-b); }
+.er-site-shot {
+  order: -1;
+  display: block;
+  width: calc(100% + 2 * var(--er-site-pad, 24px));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  margin: calc(-1 * var(--er-site-pad, 24px)) calc(-1 * var(--er-site-pad, 24px)) 8px;
+  border-bottom: 1px solid var(--er-line);
+}
+
+@media (max-width: 600px) {
+  .er-site { --er-site-pad: 20px; }
 }
