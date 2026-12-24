@@ -123,17 +123,17 @@ body:has(.er-reef.is-under) .er-menu[open] > .er-nav { background: #062a3a; }
   color: var(--reef-ink) !important;
   background: var(--reef-aqua);
   border: 2px solid var(--reef-aqua);
-  box-shadow: 4px 4px 0 var(--reef-coral);
+  box-shadow: var(--er-float);
   text-decoration: none;
 }
-.er-reef .er-hero-cta a:hover { box-shadow: 2px 2px 0 var(--reef-coral); }
+.er-reef .er-hero-cta a:hover { box-shadow: var(--er-float-up); }
 .er-reef .er-hero-cta a + a {
   color: var(--reef-aqua) !important;
   background: transparent;
   border-color: var(--reef-aqua);
-  box-shadow: 4px 4px 0 rgba(143, 224, 224, 0.3);
+  box-shadow: var(--er-float);
 }
-.er-reef .er-hero-cta a + a:hover { box-shadow: 2px 2px 0 rgba(143, 224, 224, 0.3); }
+.er-reef .er-hero-cta a + a:hover { box-shadow: var(--er-float-up); }
 .er-reef .er-sticker { color: var(--reef-sand); font-size: 12px; }
 .er-reef .er-hero-note { margin: 16px 0 22px !important; }
 /* The shell's stickers and counts, in the reef's colours. */
@@ -199,8 +199,8 @@ body:has(.er-reef.is-under) .er-menu[open] > .er-nav { background: #062a3a; }
   font-family: var(--er-sans, "Ubuntu", "Helvetica Neue", Helvetica, Arial, sans-serif);
   font-size: clamp(1.7rem, 3.2vw, 2.4rem);
   font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -0.02em;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   color: #fff;
 }
@@ -254,7 +254,7 @@ body:has(.er-reef.is-under) .er-menu[open] > .er-nav { background: #062a3a; }
   text-transform: uppercase;
   color: var(--reef-ink);
   background: var(--reef-sand);
-  box-shadow: 3px 3px 0 var(--reef-coral);
+  box-shadow: var(--er-float);
   cursor: pointer;
   list-style: none;
 }
@@ -350,7 +350,7 @@ body:has(.er-reef.is-under) .er-menu[open] > .er-nav { background: #062a3a; }
     text-transform: uppercase;
     color: var(--reef-ink);
     background: var(--reef-sand);
-    box-shadow: 3px 3px 0 var(--reef-coral);
+    box-shadow: var(--er-float);
     cursor: pointer;
     list-style: none;
   }
@@ -383,3 +383,34 @@ body:has(.er-reef.is-under) .er-menu[open] > .er-nav { background: #062a3a; }
   .er-reef.is-live .er-reef-topic { align-items: flex-start; padding-top: 16px; }
   .er-reef-intro { padding-top: 16px; }
 }
+
+/* ---- water: the reef's cards are pools, like the rest of the site ---- */
+.er-reef-card {
+  padding: 26px 26px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 28px 36px 30px 38px / 34px 28px 38px 30px;
+  box-shadow: 0 22px 50px -30px rgba(2, 20, 30, 0.9);
+}
+
+.er-reef-topic:nth-of-type(even) .er-reef-card { border-radius: 38px 28px 36px 30px / 28px 38px 30px 36px; }
+
+.er-reef .er-hero-cta a,
+.er-reef-nav a,
+.er-reef-tag,
+.er-reef-pause,
+.er-reef-things > summary,
+.er-reef-more summary { border-radius: 999px; }
+
+.er-reef .er-hero-cta a:hover,
+.er-reef .er-hero-cta a + a:hover { transform: translateY(-2px); }
+
+.er-reef-nav a { padding: 7px 14px; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+.er-reef-things > summary,
+.er-reef-more summary { padding-inline: 18px; box-shadow: none; }
+.er-reef-tag { padding: 5px 12px; transition: opacity 0.2s ease; }
+.er-reef-pause { padding: 9px 16px; }
+
+@media (max-width: 760px), (max-height: 520px) {
+  .er-reef-card { padding: 20px 20px 18px; border-radius: 22px 28px 24px 30px / 26px 22px 30px 24px; }
+}
+.er-reef-key { margin-top: 16px; }
