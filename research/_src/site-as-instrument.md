@@ -6,7 +6,7 @@ status: live
 year: 2026
 line: This site plays its own data. Poems are scores, the index is a waveform, and a map follows a train of thought.
 readouts: poems scored = 79 | scale = major pentatonic | audio contexts = 1 | sound = off until you ask
-links: The mind map > /mind/ | A poem to play > /writing/sarasota/ | The zine waveform > /writing/ | The catalog drum machine > /#built
+links: The mind map > /mind/ | A poem to play > /writing/sarasota/ | The zine waveform > /writing/ | The archive > /archive/
 paper_title: A website as an instrument: rule-based sonification of a personal archive
 paper_url: https://docs.google.com/document/d/1a0glDhSF62ecyEKSDOy_Ywm-bA8LDhWqlq_EgEPF3H0/edit?usp=sharing
 paper_note: Working draft v0.1 in Google Docs. Not peer reviewed. Put together with AI help from my notes and data. I am still checking it.
@@ -18,7 +18,7 @@ Every instrument on this site reads data the site already holds. Nothing is comp
 
 - **A poem is a score.** Each line is a bar and each syllable a note. The five vowels are the five notes of the scale, so a line's assonance is its tune.
 - **The zine is a waveform.** One bar for each numbered piece, as tall as the piece is long. Longer pieces sound lower.
-- **The back catalog is a drum machine.** Years across, classes down. Each project hits the drum of its class.
+- **The archive plays its years.** Pick an object off the bench and it sounds one note for each year that holds it.
 - **The mind map has a conductor.** It walks from one node to a connected one, a different route every time.
 
 ## The rules it keeps
