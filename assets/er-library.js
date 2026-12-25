@@ -36,10 +36,12 @@
     if (b[5]) line += ' · ' + b[5];
     if (b[4]) line += ' · ' + b[4].toLocaleString() + ' pages';
     card.appendChild(el('span', line));
-    var a = el('a', 'On Goodreads');
-    a.href = 'https://www.goodreads.com/book/show/' + b[6];
-    a.rel = 'noopener';
-    card.appendChild(a);
+    if (b[6]) {
+      var a = el('a', 'On Goodreads');
+      a.href = 'https://www.goodreads.com/book/show/' + b[6];
+      a.rel = 'noopener';
+      card.appendChild(a);
+    }
     card.hidden = false;
     card.dataset.pinned = pin ? '1' : '';
   }

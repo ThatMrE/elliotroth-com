@@ -233,6 +233,14 @@ the catalog search.
   export stays out of the repo. Reviews and private notes are never copied:
   the JSON holds title, author, shelf, rating, pages, dates and the
   Goodreads id, nothing else.
+- **Libby loans:** `python3 scripts/build_library.py --libby
+  path/to/libbytimeline-all-loans.csv` rewrites the `loans` in the JSON
+  (title, author, last borrow date, whether the loan is still running) and
+  rebuilds. Cover addresses and library names are not copied. A loan is a
+  book read, at Elliot's word, and a running loan is a book being read. A
+  loan of a book Goodreads already holds adds only its date, and moves a
+  to-read to read. A Libby book has no rating, no page count and no link,
+  and sits in the year it was last borrowed; its row says "borrowed".
 - **What is data and what is scenery.** A spine's colour is the rating, its
   thickness the page count, its place the date read (newest first, top
   shelf, left to right). The desk holds what is being read, the cart the

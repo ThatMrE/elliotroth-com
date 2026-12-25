@@ -2,11 +2,20 @@
 """Build /library/: a reading room drawn from Elliot's Goodreads shelves.
 
     python3 scripts/build_library.py --import path/to/goodreads_library_export.csv
+    python3 scripts/build_library.py --libby path/to/libbytimeline-all-loans.csv
     python3 scripts/build_library.py
 
-The first form reads a Goodreads export and rewrites data/library.json, then
-builds. The second rebuilds from data/library.json. The export itself stays
-out of the repo: it carries reviews and private notes, and neither is copied.
+--import reads a Goodreads export and rewrites the "books" in
+data/library.json; --libby reads a Libby loan timeline and rewrites its
+"loans". Either one then builds; the bare form rebuilds from the JSON. The
+exports stay out of the repo: Goodreads carries reviews and private notes,
+Libby carries cover addresses and the names of the libraries, and none of
+that is copied.
+
+A loan is a book read, at Elliot's word, and a loan still running is a book
+being read. A loan of a book Goodreads already holds adds only its date; a
+book Goodreads has as to-read moves to read. A Libby book has no rating and
+no page count, and sits in the year it was last borrowed.
 
 The room is an inline SVG, so it is whole without scripts. What is data and
 what is scenery: a spine's colour is the rating, its thickness is the page
@@ -82,23 +91,100 @@ def import_csv(path):
         })
     if not books:
         fail(f'{path} holds no books')
-    stamp = datetime.date.fromtimestamp(os.path.getmtime(path)).isoformat()
+    lib = stored()
+    lib.update({'source': 'Goodreads library export',
+                'exported': datetime.date.fromtimestamp(os.path.getmtime(path)).isoformat(),
+                'books': books})
+    store(lib)
+    print(f'imported {len(books)} books into data/library.json')
+
+
+def stored():
+    return json.load(open(DATA, encoding='utf-8')) if os.path.exists(DATA) else {}
+
+
+def store(lib):
     os.makedirs(os.path.dirname(DATA), exist_ok=True)
     with open(DATA, 'w', encoding='utf-8') as f:
-        json.dump({'source': 'Goodreads library export', 'exported': stamp, 'books': books},
-                  f, ensure_ascii=False, indent=1)
+        json.dump(lib, f, ensure_ascii=False, indent=1)
         f.write('\n')
-    print(f'imported {len(books)} books into data/library.json')
+
+
+def tidy(title):
+    """Libby's title without its packaging: 'Saga (2012), Volume 4',
+    'Red Rising, Part 1 of 2', 'Don Quixote, with eBook'."""
+    t = re.sub(r'\s*\(\d{4}\)', '', title)
+    t = re.sub(r',?\s+(?:Part|Volume) \d+ of \d+$', '', t)
+    t = re.sub(r',\s+with eBook$', '', t)
+    return ' '.join(t.split())
+
+
+def key(title, author):
+    """What makes two records the same book: the title up to its subtitle,
+    and the first author's surname."""
+    t = re.sub(r'\([^)]*\)', ' ', tidy(title).lower())
+    first = re.split(r',|\band\b', author.lower())[0]
+    t = t.replace(' by ' + ' '.join(first.split()), ' ')
+    t = t.split(':')[0].replace('vol.', 'volume ')
+    t = ' '.join(re.sub(r'[^a-z0-9]+', ' ', t).split())
+    t = t[4:] if t.startswith('the ') else t
+    last = re.sub(r'[^a-z ]+', '', first).split()
+    return t, (last[-1] if last else '')
+
+
+def import_libby(path):
+    with open(path, encoding='utf-8-sig', newline='') as f:
+        rows = list(csv.DictReader(f))
+    if not rows or not {'title', 'author', 'timestamp', 'activity'} <= set(rows[0]):
+        fail(f'{path} does not look like a Libby loan timeline')
+    loans = {}
+    for r in rows:
+        title = tidy(clean(r.get('title')))
+        if not title or clean(r.get('activity')) != 'Borrowed':
+            continue
+        try:
+            at = datetime.datetime.strptime(clean(r['timestamp']), '%B %d, %Y %H:%M').date().isoformat()
+        except ValueError:
+            continue
+        author = ', '.join(a.strip() for a in clean(r.get('author')).split(',')[:2])
+        k = key(title, author)
+        e = loans.setdefault(k, {'title': title, 'author': author, 'borrowed': at, 'current': False})
+        e['borrowed'] = max(e['borrowed'], at)
+        e['current'] = e['current'] or bool(clean(r.get('details')))
+    if not loans:
+        fail(f'{path} holds no loans')
+    lib = stored()
+    lib['loans'] = sorted(loans.values(), key=lambda e: (e['borrowed'], e['title']), reverse=True)
+    lib['loans_to'] = max(e['borrowed'] for e in lib['loans'])
+    store(lib)
+    print(f'imported {len(lib["loans"])} Libby titles into data/library.json')
 
 
 def load():
     if not os.path.exists(DATA):
         fail('data/library.json is missing. Run with --import <goodreads_library_export.csv> first.')
-    lib = json.load(open(DATA, encoding='utf-8'))
+    lib = stored()
     books = lib.get('books') or []
+    have = {}
+    for b in books:
+        b['borrowed'] = ''
+        have.setdefault(key(b['title'], b['author']), b)
+    for e in lib.get('loans') or []:
+        k = key(e['title'], e['author'])
+        b = have.get(k)
+        if b:
+            b['borrowed'] = e['borrowed']
+            if b['shelf'] == 'to-read':
+                b['shelf'] = 'read'
+            continue
+        b = {'id': 'L' + hashlib.md5('|'.join(k).encode()).hexdigest()[:10], 'title': e['title'],
+             'author': e['author'], 'shelf': 'currently-reading' if e['current'] else 'read',
+             'rating': 0, 'pages': 0, 'read': '', 'added': '', 'year': 0, 'borrowed': e['borrowed']}
+        have[k] = b
+        books.append(b)
     if not books:
         fail('data/library.json holds no books')
-    newest = lambda b: (b['read'] or b['added'] or '', b['id'])  # noqa: E731
+    newest = lambda b: (b['read'] or b['borrowed'] or b['added'] or '', b['id'])  # noqa: E731
     read = sorted((b for b in books if b['shelf'] == 'read'), key=newest, reverse=True)
     desk = sorted((b for b in books if b['shelf'] == 'currently-reading'), key=newest, reverse=True)
     holds = sorted((b for b in books if b['shelf'] == 'to-read'),
@@ -273,16 +359,25 @@ def when(d):
     return f'{MONTHS[int(m) - 1]} {y}'
 
 
+def dated(b):
+    """When it was read, or failing that when it was last borrowed."""
+    return when(b['read']) or (f'borrowed {when(b["borrowed"])}' if b['borrowed'] else '')
+
+
 def row(b):
     bits = [esc(b['author'])] if b['author'] else []
     if b['shelf'] == 'read':
         bits.append(stars(b['rating']))
-        if b['read']:
-            bits.append(when(b['read']))
+    if b['shelf'] != 'to-read' and dated(b):
+        bits.append(dated(b))
     if b['pages']:
         bits.append(f'{b["pages"]:,} pages')
-    return (f'<li data-i="{b["i"]}"><a href="https://www.goodreads.com/book/show/{b["id"]}" rel="noopener">'
-            f'{esc(b["title"])}</a> <span class="er-lib-by">{" &middot; ".join(bits)}</span></li>')
+    name = esc(b['title'])
+    if b['id'].isdigit():
+        name = f'<a href="https://www.goodreads.com/book/show/{b["id"]}" rel="noopener">{name}</a>'
+    else:
+        name = f'<b>{name}</b>'
+    return f'<li data-i="{b["i"]}">{name} <span class="er-lib-by">{" &middot; ".join(bits)}</span></li>'
 
 
 def drawer(label, books, opened=False):
@@ -295,14 +390,15 @@ def page(lib, order, desk, read, holds, other):
     vb, art, placed, shown = room(desk, read, holds)
     years = {}
     for b in read:
-        years.setdefault(b['read'][:4] or 'No date', []).append(b)
-    dated = sorted((y for y in years if y != 'No date'), reverse=True)
+        years.setdefault((b['read'] or b['borrowed'])[:4] or 'No date', []).append(b)
+    in_years = sorted((y for y in years if y != 'No date'), reverse=True)
 
     cards = [('All-time', f'{len(read):,}', 'books read')]
-    if dated and dated[0] == (lib.get('exported') or '')[:4]:
-        y = dated[0]
+    if in_years and in_years[0] == max(lib.get('exported') or '', lib.get('loans_to') or '')[:4]:
+        y = in_years[0]
         pages = sum(b['pages'] for b in years[y])
-        cards.insert(0, (f'Read in {y}', f'{len(years[y]):,}', f'{pages:,} pages'))
+        known = all(b['pages'] for b in years[y])
+        cards.insert(0, (f'Read in {y}', f'{len(years[y]):,}', f'{pages:,} pages' if known else 'so far'))
     by = {}
     for b in read:
         if b['author']:
@@ -325,7 +421,7 @@ def page(lib, order, desk, read, holds, other):
     if desk:
         drawers.append(drawer('On the desk', desk, True))
     first = not desk
-    for y in dated:
+    for y in in_years:
         drawers.append(drawer(f'Read in {y}', years[y], first))
         first = False
     if 'No date' in years:
@@ -346,8 +442,18 @@ def page(lib, order, desk, read, holds, other):
     if holds:
         notes.append(f'The cart holds the newest {shown:,} of {len(holds):,} on hold.' if shown < len(holds)
                      else f'The cart holds all {len(holds):,} on hold.')
-    slim = [[b['title'], b['author'], b['shelf'], b['rating'], b['pages'], when(b['read']), b['id']] for b in order]
+    slim = [[b['title'], b['author'], b['shelf'], b['rating'], b['pages'],
+             '' if b['shelf'] == 'to-read' else dated(b), b['id'] if b['id'].isdigit() else ''] for b in order]
     data = json.dumps(slim, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    loans = bool(lib.get('loans'))
+    lede = ('My Goodreads shelves and my Libby loans as a reading room. ' if loans else
+            'My Goodreads history as a reading room. ') + (
+        'A spine is a book. Its colour is what I thought of it and its thickness is how long it is.')
+    src = f'Built from my {lib.get("source", "Goodreads export")} of {lib.get("exported", "")}'
+    if loans:
+        notes.append('A book from Libby has no rating here, and sits in the year I last borrowed it.')
+        src += f' and my Libby loans up to {lib.get("loans_to", "")}'
+    src += '. Linked titles go to Goodreads.'
     label = (f'A drawing of a reading room. {len(read):,} books stand on two walls of shelves, '
              f'{min(len(desk), DESK):,} lie on the desk and {shown:,} wait on a cart. Every book is listed in the catalog below.')
     body = f'''<section class="er-section er-section--tint er-section--first" id="library">
@@ -355,7 +461,7 @@ def page(lib, order, desk, read, holds, other):
 <div class="er-head">
 <p class="er-eyebrow">Library</p>
 <h1 class="er-h2">Every book I have read, <span class="er-hot">on one set of shelves.</span></h1>
-<p class="er-lede">My Goodreads history as a reading room. A spine is a book. Its colour is what I thought of it and its thickness is how long it is.</p>
+<p class="er-lede">{esc(lede)}</p>
 </div>
 <p class="er-zine-count"><span><b>{len(desk):,}</b> on the desk</span><span><b>{len(read):,}</b> on the shelves</span><span><b>{len(holds):,}</b> on hold</span></p>
 </div>
@@ -372,7 +478,7 @@ def page(lib, order, desk, read, holds, other):
 <span><i class="k5"></i>5 stars</span><span><i class="k4"></i>4</span><span><i class="k3"></i>3</span><span><i class="k2"></i>2 or 1</span><span><i class="k0"></i>not rated</span><span><i class="kh"></i>on hold</span>
 </figcaption>
 </figure>
-<p class="er-lib-note">Newest reads start top left. Thickness is page count. A spine's height, the desk lamp and the rug stand for nothing. {" ".join(notes)}</p>
+<p class="er-lib-note">Newest reads start top left. Thickness is page count, where I have one. A spine's height, the desk lamp and the rug stand for nothing. {" ".join(notes)}</p>
 <dl class="er-lib-stats">{stat}</dl>
 </div>
 </section>
@@ -384,7 +490,7 @@ def page(lib, order, desk, read, holds, other):
 <div class="er-lib-drawers">
 {chr(10).join(drawers)}
 </div>
-<p class="er-lib-src">Built from my {esc(lib.get("source", "Goodreads export"))} of {esc(lib.get("exported", ""))}. Titles link to Goodreads.</p>
+<p class="er-lib-src">{esc(src)}</p>
 </div>
 </section>
 <script id="er-lib-data" type="application/json">{data}</script>'''
@@ -408,11 +514,12 @@ def sitemap():
 
 
 def main():
-    if '--import' in sys.argv:
-        i = sys.argv.index('--import')
-        if i + 1 >= len(sys.argv):
-            fail('--import needs the path to the export')
-        import_csv(sys.argv[i + 1])
+    for flag, run in (('--import', import_csv), ('--libby', import_libby)):
+        if flag in sys.argv:
+            i = sys.argv.index(flag)
+            if i + 1 >= len(sys.argv):
+                fail(f'{flag} needs the path to the export')
+            run(sys.argv[i + 1])
     lib, order, desk, read, holds, other = load()
     bw.write('library/index.html', page(lib, order, desk, read, holds, other))
     sitemap()

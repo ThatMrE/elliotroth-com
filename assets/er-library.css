@@ -253,6 +253,7 @@
   text-underline-offset: 3px;
 }
 .er-lib-list a:hover { color: var(--er-accent); }
+.er-section .er-lib-list li b { font-weight: 600; color: var(--er-ink); }
 .er-section span.er-lib-by { display: block; color: var(--er-muted); font-size: 0.92rem; }
 .er-lib-src {
   margin: 24px 0 0;

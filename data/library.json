@@ -1531,5 +1531,1784 @@
    "added": "2018-08-20",
    "year": 2017
   }
- ]
+ ],
+ "loans": [
+  {
+   "title": "The Reckoners Series",
+   "author": "Brandon Sanderson",
+   "borrowed": "2026-12-24",
+   "current": true
+  },
+  {
+   "title": "Dead Astronauts",
+   "author": "Jeff VanderMeer",
+   "borrowed": "2026-12-14",
+   "current": true
+  },
+  {
+   "title": "The Death of the Banker",
+   "author": "Ron Chernow",
+   "borrowed": "2026-12-12",
+   "current": true
+  },
+  {
+   "title": "Playground",
+   "author": "Richard Powers",
+   "borrowed": "2026-12-12",
+   "current": true
+  },
+  {
+   "title": "Grant",
+   "author": "Ron Chernow",
+   "borrowed": "2026-12-12",
+   "current": true
+  },
+  {
+   "title": "Bewilderment",
+   "author": "Richard Powers",
+   "borrowed": "2026-12-12",
+   "current": true
+  },
+  {
+   "title": "Steelheart",
+   "author": "Brandon Sanderson",
+   "borrowed": "2026-12-11",
+   "current": true
+  },
+  {
+   "title": "Songs of the Dead",
+   "author": "Brandon Sanderson",
+   "borrowed": "2026-12-11",
+   "current": true
+  },
+  {
+   "title": "The Order of Things",
+   "author": "Michel Foucault",
+   "borrowed": "2026-11-02",
+   "current": false
+  },
+  {
+   "title": "Madness and Civilization",
+   "author": "Michel Foucault",
+   "borrowed": "2026-11-02",
+   "current": false
+  },
+  {
+   "title": "Zodiac",
+   "author": "Neal Stephenson",
+   "borrowed": "2026-10-27",
+   "current": false
+  },
+  {
+   "title": "The Time of Our Singing",
+   "author": "Richard Powers",
+   "borrowed": "2026-10-27",
+   "current": false
+  },
+  {
+   "title": "The Gold Bug Variations",
+   "author": "Richard Powers",
+   "borrowed": "2026-10-27",
+   "current": false
+  },
+  {
+   "title": "Termination Shock",
+   "author": "Neal Stephenson",
+   "borrowed": "2026-10-27",
+   "current": false
+  },
+  {
+   "title": "Stranger in a Strange Land",
+   "author": "Robert A. Heinlein",
+   "borrowed": "2026-10-27",
+   "current": false
+  },
+  {
+   "title": "Polostan",
+   "author": "Neal Stephenson",
+   "borrowed": "2026-10-27",
+   "current": false
+  },
+  {
+   "title": "Permutation City",
+   "author": "Greg Egan",
+   "borrowed": "2026-10-27",
+   "current": false
+  },
+  {
+   "title": "Orfeo",
+   "author": "Richard Powers",
+   "borrowed": "2026-10-27",
+   "current": false
+  },
+  {
+   "title": "Anathem",
+   "author": "Neal Stephenson",
+   "borrowed": "2026-10-27",
+   "current": false
+  },
+  {
+   "title": "Rosewater",
+   "author": "Tade Thompson",
+   "borrowed": "2026-10-06",
+   "current": false
+  },
+  {
+   "title": "Alexander Hamilton",
+   "author": "Ron Chernow",
+   "borrowed": "2026-09-20",
+   "current": false
+  },
+  {
+   "title": "The Archaeology of Knowledge",
+   "author": "Michel Foucault",
+   "borrowed": "2026-08-07",
+   "current": false
+  },
+  {
+   "title": "Never Let Me Go",
+   "author": "Kazuo Ishiguro",
+   "borrowed": "2026-08-06",
+   "current": false
+  },
+  {
+   "title": "Mark Twain",
+   "author": "Ron Chernow",
+   "borrowed": "2026-08-06",
+   "current": false
+  },
+  {
+   "title": "Season of the Witch",
+   "author": "David Talbot",
+   "borrowed": "2026-07-22",
+   "current": false
+  },
+  {
+   "title": "Generosity",
+   "author": "Richard Powers",
+   "borrowed": "2026-07-21",
+   "current": false
+  },
+  {
+   "title": "Nexus",
+   "author": "Ramez Naam",
+   "borrowed": "2026-07-06",
+   "current": false
+  },
+  {
+   "title": "The Olympian Affair",
+   "author": "Jim Butcher",
+   "borrowed": "2026-07-04",
+   "current": false
+  },
+  {
+   "title": "The Ministry of Time",
+   "author": "Kaliane Bradley",
+   "borrowed": "2026-07-02",
+   "current": false
+  },
+  {
+   "title": "Wild Ducks Flying Backward",
+   "author": "Tom Robbins",
+   "borrowed": "2026-06-19",
+   "current": false
+  },
+  {
+   "title": "The Overstory",
+   "author": "Richard Powers",
+   "borrowed": "2026-06-13",
+   "current": false
+  },
+  {
+   "title": "Where the Axe Is Buried",
+   "author": "Ray Nayler",
+   "borrowed": "2026-06-09",
+   "current": false
+  },
+  {
+   "title": "Extinction",
+   "author": "Douglas Preston",
+   "borrowed": "2026-05-13",
+   "current": false
+  },
+  {
+   "title": "What I Talk About When I Talk About Running",
+   "author": "Haruki Murakami",
+   "borrowed": "2026-04-19",
+   "current": false
+  },
+  {
+   "title": "The Book of Doors",
+   "author": "Gareth Brown",
+   "borrowed": "2026-04-19",
+   "current": false
+  },
+  {
+   "title": "Nothing to See Here",
+   "author": "Kevin Wilson",
+   "borrowed": "2026-04-19",
+   "current": false
+  },
+  {
+   "title": "Half Asleep in Frog Pajamas",
+   "author": "Tom Robbins",
+   "borrowed": "2026-04-19",
+   "current": false
+  },
+  {
+   "title": "Fierce Invalids Home from Hot Climates",
+   "author": "Tom Robbins",
+   "borrowed": "2026-04-19",
+   "current": false
+  },
+  {
+   "title": "Abundance",
+   "author": "Ezra Klein, Derek Thompson",
+   "borrowed": "2026-04-19",
+   "current": false
+  },
+  {
+   "title": "A Confederacy of Dunces",
+   "author": "John Kennedy Toole",
+   "borrowed": "2026-04-19",
+   "current": false
+  },
+  {
+   "title": "Warriorborn",
+   "author": "Jim Butcher",
+   "borrowed": "2026-04-18",
+   "current": false
+  },
+  {
+   "title": "The Aeronaut's Windlass",
+   "author": "Jim Butcher",
+   "borrowed": "2026-04-09",
+   "current": false
+  },
+  {
+   "title": "What We Can Know",
+   "author": "Ian McEwan",
+   "borrowed": "2026-04-02",
+   "current": false
+  },
+  {
+   "title": "Alien Clay",
+   "author": "Adrian Tchaikovsky",
+   "borrowed": "2026-02-23",
+   "current": false
+  },
+  {
+   "title": "The Wild Shore",
+   "author": "Kim Stanley Robinson",
+   "borrowed": "2026-02-17",
+   "current": false
+  },
+  {
+   "title": "Record of a Spaceborn Few",
+   "author": "Becky Chambers",
+   "borrowed": "2025-12-25",
+   "current": false
+  },
+  {
+   "title": "Villa Incognito",
+   "author": "Tom Robbins",
+   "borrowed": "2025-12-15",
+   "current": false
+  },
+  {
+   "title": "Shards of Earth",
+   "author": "Adrian Tchaikovsky",
+   "borrowed": "2025-12-15",
+   "current": false
+  },
+  {
+   "title": "For and Against Method",
+   "author": "Imre Lakatos, Paul Feyerabend",
+   "borrowed": "2025-12-15",
+   "current": false
+  },
+  {
+   "title": "A Closed and Common Orbit",
+   "author": "Becky Chambers",
+   "borrowed": "2025-12-15",
+   "current": false
+  },
+  {
+   "title": "Tibetan Peach Pie",
+   "author": "Tom Robbins",
+   "borrowed": "2025-12-08",
+   "current": false
+  },
+  {
+   "title": "The Truth and Other Stories",
+   "author": "Stanislaw Lem",
+   "borrowed": "2025-12-08",
+   "current": false
+  },
+  {
+   "title": "Catch-22",
+   "author": "Joseph Heller",
+   "borrowed": "2025-10-27",
+   "current": false
+  },
+  {
+   "title": "Ringworld",
+   "author": "Larry Niven",
+   "borrowed": "2025-10-16",
+   "current": false
+  },
+  {
+   "title": "The Wings Upon Her Back",
+   "author": "Samantha Mills",
+   "borrowed": "2025-10-14",
+   "current": false
+  },
+  {
+   "title": "Redemption",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-10-14",
+   "current": false
+  },
+  {
+   "title": "Isles of the Emberdark",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-10-06",
+   "current": false
+  },
+  {
+   "title": "Jitterbug Perfume",
+   "author": "Tom Robbins",
+   "borrowed": "2025-10-04",
+   "current": false
+  },
+  {
+   "title": "Awakening",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-10-02",
+   "current": false
+  },
+  {
+   "title": "A Memory Called Empire",
+   "author": "Arkady Martine",
+   "borrowed": "2025-10-02",
+   "current": false
+  },
+  {
+   "title": "A Psalm for the Wild-Built",
+   "author": "Becky Chambers",
+   "borrowed": "2025-09-28",
+   "current": false
+  },
+  {
+   "title": "The Emperor's Soul",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-09-24",
+   "current": false
+  },
+  {
+   "title": "The Expert System's Brother",
+   "author": "Adrian Tchaikovsky",
+   "borrowed": "2025-09-04",
+   "current": false
+  },
+  {
+   "title": "Red Moon",
+   "author": "Kim Stanley Robinson",
+   "borrowed": "2025-09-04",
+   "current": false
+  },
+  {
+   "title": "Legion",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-09-04",
+   "current": false
+  },
+  {
+   "title": "Dune Messiah",
+   "author": "Frank Herbert",
+   "borrowed": "2025-09-04",
+   "current": false
+  },
+  {
+   "title": "Domesticating Dragons",
+   "author": "Dan Koboldt",
+   "borrowed": "2025-09-04",
+   "current": false
+  },
+  {
+   "title": "Children of Dune",
+   "author": "Frank Herbert",
+   "borrowed": "2025-09-04",
+   "current": false
+  },
+  {
+   "title": "Warbreaker",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-08-30",
+   "current": false
+  },
+  {
+   "title": "The Genesis Machine",
+   "author": "Amy Webb, Andrew Hessel",
+   "borrowed": "2025-08-04",
+   "current": false
+  },
+  {
+   "title": "Lessons in Chemistry",
+   "author": "Bonnie Garmus",
+   "borrowed": "2025-08-04",
+   "current": false
+  },
+  {
+   "title": "The Omnivore's Dilemma",
+   "author": "Michael Pollan",
+   "borrowed": "2025-07-29",
+   "current": false
+  },
+  {
+   "title": "This Is Your Mind on Plants",
+   "author": "Michael Pollan",
+   "borrowed": "2025-07-24",
+   "current": false
+  },
+  {
+   "title": "The Singularity Is Near",
+   "author": "Ray Kurzweil",
+   "borrowed": "2025-07-24",
+   "current": false
+  },
+  {
+   "title": "In Defense of Food",
+   "author": "Michael Pollan",
+   "borrowed": "2025-07-24",
+   "current": false
+  },
+  {
+   "title": "Arcanum Unbounded",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-07-01",
+   "current": false
+  },
+  {
+   "title": "Wind and Truth",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-06-21",
+   "current": false
+  },
+  {
+   "title": "Rhythm of War",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-06-12",
+   "current": false
+  },
+  {
+   "title": "The Lost Metal",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-06-09",
+   "current": false
+  },
+  {
+   "title": "Dawnshard",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-06-03",
+   "current": false
+  },
+  {
+   "title": "The Bands of Mourning",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-06-02",
+   "current": false
+  },
+  {
+   "title": "Shadows of Self",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-05-22",
+   "current": false
+  },
+  {
+   "title": "Oathbringer",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-05-22",
+   "current": false
+  },
+  {
+   "title": "Edgedancer",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-05-20",
+   "current": false
+  },
+  {
+   "title": "Yumi and the Nightmare Painter",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-05-13",
+   "current": false
+  },
+  {
+   "title": "Words of Radiance",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-05-07",
+   "current": false
+  },
+  {
+   "title": "The Alloy of Law",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-05-07",
+   "current": false
+  },
+  {
+   "title": "The Hero of Ages",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-04-16",
+   "current": false
+  },
+  {
+   "title": "The Hope of Elantris",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-04-13",
+   "current": false
+  },
+  {
+   "title": "The Sunlit Man",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-04-12",
+   "current": false
+  },
+  {
+   "title": "The Frugal Wizard's Handbook for Surviving Medieval England",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-04-12",
+   "current": false
+  },
+  {
+   "title": "Again, Dangerous Visions",
+   "author": "Harlan Ellison",
+   "borrowed": "2025-04-11",
+   "current": false
+  },
+  {
+   "title": "The Well of Ascension",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-04-09",
+   "current": false
+  },
+  {
+   "title": "Service Model",
+   "author": "Adrian Tchaikovsky",
+   "borrowed": "2025-03-29",
+   "current": false
+  },
+  {
+   "title": "The Botany of Desire",
+   "author": "Michael Pollan",
+   "borrowed": "2025-03-18",
+   "current": false
+  },
+  {
+   "title": "No Baggage",
+   "author": "Clara Bensen",
+   "borrowed": "2025-03-18",
+   "current": false
+  },
+  {
+   "title": "Elantris",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-03-18",
+   "current": false
+  },
+  {
+   "title": "The Dharma Bums",
+   "author": "Jack Kerouac",
+   "borrowed": "2025-03-15",
+   "current": false
+  },
+  {
+   "title": "Scientist",
+   "author": "Richard Rhodes",
+   "borrowed": "2025-03-15",
+   "current": false
+  },
+  {
+   "title": "Failure Is Not an Option",
+   "author": "Gene Kranz",
+   "borrowed": "2025-03-15",
+   "current": false
+  },
+  {
+   "title": "A Scanner Darkly",
+   "author": "Philip K. Dick",
+   "borrowed": "2025-03-15",
+   "current": false
+  },
+  {
+   "title": "The Mountain in the Sea",
+   "author": "Ray Nayler",
+   "borrowed": "2025-02-22",
+   "current": false
+  },
+  {
+   "title": "The Way of Kings",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-02-21",
+   "current": false
+  },
+  {
+   "title": "Kafka on the Shore",
+   "author": "Haruki Murakami",
+   "borrowed": "2025-02-19",
+   "current": false
+  },
+  {
+   "title": "The Final Empire",
+   "author": "Brandon Sanderson",
+   "borrowed": "2025-02-03",
+   "current": false
+  },
+  {
+   "title": "Woolly",
+   "author": "Ben Mezrich",
+   "borrowed": "2025-01-10",
+   "current": false
+  },
+  {
+   "title": "Things Fall Together",
+   "author": "Skylar Tibbits",
+   "borrowed": "2025-01-10",
+   "current": false
+  },
+  {
+   "title": "The Design of Everyday Things",
+   "author": "Donald A. Norman",
+   "borrowed": "2025-01-10",
+   "current": false
+  },
+  {
+   "title": "Life at the Speed of Light",
+   "author": "J. Craig Venter",
+   "borrowed": "2025-01-10",
+   "current": false
+  },
+  {
+   "title": "How to Change Your Mind",
+   "author": "Michael Pollan",
+   "borrowed": "2025-01-10",
+   "current": false
+  },
+  {
+   "title": "Houston, We Have a Narrative",
+   "author": "Randy Olson",
+   "borrowed": "2025-01-10",
+   "current": false
+  },
+  {
+   "title": "God of Sperm",
+   "author": "Joe Donnelly",
+   "borrowed": "2025-01-10",
+   "current": false
+  },
+  {
+   "title": "Ego Is the Enemy",
+   "author": "Ryan Holiday",
+   "borrowed": "2025-01-10",
+   "current": false
+  },
+  {
+   "title": "A Life Decoded",
+   "author": "J. Craig Venter",
+   "borrowed": "2025-01-10",
+   "current": false
+  },
+  {
+   "title": "A Wizard of Earthsea",
+   "author": "Ursula K. Le Guin",
+   "borrowed": "2025-01-07",
+   "current": false
+  },
+  {
+   "title": "Big Sur",
+   "author": "Jack Kerouac",
+   "borrowed": "2025-01-06",
+   "current": false
+  },
+  {
+   "title": "Tress of the Emerald Sea",
+   "author": "Brandon Sanderson",
+   "borrowed": "2024-12-26",
+   "current": false
+  },
+  {
+   "title": "The Original",
+   "author": "Brandon Sanderson, Mary Robinette Kowal",
+   "borrowed": "2024-12-26",
+   "current": false
+  },
+  {
+   "title": "Firewalkers",
+   "author": "Adrian Tchaikovsky",
+   "borrowed": "2024-12-21",
+   "current": false
+  },
+  {
+   "title": "The Dark Dark",
+   "author": "Samantha Hunt",
+   "borrowed": "2024-12-20",
+   "current": false
+  },
+  {
+   "title": "Mars",
+   "author": "Ben Bova",
+   "borrowed": "2024-12-20",
+   "current": false
+  },
+  {
+   "title": "Love, Kurt",
+   "author": "Kurt Vonnegut",
+   "borrowed": "2024-12-20",
+   "current": false
+  },
+  {
+   "title": "Genentech",
+   "author": "Sally Smith Hughes",
+   "borrowed": "2024-12-20",
+   "current": false
+  },
+  {
+   "title": "Empire Builders",
+   "author": "Ben Bova",
+   "borrowed": "2024-12-20",
+   "current": false
+  },
+  {
+   "title": "Aurora",
+   "author": "Kim Stanley Robinson",
+   "borrowed": "2024-12-20",
+   "current": false
+  },
+  {
+   "title": "Babel-17",
+   "author": "Samuel R. Delany",
+   "borrowed": "2024-12-06",
+   "current": false
+  },
+  {
+   "title": "The Best of Bova, Volume 1",
+   "author": "Ben Bova",
+   "borrowed": "2024-11-27",
+   "current": false
+  },
+  {
+   "title": "The Emperor of Scent",
+   "author": "Chandler Burr",
+   "borrowed": "2024-11-23",
+   "current": false
+  },
+  {
+   "title": "Peacekeepers",
+   "author": "Ben Bova",
+   "borrowed": "2024-11-17",
+   "current": false
+  },
+  {
+   "title": "Uranus",
+   "author": "Ben Bova",
+   "borrowed": "2024-11-12",
+   "current": false
+  },
+  {
+   "title": "Privateers",
+   "author": "Ben Bova",
+   "borrowed": "2024-10-23",
+   "current": false
+  },
+  {
+   "title": "Everywhere an Oink Oink",
+   "author": "David Mamet",
+   "borrowed": "2024-10-04",
+   "current": false
+  },
+  {
+   "title": "The Paper Menagerie and Other Stories",
+   "author": "Ken Liu",
+   "borrowed": "2024-09-18",
+   "current": false
+  },
+  {
+   "title": "The Very Best of the Best",
+   "author": "Gardner Dozois",
+   "borrowed": "2024-09-15",
+   "current": false
+  },
+  {
+   "title": "What It Means When a Man Falls from the Sky",
+   "author": "Lesley Nneka Arimah",
+   "borrowed": "2024-09-11",
+   "current": false
+  },
+  {
+   "title": "Stories of Your Life and Others",
+   "author": "Ted Chiang",
+   "borrowed": "2024-09-05",
+   "current": false
+  },
+  {
+   "title": "Exhalation",
+   "author": "Ted Chiang",
+   "borrowed": "2024-09-05",
+   "current": false
+  },
+  {
+   "title": "Walkaway",
+   "author": "Cory Doctorow",
+   "borrowed": "2024-08-12",
+   "current": false
+  },
+  {
+   "title": "Bird by Bird",
+   "author": "Anne Lamott",
+   "borrowed": "2024-07-28",
+   "current": false
+  },
+  {
+   "title": "Madness Is Better Than Defeat",
+   "author": "Ned Beauman",
+   "borrowed": "2024-07-24",
+   "current": false
+  },
+  {
+   "title": "The Silent War",
+   "author": "Ben Bova",
+   "borrowed": "2024-07-22",
+   "current": false
+  },
+  {
+   "title": "The Rock Rats",
+   "author": "Ben Bova",
+   "borrowed": "2024-07-22",
+   "current": false
+  },
+  {
+   "title": "The Aftermath",
+   "author": "Ben Bova",
+   "borrowed": "2024-07-22",
+   "current": false
+  },
+  {
+   "title": "The Power Broker",
+   "author": "Robert A. Caro",
+   "borrowed": "2024-07-21",
+   "current": false
+  },
+  {
+   "title": "The Precipice",
+   "author": "Ben Bova",
+   "borrowed": "2024-07-20",
+   "current": false
+  },
+  {
+   "title": "The Midnight Library",
+   "author": "Matt Haig",
+   "borrowed": "2024-07-20",
+   "current": false
+  },
+  {
+   "title": "Escape Pod",
+   "author": "S.B. Divya, Mur Lafferty",
+   "borrowed": "2024-07-20",
+   "current": false
+  },
+  {
+   "title": "The Power of Habit",
+   "author": "Charles Duhigg",
+   "borrowed": "2024-07-06",
+   "current": false
+  },
+  {
+   "title": "Dare to Lead",
+   "author": "Brené Brown",
+   "borrowed": "2024-07-06",
+   "current": false
+  },
+  {
+   "title": "All Hands on Deck",
+   "author": "Will Sofrin",
+   "borrowed": "2024-07-06",
+   "current": false
+  },
+  {
+   "title": "The Graveyard Book",
+   "author": "Neil Gaiman",
+   "borrowed": "2024-07-05",
+   "current": false
+  },
+  {
+   "title": "Leviathan Wakes",
+   "author": "James S. A. Corey",
+   "borrowed": "2024-06-06",
+   "current": false
+  },
+  {
+   "title": "To Sleep in a Sea of Stars",
+   "author": "Christopher Paolini",
+   "borrowed": "2024-06-02",
+   "current": false
+  },
+  {
+   "title": "Summerland",
+   "author": "Hannu Rajaniemi",
+   "borrowed": "2024-06-02",
+   "current": false
+  },
+  {
+   "title": "Radicalized",
+   "author": "Cory Doctorow",
+   "borrowed": "2024-06-02",
+   "current": false
+  },
+  {
+   "title": "Cage of Souls",
+   "author": "Adrian Tchaikovsky",
+   "borrowed": "2024-06-02",
+   "current": false
+  },
+  {
+   "title": "Bear Head",
+   "author": "Adrian Tchaikovsky",
+   "borrowed": "2024-06-02",
+   "current": false
+  },
+  {
+   "title": "American Prometheus",
+   "author": "Kai Bird, Martin J. Sherwin",
+   "borrowed": "2024-05-27",
+   "current": false
+  },
+  {
+   "title": "Tomorrow, and Tomorrow, and Tomorrow",
+   "author": "Gabrielle Zevin",
+   "borrowed": "2024-05-22",
+   "current": false
+  },
+  {
+   "title": "The Wicked + The Divine, Book 3",
+   "author": "Kieron Gillen",
+   "borrowed": "2024-05-12",
+   "current": false
+  },
+  {
+   "title": "The Wicked + The Divine, Book 2",
+   "author": "Kieron Gillen",
+   "borrowed": "2024-05-12",
+   "current": false
+  },
+  {
+   "title": "The Wicked + The Divine, Book 1",
+   "author": "Kieron Gillen",
+   "borrowed": "2024-05-12",
+   "current": false
+  },
+  {
+   "title": "A Carnival of Snackery",
+   "author": "David Sedaris",
+   "borrowed": "2024-05-11",
+   "current": false
+  },
+  {
+   "title": "Dogs of War",
+   "author": "Adrian Tchaikovsky",
+   "borrowed": "2024-05-07",
+   "current": false
+  },
+  {
+   "title": "The Inexplicables",
+   "author": "Cherie Priest",
+   "borrowed": "2024-05-05",
+   "current": false
+  },
+  {
+   "title": "Tanglefoot",
+   "author": "Cherie Priest",
+   "borrowed": "2024-05-05",
+   "current": false
+  },
+  {
+   "title": "Fiddlehead",
+   "author": "Cherie Priest",
+   "borrowed": "2024-05-05",
+   "current": false
+  },
+  {
+   "title": "The 48 Laws of Power",
+   "author": "Robert Greene",
+   "borrowed": "2024-05-02",
+   "current": false
+  },
+  {
+   "title": "Venomous Lumpsucker",
+   "author": "Ned Beauman",
+   "borrowed": "2024-04-25",
+   "current": false
+  },
+  {
+   "title": "The Wicked + The Divine, Volume 1",
+   "author": "Kieron Gillen",
+   "borrowed": "2024-04-22",
+   "current": false
+  },
+  {
+   "title": "Ganymede",
+   "author": "Cherie Priest",
+   "borrowed": "2024-04-21",
+   "current": false
+  },
+  {
+   "title": "Dreadnought",
+   "author": "Cherie Priest",
+   "borrowed": "2024-04-21",
+   "current": false
+  },
+  {
+   "title": "Boneshaker",
+   "author": "Cherie Priest",
+   "borrowed": "2024-04-21",
+   "current": false
+  },
+  {
+   "title": "You Could Make This Place Beautiful",
+   "author": "Maggie Smith",
+   "borrowed": "2024-03-04",
+   "current": false
+  },
+  {
+   "title": "Station Eleven",
+   "author": "Emily St. John Mandel",
+   "borrowed": "2024-03-04",
+   "current": false
+  },
+  {
+   "title": "Breakfast of Champions",
+   "author": "Kurt Vonnegut",
+   "borrowed": "2024-02-07",
+   "current": false
+  },
+  {
+   "title": "An American Sickness",
+   "author": "Elisabeth Rosenthal",
+   "borrowed": "2024-02-07",
+   "current": false
+  },
+  {
+   "title": "Light Bringer",
+   "author": "Pierce Brown",
+   "borrowed": "2024-02-03",
+   "current": false
+  },
+  {
+   "title": "Dark Age",
+   "author": "Pierce Brown",
+   "borrowed": "2024-01-12",
+   "current": false
+  },
+  {
+   "title": "The Ring of Solomon",
+   "author": "Jonathan Stroud",
+   "borrowed": "2024-01-11",
+   "current": false
+  },
+  {
+   "title": "Someone Who Will Love You in All Your Damaged Glory",
+   "author": "Raphael Bob-Waksberg",
+   "borrowed": "2024-01-11",
+   "current": false
+  },
+  {
+   "title": "Ptolemy's Gate",
+   "author": "Jonathan Stroud",
+   "borrowed": "2024-01-11",
+   "current": false
+  },
+  {
+   "title": "Bad Science",
+   "author": "Ben Goldacre",
+   "borrowed": "2024-01-11",
+   "current": false
+  },
+  {
+   "title": "The Golem's Eye",
+   "author": "Jonathan Stroud",
+   "borrowed": "2023-12-20",
+   "current": false
+  },
+  {
+   "title": "The Storied Life of A. J. Fikry",
+   "author": "Gabrielle Zevin",
+   "borrowed": "2023-12-18",
+   "current": false
+  },
+  {
+   "title": "Morning Star",
+   "author": "Pierce Brown",
+   "borrowed": "2023-12-13",
+   "current": false
+  },
+  {
+   "title": "Iron Gold",
+   "author": "Pierce Brown",
+   "borrowed": "2023-12-13",
+   "current": false
+  },
+  {
+   "title": "Golden Son",
+   "author": "Pierce Brown",
+   "borrowed": "2023-12-13",
+   "current": false
+  },
+  {
+   "title": "Red Rising",
+   "author": "Pierce Brown",
+   "borrowed": "2023-12-10",
+   "current": false
+  },
+  {
+   "title": "The End of the World is Just the Beginning",
+   "author": "Peter Zeihan",
+   "borrowed": "2023-12-06",
+   "current": false
+  },
+  {
+   "title": "Pride and Prejudice",
+   "author": "Jane Austen",
+   "borrowed": "2023-12-06",
+   "current": false
+  },
+  {
+   "title": "The Amulet of Samarkand",
+   "author": "Jonathan Stroud",
+   "borrowed": "2023-12-05",
+   "current": false
+  },
+  {
+   "title": "Mr. Penumbra's 24-Hour Bookstore",
+   "author": "Robin Sloan",
+   "borrowed": "2023-12-05",
+   "current": false
+  },
+  {
+   "title": "The Wise Man's Fear",
+   "author": "Patrick Rothfuss",
+   "borrowed": "2023-12-03",
+   "current": false
+  },
+  {
+   "title": "The Narrow Road Between Desires",
+   "author": "Patrick Rothfuss",
+   "borrowed": "2023-11-24",
+   "current": false
+  },
+  {
+   "title": "The Slow Regard of Silent Things",
+   "author": "Patrick Rothfuss",
+   "borrowed": "2023-11-21",
+   "current": false
+  },
+  {
+   "title": "Arnold",
+   "author": "Arnold Schwarzenegger",
+   "borrowed": "2023-11-07",
+   "current": false
+  },
+  {
+   "title": "The Magic Strings of Frankie Presto",
+   "author": "Mitch Albom",
+   "borrowed": "2023-11-06",
+   "current": false
+  },
+  {
+   "title": "The Left Hand of Darkness",
+   "author": "Ursula le Guin",
+   "borrowed": "2023-11-04",
+   "current": false
+  },
+  {
+   "title": "State of Fear",
+   "author": "Michael Crichton",
+   "borrowed": "2023-11-04",
+   "current": false
+  },
+  {
+   "title": "New York 2140",
+   "author": "Kim Stanley Robinson",
+   "borrowed": "2023-11-04",
+   "current": false
+  },
+  {
+   "title": "Gideon the Ninth",
+   "author": "Tamsyn Muir",
+   "borrowed": "2023-11-04",
+   "current": false
+  },
+  {
+   "title": "Delta-v",
+   "author": "Daniel Suarez",
+   "borrowed": "2023-11-04",
+   "current": false
+  },
+  {
+   "title": "Children of Memory",
+   "author": "Adrian Tchaikovsky",
+   "borrowed": "2023-11-04",
+   "current": false
+  },
+  {
+   "title": "Braiding Sweetgrass",
+   "author": "Robin Wall Kimmerer",
+   "borrowed": "2023-11-04",
+   "current": false
+  },
+  {
+   "title": "The Subtle Art of Not Giving a F*ck",
+   "author": "Mark Manson",
+   "borrowed": "2023-10-19",
+   "current": false
+  },
+  {
+   "title": "Saga, Volume 9",
+   "author": "Brian K. Vaughan",
+   "borrowed": "2023-10-14",
+   "current": false
+  },
+  {
+   "title": "Saga, Volume 8",
+   "author": "Brian K. Vaughan",
+   "borrowed": "2023-10-14",
+   "current": false
+  },
+  {
+   "title": "Saga, Volume 7",
+   "author": "Brian K. Vaughan",
+   "borrowed": "2023-10-14",
+   "current": false
+  },
+  {
+   "title": "Saga, Volume 6",
+   "author": "Brian K. Vaughan",
+   "borrowed": "2023-10-14",
+   "current": false
+  },
+  {
+   "title": "Saga, Volume 5",
+   "author": "Brian K. Vaughan",
+   "borrowed": "2023-10-14",
+   "current": false
+  },
+  {
+   "title": "Saga, Volume 4",
+   "author": "Brian K. Vaughan",
+   "borrowed": "2023-10-14",
+   "current": false
+  },
+  {
+   "title": "Saga, Volume 3",
+   "author": "Brian K. Vaughan",
+   "borrowed": "2023-10-14",
+   "current": false
+  },
+  {
+   "title": "Saga, Volume 2",
+   "author": "Brian K. Vaughan",
+   "borrowed": "2023-10-14",
+   "current": false
+  },
+  {
+   "title": "Saga, Volume 10",
+   "author": "Brian K. Vaughan",
+   "borrowed": "2023-10-14",
+   "current": false
+  },
+  {
+   "title": "Saga, Volume 1",
+   "author": "Brian K. Vaughan",
+   "borrowed": "2023-10-14",
+   "current": false
+  },
+  {
+   "title": "Saga, Book Three",
+   "author": "Brian K. Vaughan",
+   "borrowed": "2023-10-14",
+   "current": false
+  },
+  {
+   "title": "Saga, Book One",
+   "author": "Brian K. Vaughan",
+   "borrowed": "2023-10-14",
+   "current": false
+  },
+  {
+   "title": "Daisy Jones & the Six",
+   "author": "Taylor Jenkins Reid",
+   "borrowed": "2023-10-14",
+   "current": false
+  },
+  {
+   "title": "Shift",
+   "author": "Hugh Howey",
+   "borrowed": "2023-10-13",
+   "current": false
+  },
+  {
+   "title": "Recursion",
+   "author": "Blake Crouch",
+   "borrowed": "2023-10-13",
+   "current": false
+  },
+  {
+   "title": "Dust",
+   "author": "Hugh Howey",
+   "borrowed": "2023-10-13",
+   "current": false
+  },
+  {
+   "title": "Black Science Compendium",
+   "author": "Rick Remender",
+   "borrowed": "2023-09-20",
+   "current": false
+  },
+  {
+   "title": "Children of Ruin",
+   "author": "Adrian Tchaikovsky",
+   "borrowed": "2023-08-29",
+   "current": false
+  },
+  {
+   "title": "East of West, Volume 4",
+   "author": "Jonathan Hickman",
+   "borrowed": "2023-08-26",
+   "current": false
+  },
+  {
+   "title": "Antarctica",
+   "author": "Kim Stanley Robinson",
+   "borrowed": "2023-08-16",
+   "current": false
+  },
+  {
+   "title": "East of West, Volume 2",
+   "author": "Jonathan Hickman",
+   "borrowed": "2023-08-09",
+   "current": false
+  },
+  {
+   "title": "East of West, Volume 9",
+   "author": "Jonathan Hickman",
+   "borrowed": "2023-07-31",
+   "current": false
+  },
+  {
+   "title": "East of West, Volume 8",
+   "author": "Jonathan Hickman",
+   "borrowed": "2023-07-31",
+   "current": false
+  },
+  {
+   "title": "East of West, Volume 7",
+   "author": "Jonathan Hickman",
+   "borrowed": "2023-07-31",
+   "current": false
+  },
+  {
+   "title": "East of West, Volume 6",
+   "author": "Jonathan Hickman",
+   "borrowed": "2023-07-31",
+   "current": false
+  },
+  {
+   "title": "East of West, Volume 5",
+   "author": "Jonathan Hickman",
+   "borrowed": "2023-07-31",
+   "current": false
+  },
+  {
+   "title": "East of West, Volume 3",
+   "author": "Jonathan Hickman",
+   "borrowed": "2023-07-31",
+   "current": false
+  },
+  {
+   "title": "East of West, Volume 10",
+   "author": "Jonathan Hickman",
+   "borrowed": "2023-07-31",
+   "current": false
+  },
+  {
+   "title": "Greenlights",
+   "author": "Matthew McConaughey",
+   "borrowed": "2023-07-24",
+   "current": false
+  },
+  {
+   "title": "The Third Policeman",
+   "author": "Flann O'Brien",
+   "borrowed": "2023-07-16",
+   "current": false
+  },
+  {
+   "title": "Veniss Underground",
+   "author": "Jeff VanderMeer",
+   "borrowed": "2023-07-14",
+   "current": false
+  },
+  {
+   "title": "Tokyo Ghost, Volume 1",
+   "author": "Rick Remender",
+   "borrowed": "2023-07-14",
+   "current": false
+  },
+  {
+   "title": "Timequake",
+   "author": "Kurt Vonnegut",
+   "borrowed": "2023-07-14",
+   "current": false
+  },
+  {
+   "title": "The Castoffs, Volume 1",
+   "author": "MK Reed, Brian \"Smitty\" Smith",
+   "borrowed": "2023-07-14",
+   "current": false
+  },
+  {
+   "title": "H.P. Lovecraft's At the Mountains of Madness, Volume 1",
+   "author": "Gou Tanabe",
+   "borrowed": "2023-07-14",
+   "current": false
+  },
+  {
+   "title": "Four Treasures of the Sky",
+   "author": "Jenny Tinghui Zhang",
+   "borrowed": "2023-07-14",
+   "current": false
+  },
+  {
+   "title": "East of West, Volume 1",
+   "author": "Jonathan Hickman",
+   "borrowed": "2023-07-14",
+   "current": false
+  },
+  {
+   "title": "Black Star",
+   "author": "Eric A. Glover",
+   "borrowed": "2023-07-14",
+   "current": false
+  },
+  {
+   "title": "Black Science, Omnibus Volume 1",
+   "author": "Rick Remender",
+   "borrowed": "2023-07-14",
+   "current": false
+  },
+  {
+   "title": "Behemoth",
+   "author": "Scott Westerfeld",
+   "borrowed": "2023-07-10",
+   "current": false
+  },
+  {
+   "title": "Goliath",
+   "author": "Scott Westerfeld",
+   "borrowed": "2023-06-28",
+   "current": false
+  },
+  {
+   "title": "Cinder",
+   "author": "Marissa Meyer",
+   "borrowed": "2023-06-28",
+   "current": false
+  },
+  {
+   "title": "Leviathan",
+   "author": "Scott Westerfeld",
+   "borrowed": "2023-06-26",
+   "current": false
+  },
+  {
+   "title": "IXth Generation, Volume 1",
+   "author": "Matt Hawkins",
+   "borrowed": "2023-06-22",
+   "current": false
+  },
+  {
+   "title": "Eleanor Oliphant Is Completely Fine",
+   "author": "Gail Honeyman",
+   "borrowed": "2023-06-22",
+   "current": false
+  },
+  {
+   "title": "Dark Matter, Volume 1",
+   "author": "Joseph Mallozzi",
+   "borrowed": "2023-06-22",
+   "current": false
+  },
+  {
+   "title": "The 500 Hats of Bartholomew Cubbins",
+   "author": "Dr. Seuss",
+   "borrowed": "2023-05-28",
+   "current": false
+  },
+  {
+   "title": "Renegades",
+   "author": "Marissa Meyer",
+   "borrowed": "2023-05-20",
+   "current": false
+  },
+  {
+   "title": "Starclimber",
+   "author": "Kenneth Oppel",
+   "borrowed": "2023-05-14",
+   "current": false
+  },
+  {
+   "title": "The Tattooist of Auschwitz",
+   "author": "Heather Morris",
+   "borrowed": "2023-05-01",
+   "current": false
+  },
+  {
+   "title": "The Storyteller",
+   "author": "Dave Grohl",
+   "borrowed": "2023-05-01",
+   "current": false
+  },
+  {
+   "title": "The Rosie Project",
+   "author": "Graeme Simsion",
+   "borrowed": "2023-05-01",
+   "current": false
+  },
+  {
+   "title": "Talking to Strangers",
+   "author": "Malcolm Gladwell",
+   "borrowed": "2023-05-01",
+   "current": false
+  },
+  {
+   "title": "Happy-Go-Lucky",
+   "author": "David Sedaris",
+   "borrowed": "2023-05-01",
+   "current": false
+  },
+  {
+   "title": "Educated",
+   "author": "Tara Westover",
+   "borrowed": "2023-05-01",
+   "current": false
+  },
+  {
+   "title": "A Wrinkle In Time",
+   "author": "Madeleine L'Engle",
+   "borrowed": "2023-05-01",
+   "current": false
+  },
+  {
+   "title": "The Color of Magic",
+   "author": "Terry Pratchett",
+   "borrowed": "2023-04-30",
+   "current": false
+  },
+  {
+   "title": "Bagombo Snuff Box",
+   "author": "Kurt Vonnegut",
+   "borrowed": "2023-04-26",
+   "current": false
+  },
+  {
+   "title": "The Long Way to a Small, Angry Planet",
+   "author": "Becky Chambers",
+   "borrowed": "2023-04-19",
+   "current": false
+  },
+  {
+   "title": "The Light Fantastic",
+   "author": "Terry Pratchett",
+   "borrowed": "2023-04-19",
+   "current": false
+  },
+  {
+   "title": "Sir Gawain and the Green Knight",
+   "author": "Anonymous",
+   "borrowed": "2023-04-17",
+   "current": false
+  },
+  {
+   "title": "Walking to Aldebaran",
+   "author": "Adrian Tchaikovsky",
+   "borrowed": "2023-04-09",
+   "current": false
+  },
+  {
+   "title": "The Year of the Flood",
+   "author": "Margaret Atwood",
+   "borrowed": "2023-04-09",
+   "current": false
+  },
+  {
+   "title": "The Terraformers",
+   "author": "Annalee Newitz",
+   "borrowed": "2023-04-09",
+   "current": false
+  },
+  {
+   "title": "12 Rules for Life",
+   "author": "Jordan B. Peterson",
+   "borrowed": "2023-03-26",
+   "current": false
+  },
+  {
+   "title": "Consider Phlebas",
+   "author": "Iain M. Banks",
+   "borrowed": "2023-03-19",
+   "current": false
+  },
+  {
+   "title": "Terraform",
+   "author": "various authors, Claire L. Evans",
+   "borrowed": "2023-03-16",
+   "current": false
+  },
+  {
+   "title": "Trigger Warning",
+   "author": "Neil Gaiman",
+   "borrowed": "2023-03-15",
+   "current": false
+  },
+  {
+   "title": "Fortunately, the Milk",
+   "author": "Neil Gaiman",
+   "borrowed": "2023-03-14",
+   "current": false
+  },
+  {
+   "title": "Parable of the Talents",
+   "author": "Octavia E. Butler",
+   "borrowed": "2023-03-12",
+   "current": false
+  },
+  {
+   "title": "Upgrade",
+   "author": "Blake Crouch",
+   "borrowed": "2023-03-10",
+   "current": false
+  },
+  {
+   "title": "Old Venus",
+   "author": "George R. R. Martin, Gardner Dozois (eds.)",
+   "borrowed": "2023-03-08",
+   "current": false
+  },
+  {
+   "title": "Don Quixote",
+   "author": "Miguel de Cervantes",
+   "borrowed": "2023-03-03",
+   "current": false
+  },
+  {
+   "title": "The View from the Cheap Seats",
+   "author": "Neil Gaiman",
+   "borrowed": "2023-03-01",
+   "current": false
+  },
+  {
+   "title": "Norse Mythology",
+   "author": "Neil Gaiman",
+   "borrowed": "2023-03-01",
+   "current": false
+  },
+  {
+   "title": "An Absolutely Remarkable Thing",
+   "author": "Hank Green",
+   "borrowed": "2023-03-01",
+   "current": false
+  },
+  {
+   "title": "The Draco Tavern",
+   "author": "Larry Niven",
+   "borrowed": "2022-12-11",
+   "current": false
+  },
+  {
+   "title": "Oryx and Crake",
+   "author": "Margaret Atwood",
+   "borrowed": "2022-12-06",
+   "current": false
+  },
+  {
+   "title": "Cryptonomicon",
+   "author": "Neal Stephenson",
+   "borrowed": "2022-12-02",
+   "current": false
+  },
+  {
+   "title": "Ducks",
+   "author": "Kate Beaton",
+   "borrowed": "2022-11-18",
+   "current": false
+  },
+  {
+   "title": "The Science of Science Fiction Writing",
+   "author": "James Gunn",
+   "borrowed": "2022-03-11",
+   "current": false
+  },
+  {
+   "title": "Sea Of Stars, Volume 2",
+   "author": "Jason Aaron, Dennis Hallum",
+   "borrowed": "2022-03-11",
+   "current": false
+  },
+  {
+   "title": "Pump Six and Other Stories",
+   "author": "Paolo Bacigalupi",
+   "borrowed": "2022-03-11",
+   "current": false
+  },
+  {
+   "title": "Haunted",
+   "author": "Chuck Palahniuk",
+   "borrowed": "2021-08-23",
+   "current": false
+  },
+  {
+   "title": "Tell-All",
+   "author": "Chuck Palahniuk",
+   "borrowed": "2021-07-23",
+   "current": false
+  },
+  {
+   "title": "Snuff",
+   "author": "Chuck Palahniuk",
+   "borrowed": "2021-07-23",
+   "current": false
+  },
+  {
+   "title": "Make Something Up",
+   "author": "Chuck Palahniuk",
+   "borrowed": "2021-07-23",
+   "current": false
+  },
+  {
+   "title": "Fugitives and Refugees",
+   "author": "Chuck Palahniuk",
+   "borrowed": "2021-07-23",
+   "current": false
+  },
+  {
+   "title": "Consider This",
+   "author": "Chuck Palahniuk",
+   "borrowed": "2021-07-23",
+   "current": false
+  },
+  {
+   "title": "Beautiful You",
+   "author": "Chuck Palahniuk",
+   "borrowed": "2021-07-14",
+   "current": false
+  }
+ ],
+ "loans_to": "2026-12-24"
 }
