@@ -165,6 +165,13 @@ img, video { max-width: 100%; }
   .er-nav a { min-height: 36px; padding: 8px 8px; font-size: 0.74rem; white-space: nowrap; }
 }
 
+/* ten links: between the menu's breakpoint and a roomy window they sit
+   closer, so the row never wraps to a second line */
+@media (min-width: 980px) and (max-width: 1099px) {
+  .er-menu > .er-nav { gap: 2px 0; }
+  .er-nav a { padding: 8px 5px; font-size: 0.7rem; }
+}
+
 /* the old fixed header needed a tall first section; this one does not */
 .er-section--first { padding-top: clamp(48px, 7vw, 88px); }
 
