@@ -303,7 +303,8 @@ def room(desk, read, holds, grid):
     c = Canvas(grid)
     natural = sum(thick(b) for b in read) or 1.0
     room_len = ROW * 0.96
-    rows = min(8, max(2, math.ceil(natural / room_len)))
+    # wide spines, so a cover can be read: as many rows as that takes, up to eight
+    rows = min(8, max(2, math.ceil(natural * 3.0 / room_len)))
     k = min(3.2, rows * room_len / natural)
     if k < 0.55:
         k = 0.55
@@ -366,7 +367,7 @@ def room(desk, read, holds, grid):
     c.solid(60, 96, 84, 91, 1.5, 3, 'cart')
     x = 61.0
     for b in holds:
-        t = thick(b) * min(k, 1.3)
+        t = thick(b) * min(k, 2.6)
         if x + t > 95:
             break
         c.book(b, x, x + t, 84.6, 90.4, 3, 3 + bump(b, 8.4, 12.6), 'y')

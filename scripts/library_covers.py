@@ -33,7 +33,7 @@ import build_library as bl  # noqa: E402
 
 CACHE = os.path.join(bl.ROOT, '.cache', 'library-covers')
 OUT = os.path.join(bl.ROOT, 'assets', 'library')
-SMALL, LARGE = (32, 48), (96, 144)
+SMALL, LARGE = (64, 96), (96, 144)
 COLS = 24
 AGENT = {'User-Agent': 'library-cover-fetch/1.0'}
 
@@ -118,7 +118,7 @@ def main():
     have.sort(key=lambda x: x[0]['id'])
     rows = max(1, math.ceil(len(have) / COLS))
     books = {}
-    for size, name, q in ((SMALL, 'spines.jpg', 80), (LARGE, 'covers.jpg', 72)):
+    for size, name, q in ((SMALL, 'spines.jpg', 74), (LARGE, 'covers.jpg', 72)):
         sheet = Image.new('RGB', (COLS * size[0], rows * size[1]), (12, 12, 20))
         for n, (b, im) in enumerate(have):
             sheet.paste(fit(im, size), ((n % COLS) * size[0], (n // COLS) * size[1]))
