@@ -611,6 +611,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://elliotroth.com/research/fly-chopsticks/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://elliotroth.com/archive/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

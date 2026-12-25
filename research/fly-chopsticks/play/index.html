@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chopsticks vs. fly brain</title>
+<meta name="description" content="Try to pinch a fly out of the air with chopsticks. The fly dodges using a small model of its own looming-escape circuit, shown live.">
+<meta name="claude:search" content="A browser game where you try to pinch a flying fly out of the air with a pair of chopsticks. The fly is steered by a small model of the real fly looming-escape circuit: a ring of ommatidia, motion detectors, LPLC2 loom detectors and a giant fiber neuron, all shown live beside the arena. Dark confocal-microscope look in magenta and green. Also a neuroscience toy, reflex game, or fly-catching simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a confocal imaging rig. Arena on the left is the "stage",
+   the right rail is the recording from the fly's brain. Single theme by choice. */
+:root {
+  color-scheme: dark;
+  --stage: #120a17;        /* aubergine black, like an unlit confocal field */
+  --panel: #1b1022;
+  --rule: #3a2545;
+  --ink: #efe6f1;
+  --ink-dim: #a892b0;
+  --nc82: #e2419d;         /* magenta neuropil stain: structure */
+  --gfp: #5df2a0;          /* GFP green: activity */
+  --bone: #e9dcc0;         /* chopsticks */
+  --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--stage); color: var(--ink);
+  font-family: var(--mono); font-size: 13px; line-height: 1.5;
+  display: flex; flex-direction: column;
+}
+header {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px;
+  padding: 14px 20px 12px; border-bottom: 1px solid var(--rule);
+}
+h1 {
+  font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1;
+  letter-spacing: -0.02em; margin: 0; font-stretch: 85%;
+}
+h1 em { font-style: normal; color: var(--nc82); }
+.tag { color: var(--ink-dim); margin: 0; max-width: 62ch; }
+.stats { display: flex; gap: 22px; margin-left: auto; font-variant-numeric: tabular-nums; }
+.stats div { display: flex; flex-direction: column; }
+.stats span { color: var(--ink-dim); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+.stats b { font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1.1; }
+
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 320px; }
+.stage { position: relative; min-height: 380px; min-width: 0; }
+#arena { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: none; }
+#arena:focus-visible { outline: 1px solid var(--ink-dim); outline-offset: -1px; }
+.verdict {
+  position: absolute; left: 20px; bottom: 16px; right: 20px; margin: 0;
+  color: var(--ink-dim); pointer-events: none; min-height: 1.5em;
+}
+.verdict b { color: var(--gfp); font-weight: 500; }
+.verdict.miss b { color: var(--nc82); }
+.howto { position: absolute; left: 20px; top: 14px; margin: 0; color: var(--ink-dim); pointer-events: none; }
+
+aside {
+  background: var(--panel); border-left: 1px solid var(--rule);
+  padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto;
+}
+h2 {
+  font-family: var(--display); font-size: 15px; font-weight: 600; margin: 0;
+  letter-spacing: 0.01em;
+}
+aside canvas { display: block; width: 100%; height: auto; }
+.legend { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; color: var(--ink-dim); }
+.legend i { font-style: normal; width: 10px; height: 10px; border-radius: 50%; align-self: center; display: block; }
+.read { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 0; font-variant-numeric: tabular-nums; }
+.read dt { color: var(--ink-dim); } .read dd { margin: 0; text-align: right; }
+#state { color: var(--gfp); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+label.sw { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+input[type=checkbox] { accent-color: var(--gfp); width: 15px; height: 15px; margin: 0; }
+button {
+  font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--rule);
+  border-radius: 3px; padding: 4px 10px; cursor: pointer;
+}
+button:hover { border-color: var(--ink-dim); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--gfp); outline-offset: 2px; }
+.note a { color: var(--ink); }
+.note { color: var(--ink-dim); margin: 0; font-size: 12px; border-top: 1px solid var(--rule); padding-top: 10px; }
+
+@media (max-width: 760px) {
+  body { display: block; }
+  main { display: block; }
+  .stage { height: 440px; }
+  aside { border-left: 0; border-top: 1px solid var(--rule); }
+  .stats { margin-left: 0; }
+  .howto { display: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Chopsticks <em>vs.</em> fly brain</h1>
+  <p class="tag">The fly is flown by a model of its own escape circuit. Creep in, match its speed, then snap.</p>
+  <div class="stats">
+    <div><span>Caught</span><b id="sCaught">0</b></div>
+    <div><span>Snaps</span><b id="sSnaps">0</b></div>
+    <div><span>Best chase</span><b id="sBest">n/a</b></div>
+  </div>
+</header>
+<main>
+  <div class="stage">
+    <canvas id="arena" tabindex="0" aria-label="Arena. Move the pointer to steer the chopsticks, click or press space to snap them shut."></canvas>
+    <p class="howto">Mouse: move, click to snap. Touch: drag, lift to snap. Keys: arrows, space.</p>
+    <p class="verdict" id="verdict" aria-live="polite">Fast moves loom large on its eye. Slow ones barely register.</p>
+  </div>
+  <aside>
+    <h2>Inside the fly, live</h2>
+    <canvas id="eye" width="280" height="250" aria-label="Activity around the fly's visual field, forward is up"></canvas>
+    <dl class="legend">
+      <i style="background:var(--nc82)"></i><span>Inner ring: 48 ommatidia, what the eye sees</span>
+      <i style="background:var(--ink)"></i><span>Middle: OFF transients, what just got darker</span>
+      <i style="background:var(--gfp)"></i><span>Outer: LPLC2, edges expanding outward (loom)</span>
+    </dl>
+    <h2>Giant fiber membrane potential</h2>
+    <canvas id="trace" width="280" height="84" aria-label="Giant fiber voltage over the last second with spike threshold"></canvas>
+    <dl class="read">
+      <dt>State</dt><dd id="state">cruising</dd>
+      <dt>Loom drive (LPLC2)</dt><dd id="rL">0.00</dd>
+      <dt>Speed drive (LC4)</dt><dd id="rO">0.00</dd>
+      <dt>Last snap, GF latency</dt><dd id="rLat">n/a</dd>
+    </dl>
+    <div class="controls">
+      <label class="sw" for="slow"><input type="checkbox" id="slow"> Quarter speed</label>
+      <button id="reset" type="button">Reset score</button>
+    </div>
+    <p class="note">A toy model of the looming-escape pathway (photoreceptors, OFF channel, T5-style motion correlators, LPLC2 and LC4, giant fiber), not the full connectome. The fly steers its escape toward the quietest part of its visual field. Flight speed is slowed about tenfold so you have a chance. <a href="/research/fly-chopsticks/">About this experiment</a>.</p>
+  </aside>
+</main>
+
+<script>
+(() => {
+'use strict';
+const TAU = Math.PI * 2, N = 48, DA = TAU / N;
+const mod = (i, n) => ((i % n) + n) % n;
+const adiff = (a, b) => { let d = (a - b) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return d; };
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+
+/* Tunables. Distances in px (about 4 px per mm), times in seconds. */
+const P = {
+  cruise: 130, escV: 560, range: 240,
+  gOpen: 72, gShut: 4, closeT: 0.07, stickLen: 240, axis: 0.75,
+  tauPh: 0.004, tauLp: 0.045, tauD: 0.012, tauGF: 0.006,
+  wL: 1.35, wO: 0.12, refr: 0.09, motorDelay: 0.012, escDur: 0.22,
+  blind: 0.3, margin: 55, closePow: 1, catP: 6, catA0: -4, catA1: 14
+};
+
+function createSim(W, H, rnd = Math.random) {
+  const A = { x: Math.cos(P.axis), y: Math.sin(P.axis) };      // tips -> hand
+  const Nn = { x: -A.y, y: A.x };
+  const f32 = () => new Float32Array(N);
+  const s = {
+    W, H, t: 0, A, Nn,
+    fly: { x: W * 0.4, y: H * 0.45, th: rnd() * TAU, thT: 0, v: P.cruise, escT: 0, escDir: 0, sacc: 0.3, pend: -1 },
+    c: { x: W * 0.8, y: H * 0.8 }, g: P.gOpen, phase: 'open', tSnap: 0, hold: 0, lastDown: false,
+    caught: false, caughtT: 0, chaseStart: 0, snap: null,
+    dark: f32(), ph: f32(), lp: f32(), off: f32(), offD: f32(), m: f32(), lplc: f32(), threat: f32(),
+    V: 0, refr: 0, sumL: 0, sumO: 0, spiked: false, lastSpike: -9, events: [],
+    pts: []
+  };
+  s.fly.thT = s.fly.th;
+
+  function sticks() {
+    const { c, g } = s, pts = s.pts; pts.length = 0;
+    const px = c.x + A.x * P.stickLen, py = c.y + A.y * P.stickLen;
+    for (let j = -1; j <= 1; j += 2) {
+      const tx = c.x + Nn.x * g / 2 * j, ty = c.y + Nn.y * g / 2 * j;
+      const ex = px + Nn.x * 5 * j, ey = py + Nn.y * 5 * j;
+      for (let k = 0; k <= 14; k++) {
+        const u = k / 14 * 0.7;
+        pts.push(tx + (ex - tx) * u, ty + (ey - ty) * u, 2.6 + k * 0.18);
+      }
+    }
+    s.tipA = { x: c.x - Nn.x * g / 2, y: c.y - Nn.y * g / 2 };
+    s.tipB = { x: c.x + Nn.x * g / 2, y: c.y + Nn.y * g / 2 };
+    s.pivot = { x: px, y: py };
+  }
+
+  function see(dt) {
+    const { fly, dark, ph, lp, off, offD, m, lplc, threat, pts } = s;
+    dark.fill(0);
+    for (let q = 0; q < pts.length; q += 3) {
+      const dx = pts[q] - fly.x, dy = pts[q + 1] - fly.y;
+      let d = Math.hypot(dx, dy); if (d > P.range) continue; if (d < 3) d = 3;
+      const ang = Math.atan2(dy, dx), hw = Math.atan(pts[q + 2] / d);
+      const con = Math.sqrt(1 - d / P.range), lo = ang - hw, hi = ang + hw;
+      for (let i = Math.floor(lo / DA), e = Math.floor(hi / DA); i <= e; i++) {
+        const bl = i * DA, ov = (Math.min(hi, bl + DA) - Math.max(lo, bl)) / DA, k = mod(i, N);
+        dark[k] = Math.min(1, dark[k] + ov * con);
+      }
+    }
+    const kPh = Math.min(1, dt / P.tauPh), kLp = dt / P.tauLp, kD = Math.min(1, dt / P.tauD), kT = dt / 0.05;
+    let sumO = 0;
+    for (let i = 0; i < N; i++) {
+      if (Math.abs(adiff((i + 0.5) * DA, fly.th + Math.PI)) < P.blind) dark[i] = 0;   // rear blind spot
+      ph[i] += (dark[i] - ph[i]) * kPh;
+      lp[i] += (ph[i] - lp[i]) * kLp;
+      off[i] = Math.max(0, ph[i] - lp[i]);
+      sumO += off[i];
+    }
+    // T5-style correlators between neighbours: sign says which way the dark edge moves
+    for (let i = 0; i < N; i++) { const j = (i + 1) % N; m[i] = offD[i] * off[j] - offD[j] * off[i]; }
+    for (let i = 0; i < N; i++) offD[i] += (off[i] - offD[i]) * kD;
+    // LPLC2: fires only when edges move outward on both sides of its centre
+    let sumL = 0;
+    for (let c = 0; c < N; c++) {
+      let R = 0, L = 0;
+      for (let k = 0; k < 4; k++) { R += Math.max(0, m[(c + k) % N]); L += Math.max(0, -m[mod(c - 1 - k, N)]); }
+      lplc[c] = Math.sqrt(R * L); sumL += lplc[c];
+      threat[c] += (off[c] + 6 * lplc[c] - threat[c]) * kT;
+    }
+    s.sumL = sumL; s.sumO = sumO;
+    // Giant fiber: leaky integrator with a spike threshold at 1
+    s.spiked = false;
+    s.V += (P.wL * sumL + P.wO * sumO - s.V) * Math.min(1, dt / P.tauGF);
+    if (s.refr > 0) { s.refr -= dt; s.V *= 0.9; }
+    else if (s.V >= 1) {
+      s.spiked = true; s.refr = P.refr; s.lastSpike = s.t; fly.pend = P.motorDelay;
+      if (s.snap && s.snap.spikeAt === null) s.snap.spikeAt = s.t;
+      s.events.push({ type: 'spike' });
+    }
+  }
+
+  function pickEscape() {
+    const { fly, ph, threat } = s; let best = 0, bestScore = 1e9;
+    for (let i = 0; i < N; i++) {
+      let b = 0, wsum = 0;
+      for (let k = -7; k <= 7; k++) { const w = 8 - Math.abs(k), j = mod(i + k, N); b += w * (threat[j] + 0.5 * ph[j]); wsum += w; }
+      const ang = (i + 0.5) * DA;
+      let sc = b / wsum + 0.04 * (1 - Math.cos(adiff(ang, fly.th)));
+      const ex = fly.x + Math.cos(ang) * 110, ey = fly.y + Math.sin(ang) * 110;
+      if (ex < 10 || ey < 10 || ex > s.W - 10 || ey > s.H - 10) sc += 0.6;
+      sc += rnd() * 0.01;
+      if (sc < bestScore) { bestScore = sc; best = ang; }
+    }
+    return best;
+  }
+
+  function flyStep(dt) {
+    const fly = s.fly;
+    if (s.caught) { fly.x = s.c.x + A.x * 4; fly.y = s.c.y + A.y * 4; fly.v = 0; fly.th += Math.sin(s.t * 90) * 0.2; return; }
+    if (fly.pend >= 0) {
+      fly.pend -= dt;
+      if (fly.pend < 0) { fly.escDir = fly.thT = pickEscape(); fly.escT = P.escDur; }
+    }
+    const esc = fly.escT > 0;
+    if (esc) fly.escT -= dt;
+    else {
+      fly.sacc -= dt;
+      const mg = P.margin, c = Math.cos(fly.th), sn = Math.sin(fly.th);
+      const out = (fly.x < mg && c < 0) || (fly.x > s.W - mg && c > 0) || (fly.y < mg && sn < 0) || (fly.y > s.H - mg && sn > 0);
+      if (out && fly.sacc < 0.25) {
+        fly.thT = Math.atan2(s.H / 2 - fly.y, s.W / 2 - fly.x) + (rnd() - 0.5) * 1.4; fly.sacc = 0.35 + rnd() * 0.3;
+      } else if (fly.sacc <= 0) {
+        fly.thT = fly.th + (rnd() < 0.5 ? -1 : 1) * (0.4 + rnd() * 1.5);     // body saccade
+        fly.sacc = 0.12 - Math.log(1 - rnd()) * 0.42;
+      }
+    }
+    const rate = (esc ? 70 : 26) * dt;
+    fly.th += clamp(adiff(fly.thT, fly.th), -rate, rate);
+    const vT = esc ? P.escV : P.cruise * (1 + 0.6 * Math.min(1, s.V));
+    fly.v += (vT - fly.v) * Math.min(1, dt / (esc ? 0.014 : 0.12));
+    const md = esc ? fly.escDir : fly.th;            // escape thrust ignores where the body points
+    fly.x += Math.cos(md) * fly.v * dt; fly.y += Math.sin(md) * fly.v * dt;
+    if (fly.x < 8) { fly.x = 8; fly.thT = fly.th = Math.PI - fly.th; }
+    if (fly.x > s.W - 8) { fly.x = s.W - 8; fly.thT = fly.th = Math.PI - fly.th; }
+    if (fly.y < 8) { fly.y = 8; fly.thT = fly.th = -fly.th; }
+    if (fly.y > s.H - 8) { fly.y = s.H - 8; fly.thT = fly.th = -fly.th; }
+  }
+
+  function judge() {
+    const rx = s.fly.x - s.c.x, ry = s.fly.y - s.c.y;
+    const a = rx * A.x + ry * A.y, p = Math.abs(rx * Nn.x + ry * Nn.y);
+    const clear = Math.max(p - P.catP, P.catA0 - a, a - P.catA1, 0);
+    const lat = s.snap.spikeAt === null ? null : (s.snap.spikeAt - s.snap.t0) * 1000;
+    s.snap = null;
+    if (clear <= 0) { s.caught = true; s.caughtT = 1.5; }
+    s.events.push({ type: 'snap', caught: clear <= 0, clear, lat, chase: s.t - s.chaseStart });
+  }
+
+  s.step = function (dt, ix, iy, down) {
+    s.t += dt;
+    s.c.x = clamp(ix, 0, s.W); s.c.y = clamp(iy, 0, s.H);
+    if (down && !s.lastDown && s.phase === 'open') {
+      s.phase = 'closing'; s.tSnap = 0;
+      s.snap = { t0: s.t, spikeAt: s.t - s.lastSpike < 0.03 ? s.t : null };
+    }
+    s.lastDown = down;
+    if (s.phase === 'closing') {
+      s.tSnap += dt; const u = Math.min(1, s.tSnap / P.closeT);
+      s.g = P.gOpen - (P.gOpen - P.gShut) * Math.pow(u, P.closePow);
+      if (u >= 1) { s.phase = 'closed'; s.hold = 0; judge(); }
+    } else if (s.phase === 'closed') {
+      s.hold += dt;
+      if (s.caught) {
+        s.caughtT -= dt;
+        if (s.caughtT <= 0) {
+          s.caught = false; s.phase = 'opening'; s.chaseStart = s.t;
+          const f = s.fly; f.x = s.c.x - A.x * 26; f.y = s.c.y - A.y * 26;
+          f.th = f.thT = f.escDir = Math.atan2(-A.y, -A.x); f.escT = 0.25; f.pend = -1; s.refr = 0.4;
+        }
+      } else if (s.hold > 0.14 && !down) s.phase = 'opening';
+    } else if (s.phase === 'opening') {
+      s.g += dt * 260; if (s.g >= P.gOpen) { s.g = P.gOpen; s.phase = 'open'; }
+    }
+    sticks(); see(dt); flyStep(dt);
+  };
+  sticks();
+  return s;
+}
+
+window.__fly = { createSim, P };
+if (!document.getElementById('arena').getContext) return;
+
+/* ---------- view ---------- */
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = { stage: css('--stage'), rule: css('--rule'), ink: css('--ink'), dim: css('--ink-dim'), nc82: css('--nc82'), gfp: css('--gfp'), bone: css('--bone') };
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const arena = $('arena'), ctx = arena.getContext('2d');
+const eyeC = $('eye'), ectx = eyeC.getContext('2d');
+const trC = $('trace'), tctx = trC.getContext('2d');
+let dpr = 1, sim = null;
+
+function fit() {
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  const r = arena.getBoundingClientRect(), W = Math.max(200, r.width), H = Math.max(200, r.height);
+  arena.width = Math.round(W * dpr); arena.height = Math.round(H * dpr);
+  if (!sim) { sim = createSim(W, H); ptr.x = prev.x = W * 0.78; ptr.y = prev.y = H * 0.72; }
+  else { sim.W = W; sim.H = H; sim.fly.x = clamp(sim.fly.x, 8, W - 8); sim.fly.y = clamp(sim.fly.y, 8, H - 8); }
+  for (const [c, w, h] of [[eyeC, 280, 250], [trC, 280, 84]]) { c.width = w * dpr; c.height = h * dpr; }
+}
+const ptr = { x: 0, y: 0, pressed: false, snapUntil: 0 }, prev = { x: 0, y: 0 }, keys = {};
+fit();
+new ResizeObserver(fit).observe(arena);
+
+function place(e) {
+  const r = arena.getBoundingClientRect(), touch = e.pointerType === 'touch';
+  ptr.x = e.clientX - r.left - (touch ? 46 : 0); ptr.y = e.clientY - r.top - (touch ? 62 : 0);
+}
+arena.addEventListener('pointermove', place);
+arena.addEventListener('pointerdown', e => {
+  place(e); arena.focus({ preventScroll: true });
+  try { arena.setPointerCapture(e.pointerId); } catch (_) {}
+  if (e.pointerType !== 'touch') ptr.pressed = true;
+});
+const lift = e => { if (e.pointerType === 'touch') ptr.snapUntil = performance.now() + 220; ptr.pressed = false; };
+arena.addEventListener('pointerup', lift);
+arena.addEventListener('pointercancel', () => { ptr.pressed = false; });
+arena.addEventListener('keydown', e => {
+  if (e.key === ' ' || e.key.startsWith('Arrow')) { keys[e.key] = true; e.preventDefault(); }
+});
+arena.addEventListener('keyup', e => { keys[e.key] = false; });
+arena.addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+
+/* score */
+const score = { caught: 0, snaps: 0, best: null };
+try { Object.assign(score, JSON.parse(localStorage.getItem('fly-chopsticks') || '{}')); } catch (_) {}
+function showScore() {
+  $('sCaught').textContent = score.caught; $('sSnaps').textContent = score.snaps;
+  $('sBest').textContent = score.best == null ? 'n/a' : score.best.toFixed(1) + ' s';
+  try { localStorage.setItem('fly-chopsticks', JSON.stringify(score)); } catch (_) {}
+}
+showScore();
+$('reset').addEventListener('click', () => { score.caught = score.snaps = 0; score.best = null; showScore(); });
+
+const TR = 600, trV = new Float32Array(TR), trS = new Uint8Array(TR); let trI = 0;
+const trail = []; let flash = 0, frameNo = 0;
+const verdict = $('verdict');
+
+function onEvents() {
+  for (const ev of sim.events) {
+    if (ev.type === 'spike') flash = 1;
+    if (ev.type === 'snap') {
+      score.snaps++;
+      const lat = ev.lat == null ? 'never fired' : ev.lat <= 0 ? 'already firing' : Math.round(ev.lat) + ' ms';
+      $('rLat').textContent = lat;
+      if (ev.caught) {
+        score.caught++; if (score.best == null || ev.chase < score.best) score.best = ev.chase;
+        verdict.className = 'verdict';
+        verdict.innerHTML = '<b>Caught.</b> ' + ev.chase.toFixed(1) + ' s chase. ' +
+          (ev.lat == null ? 'The giant fiber never fired.' : ev.lat <= 0 ? 'It was already fleeing and still lost.' : 'The giant fiber fired ' + Math.round(ev.lat) + ' ms into the snap, too late.');
+      } else {
+        verdict.className = 'verdict miss';
+        verdict.innerHTML = '<b>Missed by ' + Math.max(1, Math.round(ev.clear)) + ' px.</b> ' +
+          (ev.lat == null ? 'It was not even startled. Aim closer.' : ev.lat <= 0 ? 'It saw you coming before the snap. Approach slower.' : 'Giant fiber fired ' + Math.round(ev.lat) + ' ms into the snap.');
+      }
+      showScore();
+    }
+  }
+  sim.events.length = 0;
+}
+
+function drawArena() {
+  const { W, H, fly } = sim;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = C.stage; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = C.rule; ctx.globalAlpha = 0.35; ctx.lineWidth = 1; ctx.beginPath();
+  for (let x = 40; x < W; x += 40) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); }
+  for (let y = 40; y < H; y += 40) { ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); }
+  ctx.stroke(); ctx.globalAlpha = 1;
+  // scale bar
+  ctx.strokeStyle = C.dim; ctx.beginPath(); ctx.moveTo(W - 60.5, 22.5); ctx.lineTo(W - 20.5, 22.5); ctx.stroke();
+  ctx.fillStyle = C.dim; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right'; ctx.fillText('10 mm', W - 20, 16);
+
+  if (!calm) for (let i = 0; i < trail.length; i++) {
+    ctx.globalAlpha = (i / trail.length) * 0.35; ctx.fillStyle = trail[i][2] ? C.gfp : C.nc82;
+    ctx.fillRect(trail[i][0] - 1, trail[i][1] - 1, 2, 2);
+  }
+  ctx.globalAlpha = 1;
+  if (flash > 0.02) {
+    ctx.strokeStyle = C.gfp; ctx.globalAlpha = flash; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(fly.x, fly.y, 10 + (1 - flash) * 26, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1;
+  }
+  // fly
+  ctx.save(); ctx.translate(fly.x, fly.y); ctx.rotate(fly.th);
+  const beat = calm ? 0.5 : 0.35 + 0.3 * Math.abs(Math.sin(frameNo * 1.9));
+  ctx.fillStyle = C.ink; ctx.globalAlpha = sim.caught ? 0.15 : beat;
+  ctx.beginPath(); ctx.ellipse(-2, -6, 7, 3, -0.5, 0, TAU); ctx.ellipse(-2, 6, 7, 3, 0.5, 0, TAU); ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.beginPath(); ctx.ellipse(-1.5, 0, 5.5, 2.6, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = C.nc82; ctx.beginPath(); ctx.arc(4, -1.7, 1.9, 0, TAU); ctx.arc(4, 1.7, 1.9, 0, TAU); ctx.fill();
+  ctx.restore();
+  // chopsticks
+  ctx.lineCap = 'round';
+  for (const tip of [sim.tipA, sim.tipB]) {
+    const j = tip === sim.tipA ? -1 : 1;
+    const ex = sim.pivot.x + sim.Nn.x * 5 * j + sim.A.x * 400, ey = sim.pivot.y + sim.Nn.y * 5 * j + sim.A.y * 400;
+    const g = ctx.createLinearGradient(tip.x, tip.y, sim.pivot.x, sim.pivot.y);
+    g.addColorStop(0, C.bone); g.addColorStop(1, '#8d7c63');
+    ctx.strokeStyle = g; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(tip.x, tip.y); ctx.lineTo(ex, ey); ctx.stroke();
+  }
+}
+
+function drawEye() {
+  const w = 280, h = 250, cx = w / 2, cy = h / 2 + 2, { fly } = sim;
+  ectx.setTransform(dpr, 0, 0, dpr, 0, 0); ectx.clearRect(0, 0, w, h);
+  const ring = (arr, r0, r1, col, gain) => {
+    for (let i = 0; i < N; i++) {
+      const a0 = i * DA - fly.th - Math.PI / 2;
+      ectx.beginPath(); ectx.arc(cx, cy, r1, a0 + 0.012, a0 + DA - 0.012); ectx.arc(cx, cy, r0, a0 + DA - 0.012, a0 + 0.012, true); ectx.closePath();
+      ectx.fillStyle = C.rule; ectx.globalAlpha = 0.45; ectx.fill();
+      const v = Math.min(1, arr[i] * gain);
+      if (v > 0.01) { ectx.fillStyle = col; ectx.globalAlpha = Math.sqrt(v); ectx.fill(); }
+    }
+    ectx.globalAlpha = 1;
+  };
+  ring(sim.ph, 58, 76, C.nc82, 1.2); ring(sim.off, 80, 98, C.ink, 4); ring(sim.lplc, 102, 120, C.gfp, 60);
+  // head: two eyes and the giant fiber soma
+  ectx.strokeStyle = C.nc82; ectx.lineWidth = 1.5;
+  ectx.beginPath(); ectx.ellipse(cx - 17, cy - 4, 13, 19, 0.25, 0, TAU); ectx.stroke();
+  ectx.beginPath(); ectx.ellipse(cx + 17, cy - 4, 13, 19, -0.25, 0, TAU); ectx.stroke();
+  ectx.fillStyle = C.gfp; ectx.globalAlpha = clamp(0.12 + sim.V * 0.6 + flash, 0, 1);
+  ectx.beginPath(); ectx.arc(cx, cy + 8, 6 + flash * 4, 0, TAU); ectx.fill(); ectx.globalAlpha = 1;
+  ectx.fillStyle = C.dim; ectx.font = '10px "IBM Plex Mono", monospace'; ectx.textAlign = 'center';
+  ectx.fillText('front', cx, cy - 40); ectx.fillText('blind', cx, cy + 48);
+  if (fly.escT > 0) {
+    const a = fly.escDir - fly.th - Math.PI / 2;
+    ectx.strokeStyle = C.gfp; ectx.lineWidth = 2; ectx.beginPath();
+    ectx.moveTo(cx + Math.cos(a) * 26, cy + Math.sin(a) * 26); ectx.lineTo(cx + Math.cos(a) * 52, cy + Math.sin(a) * 52); ectx.stroke();
+    ectx.beginPath(); ectx.arc(cx + Math.cos(a) * 52, cy + Math.sin(a) * 52, 3, 0, TAU); ectx.fillStyle = C.gfp; ectx.fill();
+  }
+}
+
+function drawTrace() {
+  const w = 280, h = 84, y = v => h - 8 - Math.min(1.25, v) / 1.25 * (h - 20);
+  tctx.setTransform(dpr, 0, 0, dpr, 0, 0); tctx.clearRect(0, 0, w, h);
+  tctx.strokeStyle = C.dim; tctx.lineWidth = 1; tctx.setLineDash([3, 4]);
+  tctx.beginPath(); tctx.moveTo(0, y(1) + 0.5); tctx.lineTo(w, y(1) + 0.5); tctx.stroke(); tctx.setLineDash([]);
+  tctx.fillStyle = C.dim; tctx.font = '10px "IBM Plex Mono", monospace'; tctx.textAlign = 'left'; tctx.fillText('threshold', 2, y(1) - 4);
+  tctx.textAlign = 'right'; tctx.fillText('1.2 s', w - 2, h - 0.5);
+  tctx.strokeStyle = C.gfp; tctx.lineWidth = 1.5; tctx.beginPath();
+  for (let k = 0; k < TR; k++) {
+    const i = (trI + k) % TR, x = k / (TR - 1) * w;
+    if (trS[i]) { tctx.lineTo(x, 4); tctx.lineTo(x, y(0)); } else if (k === 0) tctx.moveTo(x, y(trV[i])); else tctx.lineTo(x, y(trV[i]));
+  }
+  tctx.stroke();
+}
+
+let last = performance.now(), acc = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; frameNo++;
+  const kx = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), ky = (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0);
+  if (kx || ky) { ptr.x = clamp(ptr.x + kx * 170 * dt, 0, sim.W); ptr.y = clamp(ptr.y + ky * 170 * dt, 0, sim.H); }
+  const down = ptr.pressed || keys[' '] || now < ptr.snapUntil;
+  acc += dt * ($('slow').checked ? 0.25 : 1);
+  const n = Math.floor(acc / 0.002); acc -= n * 0.002;
+  for (let k = 1; k <= n; k++) {
+    sim.step(0.002, prev.x + (ptr.x - prev.x) * k / n, prev.y + (ptr.y - prev.y) * k / n, down);
+    trV[trI] = sim.V; trS[trI] = sim.spiked ? 1 : 0; trI = (trI + 1) % TR;
+  }
+  if (n) { prev.x = ptr.x; prev.y = ptr.y; trail.push([sim.fly.x, sim.fly.y, sim.fly.escT > 0]); if (trail.length > 70) trail.shift(); }
+  onEvents(); flash *= 0.9;
+  drawArena(); drawEye(); drawTrace();
+  if (frameNo % 5 === 0) {
+    $('state').textContent = sim.caught ? 'pinched' : sim.fly.escT > 0 ? 'ESCAPE' : sim.V > 0.35 ? 'alarmed' : 'cruising';
+    $('rL').textContent = (P.wL * sim.sumL).toFixed(2); $('rO').textContent = (P.wO * sim.sumO).toFixed(2);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

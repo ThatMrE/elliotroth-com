@@ -258,7 +258,8 @@ def sprite_from(text):
 # Whole-page apps with their own document. Framing one keeps only its first
 # <main> and drops its stylesheet, which broke the Lineage Map on 21 Dec 2026.
 # The map's page comes from the Family-tree repo (`node build.mjs --site`).
-APPS = ('research/lineage-map/map/index.html',)
+APPS = ('research/lineage-map/map/index.html',
+        'research/fly-chopsticks/play/index.html')
 
 
 def convert(path, sprite):

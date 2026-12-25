@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Chopsticks vs. fly brain — Elliot Roth</title>
+<meta content="Try to pinch a fly out of the air with chopsticks. The fly dodges with a small model of its own escape circuit, and you watch that circuit fire." name="description"/>
+<meta content="Chopsticks vs. fly brain — Elliot Roth" property="og:title"/>
+<meta content="Chopsticks vs. fly brain — Elliot Roth" itemprop="name"/>
+<meta content="Chopsticks vs. fly brain — Elliot Roth" name="twitter:title"/>
+<meta content="Elliot Roth" property="og:site_name"/>
+<meta content="https://elliotroth.com/research/fly-chopsticks/" property="og:url"/>
+<meta content="https://elliotroth.com/research/fly-chopsticks/" itemprop="url"/>
+<meta content="https://elliotroth.com/research/fly-chopsticks/" name="twitter:url"/>
+<meta content="website" property="og:type"/>
+<meta content="Try to pinch a fly out of the air with chopsticks. The fly dodges with a small model of its own escape circuit, and you watch that circuit fire." property="og:description"/>
+<meta content="Try to pinch a fly out of the air with chopsticks. The fly dodges with a small model of its own escape circuit, and you watch that circuit fire." name="twitter:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://elliotroth.com/assets/content__v1__66d76c5e99577e5a4b2dc8ee__4575bf6f-d51e-4176-9e44-3387080fa08c__001_d4bb0ba2.jpg" property="og:image"/>
+<meta content="https://elliotroth.com/assets/content__v1__66d76c5e99577e5a4b2dc8ee__4575bf6f-d51e-4176-9e44-3387080fa08c__001_d4bb0ba2.jpg" name="twitter:image"/>
+<meta content="Elliot Roth" property="og:image:alt"/>
+<link href="https://elliotroth.com/research/fly-chopsticks/" rel="canonical"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/assets/er-custom.css" rel="stylesheet"/>
+<link href="https://elliotroth.com/writing/feed.xml" rel="alternate" title="Elliot Roth: writing" type="application/rss+xml"/>
+<link href="/assets/er-frame.css" rel="stylesheet"/>
+
+
+</head>
+<body class="er-doc">
+<a class="er-skip" href="#page">Skip to content</a>
+<header class="er-top">
+<a class="er-brand" href="/">Elliot Roth</a>
+<details class="er-menu">
+<summary>Menu</summary>
+<nav class="er-nav" aria-label="Primary">
+<a href="/#work-with-me">Work With Me</a>
+<a href="/writing/">Writing</a>
+<a aria-current="page" href="/research/">Research</a>
+<a href="/music/">Music</a>
+<a href="/portfolio/">Portfolio</a>
+<a href="/community">Community</a>
+<a href="/contact/">Contact</a>
+<a class="er-nav-social" href="https://x.com/thatmre" rel="noopener">X</a>
+<a class="er-nav-social" href="https://www.linkedin.com/in/thatmre" rel="noopener">LinkedIn</a>
+</nav>
+</details>
+</header>
+<main class="container" id="page" role="main">
+<article class="sections er-lab" id="sections">
+<section class="er-section er-section--tint er-section--first er-exp-head" id="top">
+<div class="er-wrap">
+<nav aria-label="Breadcrumb" class="er-lab-crumb"><a href="/research/">research</a> <span aria-hidden="true">/</span> <a href="/research/#instruments">instruments</a></nav>
+<p class="er-exp-tag"><span>exp-22</span><span>instruments</span><span>2026</span><span class="er-exp-status er-exp-status--on">live</span></p>
+<h1 class="er-h2">Chopsticks vs. fly brain</h1>
+<p class="er-lede">Try to pinch a fly out of the air with chopsticks. The fly dodges with a small model of its own escape circuit, and you watch that circuit fire.</p>
+<dl class="er-readouts"><div><dt>ommatidia</dt><dd>48</dd></div><div><dt>time step</dt><dd>2 ms</dd></div><div><dt>flight speed</dt><dd>about a tenth of real</dd></div><div><dt>connectome neurons used</dt><dd>0</dd></div></dl>
+<div class="er-actions"><a class="er-btn" href="/research/fly-chopsticks/play/">Play it</a></div>
+</div>
+</section>
+<section class="er-section er-section--light" id="notes">
+<div class="er-wrap er-wrap--read">
+<div class="er-prose">
+<h2>What it is</h2>
+<p>A game in the browser. You hold the chopsticks. The fly is flown by a toy model of the circuit a real fly uses to get away from things that loom at it.</p>
+<ul><li><strong>The fly sees you.</strong> A ring of 48 ommatidia looks out in every direction except a blind spot behind it. Only the chopsticks cast a shadow on it.</li><li><strong>It reacts to change, not to things.</strong> An OFF channel passes what just got darker. Neighbouring pairs compare timing to tell which way an edge moves, in the style of the fly&#x27;s T5 cells.</li><li><strong>Looming is edges moving apart.</strong> LPLC2-style detectors fire when edges spread outward on both sides of a point. An LC4-style drive adds how fast things are darkening.</li><li><strong>One neuron decides.</strong> Both feed a giant fiber, a leaky integrator with a threshold. When it spikes, the fly bolts toward the quietest part of its visual field.</li><li><strong>You see all of it.</strong> Beside the arena the eye, the detectors and the giant fiber&#x27;s voltage run live. After each snap the page says how many milliseconds in the fiber fired.</li></ul>
+<p>So the way to win is the way it works on a real fly. Move slowly, match its speed, then snap.</p>
+<h2>What is built, and what is not</h2>
+<ul><li><strong>Built:</strong> the game and the model, in one page of plain JavaScript. No libraries, no server.</li><li><strong>Not built:</strong> a simulation of the fly connectome. This is a hand-written toy of one pathway, a few dozen units. It uses none of the mapped neurons or their wiring.</li><li><strong>Not measured:</strong> nothing here was fitted to recordings. The weights were tuned by hand until the game was hard but winnable. The time constants are plausible, not sourced.</li><li><strong>Not real:</strong> the fly lives in a flat plane and flies at about a tenth of real speed, so a person has a chance.</li><li><strong>Checked only by bots.</strong> In test runs a perfectly aimed, speed-matched snap caught the fly a bit over half the time, and a sloppy one about one time in six. The runs were short and the numbers moved between them. I have not counted how people do.</li></ul>
+<p>Built with Claude in one sitting.</p>
+</div>
+</div>
+</section>
+<section class="er-section er-section--light er-exp-foot" id="more">
+<div class="er-wrap er-wrap--read">
+
+<nav aria-label="More experiments" class="er-pager"><a href="/research/muppet-genetics/" rel="prev"><span class="er-pager-k">&larr; exp-21</span><span class="er-pager-t">Muppet Genomics Lab</span></a></nav>
+<p class="er-sub-links"><a href="/research/">every experiment</a> <span aria-hidden="true">&middot;</span> <a href="/contact/">tell me where I am wrong</a></p>
+</div>
+</section>
+</article>
+</main>
+<footer class="er-foot">
+<p>Questions? <a href="/contact/">Say hi.</a></p>
+</footer>
+<svg aria-hidden="true" class="er-sprite" focusable="false" style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="er-i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></symbol>
+<symbol id="er-i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+<symbol id="er-i-hands" viewBox="0 0 24 24"><path d="M9 8a3 3 0 1 1 6 0M4 20v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/><circle cx="5.5" cy="8.5" r="2"/><circle cx="18.5" cy="8.5" r="2"/></symbol>
+<symbol id="er-i-pen" viewBox="0 0 24 24"><path d="M4 20h4L20 8a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m14 6 4 4"/></symbol>
+<symbol id="er-i-biohazard" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="6.4" r="4.3"/><circle cx="7.2" cy="14.8" r="4.3"/><circle cx="16.8" cy="14.8" r="4.3"/></symbol>
+<symbol id="er-i-hazard" viewBox="0 0 24 24"><path d="M12 3.2 22 20.4H2Z"/><path d="M12 10v4.2"/><path d="M12 17.2h.01"/></symbol>
+<symbol id="er-i-flask" viewBox="0 0 24 24"><path d="M10 3v6L4.5 18A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M9 3h6M7.5 14h9"/></symbol>
+<symbol id="er-i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3A4.5 4.5 0 0 1 15 18.5V20"/><path d="M16 5.5a3 3 0 0 1 0 5M18 20v-1.5a4.5 4.5 0 0 0-2-3.7"/></symbol>
+<symbol id="er-i-loop" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 15.5"/><path d="M4 20v-4.5h4.5"/></symbol>
+<symbol id="er-i-calendar" viewBox="0 0 24 24"><rect height="15" rx="2" width="17" x="3.5" y="5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="er-i-message" viewBox="0 0 24 24"><path d="M20.5 12.5a7.5 7.5 0 0 1-10.9 6.7L4 20.5l1.3-5A7.5 7.5 0 1 1 20.5 12.5Z"/></symbol>
+<symbol id="er-i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9.5h17M3.5 14.5h17"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></symbol>
+<symbol id="er-i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="er-i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="er-i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+<symbol id="er-i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5-12-7.5Z"/></symbol>
+</defs></svg>
+
+<script>
+(function () {
+  var menu = document.querySelector('.er-menu');
+  if (!menu || !window.matchMedia) return;
+  var wide = window.matchMedia('(min-width: 980px)');
+  function sync() { if (wide.matches) menu.open = true; }
+  sync();
+  if (wide.addEventListener) wide.addEventListener('change', sync);
+})();
+</script>
+<script defer="" src="/assets/er-water.js"></script>
+</body>
+</html>
