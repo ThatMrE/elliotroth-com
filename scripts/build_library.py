@@ -394,6 +394,7 @@ def page(lib, order, desk, read, holds, other):
                 extra_head='\n<link href="/assets/er-library.css" rel="stylesheet"/>',
                 scripts=('/assets/er-library.js',))
     h = h.replace(' aria-current="page"', '')
+    h = h.replace('<a href="/library/">Library</a>', '<a aria-current="page" href="/library/">Library</a>', 1)
     return h.replace('<article class="sections er-zine" id="sections">', '<article class="sections er-lib" id="sections">')
 
 

@@ -241,7 +241,8 @@ the catalog search.
 - **Only Elliot's shelves go in.** No sample books, ever. Without
   `data/library.json` the script refuses to write a page.
 - The room's colours are the flyer's. Never hand-edit `library/index.html`.
-- The nav does not link to it yet; that is Elliot's call.
+- The nav links to it, after Portfolio. The link lives in the shell
+  (`404.html`) and in every hand-made page.
 
 ## The archive (`/archive/`)
 
