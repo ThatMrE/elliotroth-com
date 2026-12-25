@@ -9,9 +9,11 @@ Run it from the repository root after editing anything in research/_src/:
     research/_src/<slug>.sections.html  optional: whole page bands used instead of the body
     research/_src/categories.json       the categories, in display order
 
-It writes research/index.html (the bench: every experiment, filterable by
-category) and research/<slug>/index.html, and replaces the /research/ entries
-in sitemap.xml. The shell, Markdown and helpers come from build_writing.py, so
+It writes research/index.html (a naturalist's field notebook: every experiment
+drawn as a specimen and labelled, filterable by category) and
+research/<slug>/index.html, and replaces the /research/ entries in sitemap.xml.
+The drawings come from research_plates.py, which makes each one from the
+experiment's own category, status and readouts. The shell, Markdown and helpers come from build_writing.py, so
 the pages match the rest of the site. Standard library only; the output is
 committed and Netlify runs no build.
 
@@ -28,6 +30,7 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_writing as bw  # noqa: E402
+import research_plates as plates  # noqa: E402
 
 ROOT, SITE, esc = bw.ROOT, bw.SITE, bw.esc
 SRC = os.path.join(ROOT, 'research', '_src')
@@ -111,6 +114,15 @@ def readouts(p):
         f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in p['readouts']) + '</dl>'
 
 
+def plate(p, cls=''):
+    """The experiment drawn as a specimen: form from category, colour from status, parts from readouts."""
+    return plates.specimen(p['category'], len(p['readouts']) or 1, p['exp'], STATUS[p['status']][1], cls)
+
+
+def form(cat_key):
+    return plates.FORMS[cat_key][1]
+
+
 def shell(title, desc, path, body, script=''):
     """A page in the site shell, with Research as the current nav item."""
     h = bw.page(title, desc, path, body, script=script)
@@ -152,6 +164,7 @@ def exp_page(p, prev, nxt):
     body = f'''<section class="er-section er-section--tint er-section--first er-exp-head" id="top">
 <div class="er-wrap">
 <nav aria-label="Breadcrumb" class="er-lab-crumb"><a href="/research/">research</a> <span aria-hidden="true">/</span> <a href="/research/#{p['category']}">{esc(p['cat']['label'].lower())}</a></nav>
+<figure class="er-plate er-plate--head">{plate(p)}<figcaption>Plate {p['exp']:02d}. Drawn as {form(p['category'])}. <a href="/research/#key">How to read it</a></figcaption></figure>
 <p class="er-exp-tag"><span>{code(p)}</span><span>{esc(p['cat']['label'].lower())}</span><span>{esc(p['year'])}</span>{status(p)}</p>
 <h1 class="er-h2">{esc(p['title'])}</h1>
 <p class="er-lede">{bw.inline(p['line'])}</p>
@@ -178,27 +191,36 @@ function show(cat){
  chips.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.labCat===cat));});
  var s=document.querySelector('.er-lab-shown');if(s)s.textContent=n;}
 chips.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.labCat);});});
-var h=(location.hash||'').slice(1);if(chips.some(function(b){return b.dataset.labCat===h;}))show(h);
+var h=(location.hash||'').slice(1);if(chips.some(function(b){return b.dataset.labCat===h;})){show(h);var c=document.getElementById('bench');if(c)c.scrollIntoView();}
 document.documentElement.classList.add('er-lab-live');
 })();"""
 
 
 def index_page(cats, exps):
     used = [c for c in cats if any(p['category'] == c['key'] for p in exps)]
+    for c in used:
+        if c['key'] not in plates.FORMS:
+            fail(f'category "{c["key"]}" has no specimen form in research_plates.py')
     chips = (f'<button aria-pressed="true" class="er-filter" data-lab-cat="all" type="button">Everything ({len(exps)})</button>'
              + ''.join(f'<button aria-pressed="false" class="er-filter" data-lab-cat="{c["key"]}" type="button">'
                        f'{esc(c["label"])} ({sum(1 for p in exps if p["category"] == c["key"])})</button>' for c in used))
     cards = []
     for p in exps:
         draft = f'<span class="er-exp-draft">{esc(p.get("paper_kind", "paper in draft"))}</span>' if p.get('paper_url') else ''
-        cards.append(f'''<a class="er-exp" data-cat="{p['category']}" href="/research/{p['slug']}/">
+        cards.append(f'''<a class="er-exp er-exp--plate" data-cat="{p['category']}" href="/research/{p['slug']}/">
+<span class="er-plate">{plate(p)}<span class="er-plate-no">Plate {p['exp']:02d}</span></span>
 <span class="er-exp-tag"><span>{code(p)}</span><span>{esc(p['cat']['label'].lower())}</span><span>{esc(p['year'])}</span>{status(p)}</span>
 <span class="er-exp-t">{esc(p['title'])}</span>
 <span class="er-exp-line">{esc(p['line'])}</span>
 {readouts(p).replace('<dl', '<span').replace('</dl>', '</span>').replace('<div>', '<span>').replace('</div>', '</span>').replace('<dt>', '<b>').replace('</dt>', '</b>').replace('<dd>', '<i>').replace('</dd>', '</i>')}
 {draft}
 </a>''')
-    legend = ''.join(f'<li id="{c["key"]}"><b>{esc(c["label"])}</b> <span>{esc(c["line"])}</span></li>' for c in used)
+    # the key: one habitat, one form. The drawing here is the form alone, three parts, no colour.
+    key = ''.join(
+        f'<li id="{c["key"]}"><span class="er-plate er-plate--key">{plates.specimen(c["key"], 3, 40 + i, False)}</span>'
+        f'<b>{esc(c["label"])}</b> <span>{esc(c["line"])}</span> '
+        f'<span class="er-key-form">Drawn as {form(c["key"])}: one {plates.FORMS[c["key"]][2]} for each readout.</span></li>'
+        for i, c in enumerate(used))
     drafts = [p for p in exps if p.get('paper_url')]
     papers = ''
     if drafts:
@@ -209,28 +231,40 @@ def index_page(cats, exps):
             for p in drafts)
         papers = f'''<section class="er-section er-section--light" id="papers">
 <div class="er-wrap">
-<p class="er-eyebrow">Drafts to read</p>
-<h2 class="er-h2">Not peer reviewed. Not finished.</h2>
+<p class="er-eyebrow">Loose pages</p>
+<h2 class="er-h2">Drafts to read. Not peer reviewed, not finished.</h2>
 <ul class="er-papers">{rows}</ul>
 </div>
 </section>'''
     live = sum(1 for p in exps if STATUS[p['status']][1])
-    body = f'''<section class="er-section er-section--tint er-section--first" id="research">
+    body = f'''<section class="er-section er-section--tint er-section--first er-field-top" id="research">
 <div class="er-wrap">
+<div class="er-field-open">
 <div class="er-head">
-<p class="er-eyebrow">Research</p>
-<h1 class="er-h2">Experiments, <span class="er-hot">run in the open.</span></h1>
+<p class="er-eyebrow">Research &middot; field notebook</p>
+<h1 class="er-h2">Field notes, <span class="er-hot">kept in the open.</span></h1>
 <p class="er-lede">Open notebooks, published as they go. Everything here ships with its data, its method and its gaps. Take it, fork it, tell me where I am wrong.</p>
 </div>
-<p class="er-zine-count"><span><b>{len(exps)}</b> experiments</span><span><b>{len(used)}</b> categories</span><span><b>{live}</b> live</span><span><b>{len(drafts)}</b> drafts to read</span></p>
+{plates.lens()}
+</div>
+<p class="er-zine-count"><span><b>{len(exps)}</b> experiments</span><span><b>{len(used)}</b> habitats</span><span><b>{live}</b> live</span><span><b>{len(drafts)}</b> drafts to read</span></p>
+</div>
+</section>
+<section class="er-section er-section--light er-field-key" id="key">
+<div class="er-wrap">
+<p class="er-eyebrow">The key</p>
+<h2 class="er-h2">How to read a plate.</h2>
+<p class="er-lede">I drew every experiment as a specimen. Its form is the habitat it lives in. It carries one part for each readout on its label. Washed in colour, it runs today. In outline, it does not yet.</p>
+<ul class="er-key">{key}</ul>
+<p class="er-key-marks"><span><span class="er-key-dot er-key-dot--on"></span> in colour: live today</span><span><span class="er-key-dot"></span> in outline: not running yet</span></p>
+<p class="er-key-note">The tilt of a drawing, the curl of a tendril and the length of a wing stand for nothing.</p>
 </div>
 </section>
 <section class="er-section" id="bench">
 <div class="er-wrap">
-<p class="er-eyebrow">The bench</p>
-<h2 class="er-h2">Everything on it.</h2>
-<ul class="er-zine-shelves er-lab-legend">{legend}</ul>
-<div aria-label="Category" class="er-filters er-lab-tools" role="group">{chips}</div>
+<p class="er-eyebrow">The cabinet</p>
+<h2 class="er-h2">Every specimen, labelled.</h2>
+<div aria-label="Habitat" class="er-filters er-lab-tools" role="group">{chips}</div>
 <p aria-live="polite" class="er-lab-showing">Showing <span class="er-lab-shown">{len(exps)}</span></p>
 <div class="er-exps">
 {chr(10).join(cards)}
@@ -259,7 +293,7 @@ def main():
                  exp_page(p, exps[i - 1] if i else None, exps[i + 1] if i + 1 < len(exps) else None))
     bw.write('research/index.html', index_page(cats, exps))
     sitemap(exps)
-    print(f'built the bench and {len(exps)} experiment pages')
+    print(f'built the field notebook and {len(exps)} experiment pages')
 
 
 if __name__ == '__main__':

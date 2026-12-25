@@ -24,11 +24,11 @@ SECTION_RE = re.compile(
 BAD_SRC = ('squarespace', 'sqspcdn', 'polyfiller', 'universal__', 'static__vta',
            'static__versioned', 'website-component', '/@sqs__')
 NAV = (
-    ('/#work-with-me', 'Work With Me', None),
+    ('/contact/', 'Work With Me', None),
     ('/writing/', 'Writing', 'writing'),
     ('/research/', 'Research', 'research'),
     ('/music/', 'Music', 'music'),
-    ('/portfolio/', 'Portfolio', 'portfolio'),
+    ('https://elliotroth.me', 'Portfolio', None),
     ('/community', 'Community', None),
     ('/contact/', 'Contact', 'contact'),
 )
@@ -213,7 +213,8 @@ def header(current):
     links = []
     for href, label, key in NAV:
         mark = ' aria-current="page"' if key and key == current else ''
-        links.append(f'<a{mark} href="{href}">{label}</a>')
+        rel = ' rel="noopener"' if href.startswith('http') else ''
+        links.append(f'<a{mark} href="{href}"{rel}>{label}</a>')
     links.append('<a class="er-nav-social" href="https://x.com/thatmre" rel="noopener">X</a>')
     links.append('<a class="er-nav-social" href="https://www.linkedin.com/in/thatmre" rel="noopener">LinkedIn</a>')
     return '''<header class="er-top">

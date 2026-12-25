@@ -616,12 +616,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://elliotroth.com/archive/</loc>
+    <loc>https://elliotroth.com/library/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://elliotroth.com/library/</loc>
+    <loc>https://elliotroth.com/archive/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

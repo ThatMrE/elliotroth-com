@@ -219,6 +219,41 @@ Never hand-edit those pages.
 - **References in a draft** are checked against PubMed (title, journal, year,
   DOI) before they go in, and a claim about a paper says only what its
   abstract says.
+- **It looks like a naturalist's investigation**, at Elliot's call: a field
+  notebook. The index opens under a hand lens, then a key on ruled paper
+  ("How to read a plate"), then the cabinet, where every experiment is a
+  specimen drawn on squared paper above its label. Each experiment page
+  carries its own plate beside the title. The palette, type and rounded
+  shapes are still the site's; only the drawings are new.
+- **A specimen is drawn from the experiment's own data**, by
+  `scripts/research_plates.py` (inline SVG, no script, no image files). Its
+  form is its category (off-world a radiolarian, n-of-1 a single cell,
+  molecules a ring lattice, instruments a moth, commons a colony, proposals a
+  pod). It carries one part per readout (a spine, a vacuole, a ring, a wing
+  spot, a daughter colony, a pea). It is washed in colour only if its status
+  is one that runs today (`STATUS`), and is an outline otherwise, so a
+  proposal is always an empty pod. The tilt, the curl of a tendril and the
+  length of a wing are seeded from the experiment number so two drawings are
+  not the same picture; they stand for nothing, and the key says so. The hand
+  lens is scenery. Don't draw a specimen by hand, and don't add a mark that
+  implies a measurement (a scale bar, a date) the data does not hold.
+- **A new category needs a form.** The build refuses to write if a category
+  in use has no entry in `FORMS` in `research_plates.py`.
+- `/research/#<category>` lands on that habitat's entry in the key without
+  scripts, and on the cabinet filtered to it with them.
+
+## The header and the music page
+
+- **The header's "Work With Me" goes to `/contact/`**, and its "Portfolio"
+  goes out to `https://elliotroth.me`, both at Elliot's call. The links live
+  in the shell (`404.html`) and in every hand-made page. `/portfolio/` and
+  the homepage's "Work with me" section (`/#work-with-me`) still exist and
+  are linked from inside pages.
+- **The music page's header describes MR. E** in the words of thatmre.com's
+  own description (ska-punk, psytrance, drum and bass, comedic science rap;
+  the four-face mask), links there, and carries "Book me to DJ", which goes
+  to `/contact/`. The contact form has "A DJ set" among its choices for that
+  reason.
 
 ## The library (`/library/`)
 
@@ -437,7 +472,7 @@ python3 -m http.server 8899
 ```
 
 Then, across `/index.html`, `/archive/`, `/mind/`, `/portfolio/`, `/portfolio/websites/`,
-`/contact/`, `/feedback/`, `/press/`, `/music/`, `/rider/`, `/404.html`,
+`/contact/`, `/feedback/`, `/press/`, `/music/`, `/rider/`, `/library/`, `/404.html`,
 `/research/` and every `/research/<slug>/`, `/writing/` and every
 `/writing/<slug>/`:
 
