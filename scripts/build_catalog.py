@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Render the back catalog in index.html from data/catalog.json.
+"""Render the back catalog in archive/_src/site-lists.html from data/catalog.json.
 
 One record per idea, with the formats it exists in beside it, after Bret
 Victor's index ("The Humane Representation of Thought - talk, doc, poster").
 The point is that a thing built, a thing written about and a thing talked
 about are the same thing seen from three sides.
 
-The script owns exactly one block: <div class="er-built"> ... </div>. It
+The cards are not on the homepage any more: the reef and the archive list every
+built thing, so the block lives in a source file that the archive and the mind
+map read. The script owns exactly one block there: <div class="er-built"> ... </div>. It
 refuses to run if it cannot find that block exactly once, and it refuses to
 write if any title, blurb or URL present in the old block is missing from the
 new one. Run from the repository root:
@@ -19,7 +21,7 @@ import json
 import re
 import sys
 
-PAGE = 'index.html'
+PAGE = 'archive/_src/site-lists.html'  # a source file; the homepage no longer carries the cards
 DATA = 'data/catalog.json'
 OPEN_TAG = '<div class="er-built">'
 

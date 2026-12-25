@@ -69,7 +69,8 @@ python3 scripts/build_catalog.py          # rewrite the block from the data
 python3 scripts/build_catalog.py --check  # report drift, change nothing
 ```
 
-The script owns exactly one block in `index.html`: `<div class="er-built">`.
+The script owns exactly one block, `<div class="er-built">`, in
+`archive/_src/site-lists.html` (not on the homepage: see "One index" below).
 It refuses to run unless that block appears exactly once, and refuses to write
 if any title, blurb or URL in the old block is missing from the new one, so a
 bad edit to the JSON cannot silently delete a fact.
@@ -91,17 +92,58 @@ eighty-three farms. Do not add a format on a hunch.
 - **Never publish a private repo.** Elliot's GitHub listing includes private
   repositories; they do not get named, linked or described here.
 - **Don't duplicate.** The site has been through several deliberate
-  de-duplication passes. Before adding a fact, grep for it. The stat row,
-  Receipts, the back catalog and the press pills each state things once.
+  de-duplication passes. Before adding a fact, grep for it. Each thing is
+  listed once per page, and the list of everything lives in one place (next
+  section).
 - **Work on a branch, open a draft PR.** Netlify deploys `main`.
+
+## One index: the reef and the archive
+
+Every thing Elliot has built, said, won, written or worked at is listed in two
+generated views and nowhere else: the reef (by subject, on the homepage) and
+the archive (by year). The homepage below the reef used to list most of them a
+second time. Those sections are gone, at Elliot's call: day jobs, the
+built-things cards, past talks, recordings, prizes, press pills and the
+latest-writing strip.
+
+- **Below the reef, the homepage says only what the reef does not:** Whoami,
+  the four ways to book him, coaching and rates, the stat row, the bio, the
+  Receipts stories, the talks he can give with one featured video, the books,
+  the photos and the contact band. Don't add a list of things there; add the
+  thing to its source and let the reef and archive show it.
+- **The lists' source is `archive/_src/site-lists.html`.** It holds the old
+  sections' markup verbatim (day jobs, the `er-built` block, recordings, past
+  talks, prizes, press). It is a source file, not a page: Netlify answers 404
+  under `/archive/_src/`. `build_catalog.py` writes its `er-built` block,
+  `build_writing.py` reads the cards for the mind map, `build_archive.py`
+  reads everything else. To add a talk, a prize, a press piece or a day job,
+  edit that file and rebuild.
+- **A built thing's one-sentence description** (the `blurb` in
+  `data/catalog.json`) shows in the archive under the thing's class. It is the
+  only place it shows, so don't drop it from the archive's item markup.
+- **Without scripts, an object on the archive's bench links to that kind's
+  coral on the reef** (`/#bench`, `/#ventures`, `/#stages`, `/#receipts`), or
+  to its own page where it has one.
+- **The stat row and Receipts don't repeat each other.** A figure Receipts
+  proves (250 lab members) is not also a stat.
+- **"Find me" lists only links the homepage does not already carry.**
+- **On `/portfolio/websites/` each site is one card**: screenshot, name, one
+  line, link. There is no separate slideshow of the same sites. The archive
+  and the reef read the cards (`.er-site`), so keep the order
+  `h3`, `p`, `a.er-url`, then the `img.er-site-shot`.
+
+Two repeats are deliberate and stay: the press kit (`/press/`) restates the
+bio and talk titles because an organizer takes it away as one document, and
+the books show on the homepage without contents and on `/writing/` in full.
 
 ## The writing section (`/writing/`)
 
 The one part of the site that is generated. Sources live in `writing/_src/`;
 `python3 scripts/build_writing.py` (stdlib only, run from the repo root) turns
 them into `writing/index.html`, `writing/<slug>/index.html`, `writing/feed.xml`,
-the `/writing/` entries in `sitemap.xml`, the homepage strip between the
-`<!-- writing:latest -->` markers, and the mind map at `mind/index.html`. The output is committed; Netlify runs no
+the `/writing/` entries in `sitemap.xml`, the homepage's book shelf, and the
+mind map at `mind/index.html`. (It can also write a latest-writing strip
+between `<!-- writing:latest -->` markers; the homepage no longer has them.) The output is committed; Netlify runs no
 build. Never hand-edit the generated files — edit the source and rebuild.
 
 - **A new piece:** copy `writing/_src/_template.md`, follow the notes in it,
@@ -141,9 +183,9 @@ build. Never hand-edit the generated files — edit the source and rebuild.
   on the page before it.
 - **The mind map** (`/mind/`) is built from what the site already lists: the
   numbered pieces, `books.json`, and the `.er-artifact` cards the generator
-  reads out of `index.html`. Its links are shared years, shelves, books and
-  classes, nothing else. Change a card on the homepage and rebuild; never add
-  a node by hand. The year-by-year list under the graph is the same data and
+  reads out of `archive/_src/site-lists.html`. Its links are shared years,
+  shelves, books and classes, nothing else. Change `data/catalog.json` and
+  rebuild; never add a node by hand. The year-by-year list under the graph is the same data and
   is the whole page when scripts are off.
 - **Work in progress** (Sanderson-style progress bars): create
   `writing/_src/desk.json` as `[{"title": "…", "percent": 40, "note": "…"}]`.
@@ -211,8 +253,9 @@ site; with them it filters the drawers and, with sound on, plays one note per
 year that holds it.
 
 - **Two sources, nothing new.** This site's own lists (the back catalog, the
-  talks, prizes, press pills, day jobs, the 43 websites, writing, books,
-  research) and a snapshot of elliotroth.me's data files in
+  talks, prizes, press, day jobs — all in `archive/_src/site-lists.html` —
+  plus the 43 websites, writing, books and research) and a snapshot of
+  elliotroth.me's data files in
   `archive/_src/elliotroth-me/`. The same thing from both is listed once.
 - **The gate.** An elliotroth.me record goes up only if it is not
   `needsCheck` there, is public, and its link answered 200 in
@@ -224,8 +267,8 @@ year that holds it.
   the bench at its current filter: `/archive/#<object>`, which the page already
   reads on load. The filter rides in the link; open drawers do not.
 - `--refresh` re-downloads elliotroth.me's data and re-checks every link
-  (needs the network). Rebuild after changing the homepage lists, the writing
-  or the research, so the drawers keep up. Never hand-edit the page.
+  (needs the network). Rebuild after changing the lists file, the writing or
+  the research, so the drawers keep up. Never hand-edit the page.
 
 ## The reef (the homepage's opening)
 
@@ -238,8 +281,8 @@ page. The archive sorts everything by year; the reef sorts the same things by
 subject. It has no list of its own: it takes the archive's items.
 
 - **Run it last.** Order: catalog, writing, research, archive, reef. The reef
-  reads the archive's items, which are read from the rest of the homepage.
-  Never hand-edit the block.
+  reads the archive's items, which are read from the lists file, the websites
+  page, the writing and the research. Never hand-edit the block.
 - **It replaced the photo hero.** The reef's opening card carries the old
   hero's headline, its two buttons and the availability sticker, word for
   word; the copy lives in `build_reef.py`. The headline keeps its
