@@ -42,12 +42,14 @@ def clean(v):
     """Goodreads wraps ISBNs as ="0123456789" so spreadsheets keep the zeros."""
     v = (v or '').strip()
     m = re.fullmatch(r'="?([^"]*)"?', v)
-    return (m.group(1) if m else v).strip()
+    return ' '.join((m.group(1) if m else v).split())
 
 
 def number(v):
-    v = clean(v)
-    return int(v) if v.isdigit() else 0
+    try:
+        return max(0, int(float(clean(v))))
+    except ValueError:
+        return 0
 
 
 def day(v):
@@ -124,6 +126,7 @@ FOOT = 7.0          # floor to the lowest shelf
 L_LEFT = D - DEPTH - GAP
 L_RIGHT = W - DEPTH - GAP
 ROW = L_LEFT + L_RIGHT
+DESK = 12           # how many books the desk takes
 
 
 def pt(x, y, z):
@@ -178,8 +181,8 @@ def room(desk, read, holds):
     c = Canvas()
     natural = sum(thick(b) for b in read) or 1.0
     room_len = ROW * 0.96
-    rows = min(8, max(3, math.ceil(natural / room_len)))
-    k = min(2.2, rows * room_len / natural)
+    rows = min(8, max(2, math.ceil(natural / room_len)))
+    k = min(3.2, rows * room_len / natural)
     if k < 0.55:
         k = 0.55
         rows = math.ceil(natural * k / room_len)
@@ -228,7 +231,7 @@ def room(desk, read, holds):
     c.out.append(f'<circle class="glow" cx="{lx:.1f}" cy="{ly:.1f}" r="{10 * PX:.0f}"/>'
                  f'<circle class="bulb" cx="{lx:.1f}" cy="{ly:.1f}" r="{2.6 * PX:.1f}"/></g>')
     z = {}
-    for n, b in enumerate(desk[:12]):
+    for n, b in enumerate(desk[:DESK]):
         pile = n % 3
         x0, y0 = 47 + pile * 8.2, 47 + (pile % 2) * 4
         t = thick(b) * 0.9
@@ -296,7 +299,7 @@ def page(lib, order, desk, read, holds, other):
     dated = sorted((y for y in years if y != 'No date'), reverse=True)
 
     cards = [('All-time', f'{len(read):,}', 'books read')]
-    if dated:
+    if dated and dated[0] == (lib.get('exported') or '')[:4]:
         y = dated[0]
         pages = sum(b['pages'] for b in years[y])
         cards.insert(0, (f'Read in {y}', f'{len(years[y]):,}', f'{pages:,} pages'))
@@ -338,13 +341,15 @@ def page(lib, order, desk, read, holds, other):
     notes = []
     if placed < len(read):
         notes.append(f'The shelves hold the {placed:,} most recent of {len(read):,}; the rest are in the catalog.')
+    if len(desk) > DESK:
+        notes.append(f'The desk holds the newest {DESK} of {len(desk):,} I am reading.')
     if holds:
         notes.append(f'The cart holds the newest {shown:,} of {len(holds):,} on hold.' if shown < len(holds)
                      else f'The cart holds all {len(holds):,} on hold.')
     slim = [[b['title'], b['author'], b['shelf'], b['rating'], b['pages'], when(b['read']), b['id']] for b in order]
     data = json.dumps(slim, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     label = (f'A drawing of a reading room. {len(read):,} books stand on two walls of shelves, '
-             f'{len(desk):,} lie on the desk and {shown:,} wait on a cart. Every book is listed in the catalog below.')
+             f'{min(len(desk), DESK):,} lie on the desk and {shown:,} wait on a cart. Every book is listed in the catalog below.')
     body = f'''<section class="er-section er-section--tint er-section--first" id="library">
 <div class="er-wrap">
 <div class="er-head">
