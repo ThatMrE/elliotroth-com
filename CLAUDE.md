@@ -231,24 +231,33 @@ the catalog search.
 - **New export:** `python3 scripts/build_library.py --import
   path/to/goodreads_library_export.csv` rewrites the JSON and rebuilds. The
   export stays out of the repo. Reviews and private notes are never copied:
-  the JSON holds title, author, shelf, rating, pages, dates and the
-  Goodreads id, nothing else.
+  the JSON holds title, author, shelf, ISBN, pages, dates and the
+  Goodreads id, nothing else. Ratings are not imported and not shown, at
+  Elliot's call.
 - **Libby loans:** `python3 scripts/build_library.py --libby
   path/to/libbytimeline-all-loans.csv` rewrites the `loans` in the JSON
-  (title, author, last borrow date, whether the loan is still running) and
-  rebuilds. Cover addresses and library names are not copied. A loan is a
+  (title, author, last borrow date, the cover's address, whether the loan
+  is still running) and rebuilds. Library names are not copied. A loan is a
   book read, at Elliot's word, and a running loan is a book being read. A
   loan of a book Goodreads already holds adds only its date, and moves a
-  to-read to read. A Libby book has no rating, no page count and no link,
+  to-read to read. A Libby book has no page count and no link,
   and sits in the year it was last borrowed; its row says "borrowed".
-- **What is data and what is scenery.** A spine's colour is the rating, its
+- **Covers:** `python3 scripts/library_covers.py`, run by hand after an
+  import and before a rebuild. It is the one script that needs the network
+  and Pillow. It takes a Libby book's cover from its loan and asks Open
+  Library for the rest, and writes two sprite sheets into `assets/library/`
+  (`spines.jpg` drawn on the spines, `covers.jpg` for the card) and
+  `data/library_covers.json`. Downloads sit in `.cache/`, not committed. A
+  book with no cover found gets a plain colour from the palette, so every
+  book is coloured.
+- **What is data and what is scenery.** A spine wears its book's cover, its
   thickness the page count, its place the date read (newest first, top
   shelf, left to right). The desk holds what is being read, the cart the
   newest of what is on hold. A spine's height, the lamp and the rug stand
   for nothing, and the page says so.
 - **Only Elliot's shelves go in.** No sample books, ever. Without
   `data/library.json` the script refuses to write a page.
-- The room's colours are the flyer's. Never hand-edit `library/index.html`.
+- The room and its plain spines are the flyer's colours. Never hand-edit `library/index.html`.
 - The nav links to it, after Portfolio. The link lives in the shell
   (`404.html`) and in every hand-made page.
 

@@ -7,7 +7,7 @@
    "title": "What We Can Know",
    "author": "Ian McEwan",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9780593804728",
    "pages": 303,
    "read": "",
    "added": "2026-07-26",
@@ -18,7 +18,7 @@
    "title": "Warriorborn (The Cinder Spires #1.5)",
    "author": "Jim Butcher",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9781039452435",
    "pages": 145,
    "read": "",
    "added": "2026-07-26",
@@ -29,7 +29,7 @@
    "title": "The Ministry of Time",
    "author": "Kaliane Bradley",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9781668045145",
    "pages": 339,
    "read": "",
    "added": "2026-07-26",
@@ -40,7 +40,7 @@
    "title": "Abundance",
    "author": "Ezra Klein",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9781668023488",
    "pages": 304,
    "read": "",
    "added": "2026-07-26",
@@ -51,7 +51,7 @@
    "title": "Mark Twain",
    "author": "Ron Chernow",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9780525561729",
    "pages": 1200,
    "read": "",
    "added": "2026-07-26",
@@ -62,7 +62,7 @@
    "title": "Alexander Hamilton by Ron Chernow (2004-04-26)",
    "author": "Ron Chernow",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "",
    "pages": 0,
    "read": "",
    "added": "2026-07-26",
@@ -73,7 +73,7 @@
    "title": "What I Talk About When I Talk About Running",
    "author": "Haruki Murakami",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "",
    "pages": 188,
    "read": "",
    "added": "2019-07-28",
@@ -84,7 +84,7 @@
    "title": "Nothing to See Here",
    "author": "Kevin Wilson",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9780062913487",
    "pages": 288,
    "read": "",
    "added": "2026-07-26",
@@ -95,7 +95,7 @@
    "title": "The Book of Doors",
    "author": "Gareth Brown",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9781787637245",
    "pages": 418,
    "read": "",
    "added": "2026-07-26",
@@ -106,7 +106,7 @@
    "title": "Where the Axe Is Buried",
    "author": "Ray Nayler",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9780374615369",
    "pages": 327,
    "read": "",
    "added": "2026-07-26",
@@ -117,7 +117,7 @@
    "title": "The Olympian Affair (The Cinder Spires, #2)",
    "author": "Jim Butcher",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9780451466822",
    "pages": 624,
    "read": "",
    "added": "2026-07-26",
@@ -128,7 +128,7 @@
    "title": "Playground",
    "author": "Richard Powers",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9781324086031",
    "pages": 381,
    "read": "",
    "added": "2026-07-26",
@@ -139,7 +139,7 @@
    "title": "The Time of Our Singing",
    "author": "Richard Powers",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9780099453833",
    "pages": 631,
    "read": "",
    "added": "2026-07-26",
@@ -150,7 +150,7 @@
    "title": "Generosity: An Enhancement",
    "author": "Richard Powers",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9780374161149",
    "pages": 296,
    "read": "",
    "added": "2026-07-26",
@@ -161,7 +161,7 @@
    "title": "Orfeo",
    "author": "Richard Powers",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9780393349849",
    "pages": 400,
    "read": "",
    "added": "2026-07-26",
@@ -172,7 +172,7 @@
    "title": "The Overstory",
    "author": "Richard Powers",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9780393356687",
    "pages": 502,
    "read": "",
    "added": "2026-07-26",
@@ -183,7 +183,7 @@
    "title": "The Gold Bug Variations",
    "author": "Richard Powers",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9780060975005",
    "pages": 640,
    "read": "",
    "added": "2026-07-26",
@@ -194,7 +194,7 @@
    "title": "Bewilderment",
    "author": "Richard Powers",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9780393881141",
    "pages": 278,
    "read": "",
    "added": "2026-07-26",
@@ -205,7 +205,7 @@
    "title": "Permutation City",
    "author": "Greg Egan",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9780061054815",
    "pages": 341,
    "read": "",
    "added": "2026-07-26",
@@ -216,7 +216,7 @@
    "title": "Termination Shock",
    "author": "Neal Stephenson",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9780063028050",
    "pages": 708,
    "read": "",
    "added": "2026-07-26",
@@ -227,7 +227,7 @@
    "title": "Zodiac",
    "author": "Neal Stephenson",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9780553573862",
    "pages": 308,
    "read": "",
    "added": "2026-07-26",
@@ -238,7 +238,7 @@
    "title": "Anathem",
    "author": "Neal Stephenson",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9780061474095",
    "pages": 937,
    "read": "",
    "added": "2026-07-26",
@@ -249,7 +249,7 @@
    "title": "For and Against Method: Including Lakatos's Lectures on Scientific Method and the Lakatos-Feyerabend Correspondence",
    "author": "Imre Lakatos",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "",
    "pages": 459,
    "read": "",
    "added": "2025-11-20",
@@ -260,7 +260,7 @@
    "title": "The Drug Hunters: The Improbable Quest to Discover New Medicines",
    "author": "Donald R. Kirsch",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9781628727180",
    "pages": 328,
    "read": "",
    "added": "2025-10-15",
@@ -271,7 +271,7 @@
    "title": "Aquinas's Shorter Summa: Saint Thomas's Own Concise Version of His Summa Theologica",
    "author": "Thomas Aquinas",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9781928832430",
    "pages": 432,
    "read": "",
    "added": "2025-10-15",
@@ -282,7 +282,7 @@
    "title": "Eli Hurvitz and the creation of Teva Pharmaceuticals: An Israeli Biography",
    "author": "Yossi Goldstein",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "",
    "pages": 403,
    "read": "",
    "added": "2025-09-28",
@@ -293,7 +293,7 @@
    "title": "Americana: A 400-Year History of American Capitalism",
    "author": "Bhu Srinivasan",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9780399563799",
    "pages": 576,
    "read": "",
    "added": "2025-09-28",
@@ -304,7 +304,7 @@
    "title": "The Mushroom at the End of the World: On the Possibility of Life in Capitalist Ruins",
    "author": "Anna Lowenhaupt Tsing",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9780691162751",
    "pages": 331,
    "read": "",
    "added": "2025-09-28",
@@ -315,7 +315,7 @@
    "title": "Ball Lightning",
    "author": "Liu Cixin",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9780765394071",
    "pages": 384,
    "read": "",
    "added": "2025-09-28",
@@ -326,7 +326,7 @@
    "title": "Healing Back Pain: The Mind-Body Connection",
    "author": "John E. Sarno",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9780446392303",
    "pages": 193,
    "read": "",
    "added": "2025-09-28",
@@ -337,7 +337,7 @@
    "title": "Rise of the Necrofauna: The Science, Ethics, and Risks of De-Extinction (David Suzuki Institute)",
    "author": "Britt Wray",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9781771641647",
    "pages": 288,
    "read": "",
    "added": "2025-09-28",
@@ -348,7 +348,7 @@
    "title": "Zero History (Blue Ant, #3)",
    "author": "William Gibson",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9780399156823",
    "pages": 404,
    "read": "",
    "added": "2025-09-28",
@@ -359,7 +359,7 @@
    "title": "VC: An American History",
    "author": "Tom Nicholas",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9780674988002",
    "pages": 400,
    "read": "",
    "added": "2025-09-28",
@@ -370,7 +370,7 @@
    "title": "The Remains of the Day",
    "author": "Kazuo Ishiguro",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "",
    "pages": 258,
    "read": "",
    "added": "2025-09-28",
@@ -381,7 +381,7 @@
    "title": "Replacing Aging",
    "author": "Jean M. Hebert",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "",
    "pages": 154,
    "read": "",
    "added": "2025-09-28",
@@ -392,7 +392,7 @@
    "title": "Seveneves",
    "author": "Neal Stephenson",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "",
    "pages": 872,
    "read": "",
    "added": "2025-09-28",
@@ -403,7 +403,7 @@
    "title": "The Rage of Dragons (The Burning, #1)",
    "author": "Evan Winter",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9780316489768",
    "pages": 535,
    "read": "",
    "added": "2025-08-09",
@@ -414,7 +414,7 @@
    "title": "The Way of Integrity: Finding the Path to Your True Self",
    "author": "Martha N. Beck",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9781984881489",
    "pages": 327,
    "read": "",
    "added": "2025-08-06",
@@ -425,7 +425,7 @@
    "title": "Starfish (Rifters, #1)",
    "author": "Peter Watts",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9780812575859",
    "pages": 384,
    "read": "",
    "added": "2025-08-06",
@@ -436,7 +436,7 @@
    "title": "Never Let Me Go",
    "author": "Kazuo Ishiguro",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9781400078776",
    "pages": 288,
    "read": "",
    "added": "2025-08-06",
@@ -447,7 +447,7 @@
    "title": "The Fountainhead",
    "author": "Ayn Rand",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "",
    "pages": 704,
    "read": "",
    "added": "2025-08-06",
@@ -458,7 +458,7 @@
    "title": "The Emperor of Scent: A True Story of Perfume and Obsession",
    "author": "Chandler Burr",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 352,
    "read": "2024-12-27",
    "added": "2023-07-14",
@@ -469,7 +469,7 @@
    "title": "Venomous Lumpsucker",
    "author": "Ned Beauman",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 337,
    "read": "2024-06-22",
    "added": "2024-05-12",
@@ -480,7 +480,7 @@
    "title": "Arcadia",
    "author": "Tom Stoppard",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "9780802189189",
    "pages": 115,
    "read": "2024-04-12",
    "added": "2024-04-12",
@@ -491,7 +491,7 @@
    "title": "DON'T DIE: Dialogues",
    "author": "Bryan Zero Johnson",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "9781940556154",
    "pages": 247,
    "read": "",
    "added": "2024-01-19",
@@ -502,7 +502,7 @@
    "title": "Arnold: The Education of a Bodybuilder",
    "author": "Arnold Schwarzenegger",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "9781451697117",
    "pages": 339,
    "read": "2023-11-21",
    "added": "2023-08-28",
@@ -513,7 +513,7 @@
    "title": "Saga, Volume 10",
    "author": "Brian K. Vaughan",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 170,
    "read": "2023-10-23",
    "added": "2023-10-23",
@@ -524,7 +524,7 @@
    "title": "Saga, Book Three",
    "author": "Brian K. Vaughan",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "9781534314856",
    "pages": 457,
    "read": "2023-10-23",
    "added": "2023-10-23",
@@ -535,7 +535,7 @@
    "title": "Saga, Volume 7",
    "author": "Brian K. Vaughan",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 170,
    "read": "2023-10-23",
    "added": "2023-10-13",
@@ -546,7 +546,7 @@
    "title": "Saga, Volume 6",
    "author": "Brian K. Vaughan",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 152,
    "read": "2023-10-23",
    "added": "2023-10-23",
@@ -557,7 +557,7 @@
    "title": "Saga, Volume 5",
    "author": "Brian K. Vaughan",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 172,
    "read": "2023-10-20",
    "added": "2023-10-17",
@@ -568,7 +568,7 @@
    "title": "Saga, Book One",
    "author": "Brian K. Vaughan",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "",
    "pages": 522,
    "read": "",
    "added": "2023-10-17",
@@ -579,7 +579,7 @@
    "title": "East of West, Vol. 9",
    "author": "Jonathan Hickman",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "1534314784",
    "pages": 122,
    "read": "2023-08-30",
    "added": "2023-08-30",
@@ -590,7 +590,7 @@
    "title": "East of West, Vol. 10",
    "author": "Jonathan Hickman",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "9781534318304",
    "pages": 119,
    "read": "",
    "added": "2023-08-28",
@@ -601,7 +601,7 @@
    "title": "East of West, Vol. 7",
    "author": "Jonathan Hickman",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "",
    "pages": 134,
    "read": "",
    "added": "2023-08-28",
@@ -612,7 +612,7 @@
    "title": "Antarctica",
    "author": "Kim Stanley Robinson",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "",
    "pages": 674,
    "read": "",
    "added": "2023-08-28",
@@ -623,7 +623,7 @@
    "title": "East of West, Vol. 4: Who Wants War?",
    "author": "Jonathan Hickman",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 146,
    "read": "2023-08-28",
    "added": "2023-08-28",
@@ -634,7 +634,7 @@
    "title": "East of West, Vol. 3: There Is No Us",
    "author": "Jonathan Hickman",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 131,
    "read": "2023-08-20",
    "added": "2023-08-16",
@@ -645,7 +645,7 @@
    "title": "East of West, Vol. 2: We Are All One",
    "author": "Jonathan Hickman",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 133,
    "read": "2023-08-09",
    "added": "2023-08-09",
@@ -656,7 +656,7 @@
    "title": "H.P. Lovecraft's At the Mountains of Madness, Volume 1",
    "author": "Gou Tanabe",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "9781506710242",
    "pages": 302,
    "read": "",
    "added": "2023-07-14",
@@ -667,7 +667,7 @@
    "title": "East of West Vol. 1: The Promise",
    "author": "Jonathan Hickman",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "1607068702",
    "pages": 154,
    "read": "2023-07-14",
    "added": "2023-07-14",
@@ -678,7 +678,7 @@
    "title": "Tokyo Ghost, Vol. 1: Atomic Garden",
    "author": "Rick Remender",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 131,
    "read": "2023-07-14",
    "added": "2023-07-14",
@@ -689,7 +689,7 @@
    "title": "The Castoffs Vol. 1: Mage Against the Machine",
    "author": "M.K. Reed",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "9781549300486",
    "pages": 131,
    "read": "2023-07-14",
    "added": "2023-07-14",
@@ -700,7 +700,7 @@
    "title": "Black Star: A Graphic Novel",
    "author": "Eric Anthony Glover",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "9781683357780",
    "pages": 176,
    "read": "2023-07-14",
    "added": "2023-07-14",
@@ -711,7 +711,7 @@
    "title": "Joy in Plain Sight: Stories and Essays Celebrating Wonder in the Ordinary",
    "author": "Katya Davydova",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "9798885047388",
    "pages": 208,
    "read": "",
    "added": "2023-07-11",
@@ -722,7 +722,7 @@
    "title": "Plainwater: Essays and Poetry",
    "author": "Anne Carson",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9780375708428",
    "pages": 260,
    "read": "",
    "added": "2023-07-06",
@@ -733,7 +733,7 @@
    "title": "Dark Matter Volume 1: Rebirth",
    "author": "Joseph Mallozzi",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "9781621155560",
    "pages": 104,
    "read": "2023-06-22",
    "added": "2023-06-21",
@@ -744,7 +744,7 @@
    "title": "The Color of Magic (Discworld, #1)",
    "author": "Terry Pratchett",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "",
    "pages": 293,
    "read": "",
    "added": "2023-05-16",
@@ -755,7 +755,7 @@
    "title": "Starclimber (Matt Cruse, #3)",
    "author": "Kenneth Oppel",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "9780061975141",
    "pages": 404,
    "read": "2023-05-16",
    "added": "2023-05-14",
@@ -766,7 +766,7 @@
    "title": "The Light Fantastic (Discworld, #2; Rincewind, #2)",
    "author": "Terry Pratchett",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "",
    "pages": 293,
    "read": "",
    "added": "2023-05-07",
@@ -777,7 +777,7 @@
    "title": "Upgrade",
    "author": "Blake Crouch",
    "shelf": "read",
-   "rating": 4,
+   "isbn": "9780593157534",
    "pages": 352,
    "read": "",
    "added": "2023-03-12",
@@ -788,7 +788,7 @@
    "title": "An Absolutely Remarkable Thing (The Carls, #1)",
    "author": "Hank Green",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "9781524743451",
    "pages": 343,
    "read": "",
    "added": "2023-03-07",
@@ -799,7 +799,7 @@
    "title": "Polysecure: Attachment, Trauma and Consensual Nonmonogamy",
    "author": "Jessica Fern",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "9781944934996",
    "pages": 290,
    "read": "",
    "added": "2023-02-04",
@@ -810,7 +810,7 @@
    "title": "Zen in the Art of Archery",
    "author": "Eugen Herrigel",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "",
    "pages": 55,
    "read": "",
    "added": "2022-11-27",
@@ -821,7 +821,7 @@
    "title": "Ducks: Two Years in the Oil Sands",
    "author": "Kate Beaton",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "9781770466531",
    "pages": 425,
    "read": "2022-11-24",
    "added": "2022-11-24",
@@ -832,7 +832,7 @@
    "title": "Snuff",
    "author": "Chuck Palahniuk",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9780385526920",
    "pages": 210,
    "read": "2022-07-24",
    "added": "2021-08-04",
@@ -843,7 +843,7 @@
    "title": "Tell-All",
    "author": "Chuck Palahniuk",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "",
    "pages": 164,
    "read": "2022-07-24",
    "added": "2021-08-03",
@@ -854,7 +854,7 @@
    "title": "I've Been Accepted: Definitive Guide to Outsmarting the Graduate School Admissions Process",
    "author": "Ari Goldberg",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "",
    "pages": 82,
    "read": "",
    "added": "2022-07-24",
@@ -865,7 +865,7 @@
    "title": "Ballistic #5 (of 5)",
    "author": "Adam Egypt Mortimer",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 28,
    "read": "2022-07-22",
    "added": "2022-07-22",
@@ -876,7 +876,7 @@
    "title": "Ballistic #4 (of 5)",
    "author": "Adam Egypt Mortimer",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "",
    "pages": 30,
    "read": "2022-07-22",
    "added": "2022-07-22",
@@ -887,7 +887,7 @@
    "title": "Ballistic #3 (of 5)",
    "author": "Adam Egypt Mortimer",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 28,
    "read": "2022-07-22",
    "added": "2022-07-22",
@@ -898,7 +898,7 @@
    "title": "Ballistic #2 (of 5)",
    "author": "Adam Egypt Mortimer",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 27,
    "read": "2022-07-22",
    "added": "2022-07-22",
@@ -909,7 +909,7 @@
    "title": "Ballistic #1 (of 5)",
    "author": "Adam Egypt Mortimer",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 26,
    "read": "2022-07-22",
    "added": "2022-07-22",
@@ -920,7 +920,7 @@
    "title": "The Ministry for the Future",
    "author": "Kim Stanley Robinson",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 577,
    "read": "2022-01-16",
    "added": "2022-01-16",
@@ -931,7 +931,7 @@
    "title": "Hillbilly Justice on the School Bus",
    "author": "Sarah Blossom Ware",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 108,
    "read": "2021-11-28",
    "added": "2021-11-28",
@@ -942,7 +942,7 @@
    "title": "Haunted",
    "author": "Chuck Palahniuk",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "9780385515832",
    "pages": 405,
    "read": "",
    "added": "2021-08-23",
@@ -953,7 +953,7 @@
    "title": "Children of Ruin (Children of Time, #2)",
    "author": "Adrian Tchaikovsky",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "9780316452540",
    "pages": 576,
    "read": "",
    "added": "2021-08-09",
@@ -964,7 +964,7 @@
    "title": "Consider This: Moments in My Writing Life After Which Everything Was Different",
    "author": "Chuck Palahniuk",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "9781538717967",
    "pages": 288,
    "read": "",
    "added": "2021-08-04",
@@ -975,7 +975,7 @@
    "title": "Make Something Up: Stories You Can't Unread",
    "author": "Chuck Palahniuk",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "9780385538060",
    "pages": 319,
    "read": "",
    "added": "2021-07-22",
@@ -986,7 +986,7 @@
    "title": "Beautiful You",
    "author": "Chuck Palahniuk",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9780385538046",
    "pages": 242,
    "read": "2021-07-16",
    "added": "2021-07-13",
@@ -997,7 +997,7 @@
    "title": "Space Is Open for Business: The Industry That Can Transform Humanity",
    "author": "Robert C. Jacobson",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "9781734205121",
    "pages": 564,
    "read": "",
    "added": "2021-06-09",
@@ -1008,7 +1008,7 @@
    "title": "Project Hail Mary",
    "author": "Andy Weir",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 549,
    "read": "2021-05-31",
    "added": "2021-05-31",
@@ -1019,7 +1019,7 @@
    "title": "Neri Oxman: Material Ecology",
    "author": "Neri Oxman",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9781633451056",
    "pages": 181,
    "read": "",
    "added": "2021-02-15",
@@ -1030,7 +1030,7 @@
    "title": "Randomize",
    "author": "Andy Weir",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "9781542044257",
    "pages": 28,
    "read": "",
    "added": "2021-01-19",
@@ -1041,7 +1041,7 @@
    "title": "Toms River: A Story of Science and Salvation",
    "author": "Dan Fagin",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9780553806533",
    "pages": 560,
    "read": "",
    "added": "2020-11-18",
@@ -1052,7 +1052,7 @@
    "title": "Slime: How Algae Created Us, Plague Us, and Just Might Save Us",
    "author": "Ruth Kassinger",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "9780544433151",
    "pages": 304,
    "read": "",
    "added": "2020-10-18",
@@ -1063,7 +1063,7 @@
    "title": "Getting Things Done: The Art of Stress-Free Productivity",
    "author": "David Allen",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "9780698161863",
    "pages": 352,
    "read": "2020-06-20",
    "added": "2020-04-22",
@@ -1074,7 +1074,7 @@
    "title": "A Conspiracy of Kings (The Queen's Thief, #4)",
    "author": "Megan Whalen Turner",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 371,
    "read": "2020-06-20",
    "added": "2020-06-14",
@@ -1085,7 +1085,7 @@
    "title": "Invisible Planets: Collected Fiction",
    "author": "Hannu Rajaniemi",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "",
    "pages": 251,
    "read": "",
    "added": "2020-06-13",
@@ -1096,7 +1096,7 @@
    "title": "Rationality: From AI to Zombies",
    "author": "Eliezer Yudkowsky",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "9781939311160",
    "pages": 2101,
    "read": "",
    "added": "2020-03-03",
@@ -1107,7 +1107,7 @@
    "title": "Founding Startup Societies: A Step by Step Guide",
    "author": "Mark Frazier",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "",
    "pages": 601,
    "read": "",
    "added": "2020-03-02",
@@ -1118,7 +1118,7 @@
    "title": "How We are Hungry",
    "author": "Dave Eggers",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "9780307426307",
    "pages": 224,
    "read": "2020-03-02",
    "added": "2019-10-29",
@@ -1129,7 +1129,7 @@
    "title": "Exhalation",
    "author": "Ted Chiang",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 368,
    "read": "2019-09-20",
    "added": "2019-09-13",
@@ -1140,7 +1140,7 @@
    "title": "Airborn (Matt Cruse, #1)",
    "author": "Kenneth Oppel",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "",
    "pages": 378,
    "read": "2020-01-12",
    "added": "2020-01-11",
@@ -1151,7 +1151,7 @@
    "title": "Stories",
    "author": "Neil Gaiman",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "",
    "pages": 450,
    "read": "",
    "added": "2019-12-23",
@@ -1162,7 +1162,7 @@
    "title": "Your Next Government?: From the Nation State to Stateless Nations",
    "author": "Tom W Bell",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9781108548793",
    "pages": 0,
    "read": "",
    "added": "2019-07-28",
@@ -1173,7 +1173,7 @@
    "title": "Delta-v (Delta-v, #1)",
    "author": "Daniel Suarez",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9781524742416",
    "pages": 437,
    "read": "",
    "added": "2019-07-28",
@@ -1184,7 +1184,7 @@
    "title": "Why I Write",
    "author": "George Orwell",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9780143036357",
    "pages": 120,
    "read": "",
    "added": "2019-07-28",
@@ -1195,7 +1195,7 @@
    "title": "A Book of Five Rings: The Classic Guide to Strategy",
    "author": "Miyamoto Musashi",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9780517415283",
    "pages": 192,
    "read": "",
    "added": "2019-07-28",
@@ -1206,7 +1206,7 @@
    "title": "Stein on Writing",
    "author": "Sol Stein",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9780312254216",
    "pages": 320,
    "read": "",
    "added": "2019-07-28",
@@ -1217,7 +1217,7 @@
    "title": "The Elements of Style",
    "author": "William Strunk Jr.",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "",
    "pages": 105,
    "read": "",
    "added": "2019-07-28",
@@ -1228,7 +1228,7 @@
    "title": "Zen in the Art of Writing: Releasing the Creative Genius Within You",
    "author": "Ray Bradbury",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9780553296341",
    "pages": 158,
    "read": "",
    "added": "2019-07-28",
@@ -1239,7 +1239,7 @@
    "title": "Titan: The Life of John D. Rockefeller, Sr.",
    "author": "Ron Chernow",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "",
    "pages": 834,
    "read": "2019-07-11",
    "added": "2019-06-21",
@@ -1250,7 +1250,7 @@
    "title": "Consider Phlebas (Culture, #1)",
    "author": "Iain M. Banks",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "",
    "pages": 545,
    "read": "",
    "added": "2019-06-06",
@@ -1261,7 +1261,7 @@
    "title": "Children of Time (Children of Time, #1)",
    "author": "Adrian Tchaikovsky",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "0316452491",
    "pages": 609,
    "read": "2019-06-06",
    "added": "2019-06-03",
@@ -1272,7 +1272,7 @@
    "title": "The Causal Angel (Jean le Flambeur #3)",
    "author": "Hannu Rajaniemi",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "9781429956109",
    "pages": 301,
    "read": "2019-06-03",
    "added": "2019-05-27",
@@ -1283,7 +1283,7 @@
    "title": "The Fractal Prince (Jean le Flambeur, #2)",
    "author": "Hannu Rajaniemi",
    "shelf": "read",
-   "rating": 0,
+   "isbn": "",
    "pages": 320,
    "read": "2019-05-27",
    "added": "2019-05-10",
@@ -1294,7 +1294,7 @@
    "title": "The Quantum Thief (Jean le Flambeur, #1)",
    "author": "Hannu Rajaniemi",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 337,
    "read": "2019-05-10",
    "added": "2019-05-10",
@@ -1305,7 +1305,7 @@
    "title": "Ideas for Colonies that Float over Venus: Habitats Filled with Earth Air Float In Venus' dense atmosphere Like Helium Balloons",
    "author": "Robert Walker",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 75,
    "read": "2019-04-23",
    "added": "2019-04-23",
@@ -1316,7 +1316,7 @@
    "title": "Why We Sleep: Unlocking the Power of Sleep and Dreams",
    "author": "Matthew Walker",
    "shelf": "currently-reading",
-   "rating": 0,
+   "isbn": "9781501144332",
    "pages": 360,
    "read": "",
    "added": "2018-12-17",
@@ -1327,7 +1327,7 @@
    "title": "Tuf Voyaging",
    "author": "George R.R. Martin",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9781592220052",
    "pages": 448,
    "read": "",
    "added": "2018-08-21",
@@ -1338,7 +1338,7 @@
    "title": "Limbo",
    "author": "Bernard Wolfe",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9780441100033",
    "pages": 413,
    "read": "",
    "added": "2018-08-20",
@@ -1349,7 +1349,7 @@
    "title": "Infinity Welcomes Careful Drivers (Red Dwarf, #1)",
    "author": "Grant Naylor",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9780451452016",
    "pages": 298,
    "read": "",
    "added": "2018-08-20",
@@ -1360,7 +1360,7 @@
    "title": "A Scanner Darkly",
    "author": "Philip K. Dick",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9780575076815",
    "pages": 217,
    "read": "",
    "added": "2018-08-20",
@@ -1371,7 +1371,7 @@
    "title": "Unleashing the Ideavirus: Stop Marketing AT People! Turn Your Ideas into Epidemics by Helping Your Customers Do the Marketing thing for You.",
    "author": "Seth Godin",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9780786887170",
    "pages": 234,
    "read": "",
    "added": "2018-08-20",
@@ -1382,7 +1382,7 @@
    "title": "Free: The Future of a Radical Price",
    "author": "Chris Anderson",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9781401322908",
    "pages": 288,
    "read": "",
    "added": "2018-08-20",
@@ -1393,7 +1393,7 @@
    "title": "Dune (Dune, #1)",
    "author": "Frank Herbert",
    "shelf": "read",
-   "rating": 4,
+   "isbn": "9780340839935",
    "pages": 604,
    "read": "",
    "added": "2018-08-20",
@@ -1404,7 +1404,7 @@
    "title": "Freakonomics: A Rogue Economist Explores the Hidden Side of Everything",
    "author": "Steven D. Levitt",
    "shelf": "read",
-   "rating": 4,
+   "isbn": "9780061234002",
    "pages": 268,
    "read": "",
    "added": "2018-08-20",
@@ -1415,7 +1415,7 @@
    "title": "Foundation (Foundation, #1)",
    "author": "Isaac Asimov",
    "shelf": "read",
-   "rating": 4,
+   "isbn": "9780553803716",
    "pages": 244,
    "read": "",
    "added": "2018-08-20",
@@ -1426,7 +1426,7 @@
    "title": "The Startup Owner's Manual: The Step-By-Step Guide for Building a Great Company",
    "author": "Steve Blank",
    "shelf": "read",
-   "rating": 3,
+   "isbn": "9780984999309",
    "pages": 608,
    "read": "",
    "added": "2018-08-20",
@@ -1437,7 +1437,7 @@
    "title": "The Tipping Point: How Little Things Can Make a Big Difference",
    "author": "Malcolm Gladwell",
    "shelf": "read",
-   "rating": 4,
+   "isbn": "",
    "pages": 301,
    "read": "",
    "added": "2018-08-20",
@@ -1448,7 +1448,7 @@
    "title": "The Lean Startup",
    "author": "Eric Ries",
    "shelf": "read",
-   "rating": 4,
+   "isbn": "9780307887894",
    "pages": 299,
    "read": "",
    "added": "2018-08-20",
@@ -1459,7 +1459,7 @@
    "title": "Make Room! Make Room!",
    "author": "Harry Harrison",
    "shelf": "read",
-   "rating": 3,
+   "isbn": "",
    "pages": 240,
    "read": "",
    "added": "2018-08-20",
@@ -1470,7 +1470,7 @@
    "title": "Prelude to Foundation (Foundation, #6)",
    "author": "Isaac Asimov",
    "shelf": "read",
-   "rating": 4,
+   "isbn": "",
    "pages": 460,
    "read": "",
    "added": "2018-08-20",
@@ -1481,7 +1481,7 @@
    "title": "Ender’s Game (Ender's Saga, #1)",
    "author": "Orson Scott Card",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "9780812550702",
    "pages": 324,
    "read": "",
    "added": "2018-08-20",
@@ -1492,7 +1492,7 @@
    "title": "Me Talk Pretty One Day",
    "author": "David Sedaris",
    "shelf": "to-read",
-   "rating": 0,
+   "isbn": "9780349113913",
    "pages": 272,
    "read": "",
    "added": "2018-08-20",
@@ -1503,7 +1503,7 @@
    "title": "The Hitchhiker’s Guide to the Galaxy (The Hitchhiker's Guide to the Galaxy, #1)",
    "author": "Douglas Adams",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 193,
    "read": "",
    "added": "2018-08-20",
@@ -1514,7 +1514,7 @@
    "title": "Steve Jobs",
    "author": "Walter Isaacson",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "9781451648539",
    "pages": 630,
    "read": "",
    "added": "2018-08-20",
@@ -1525,7 +1525,7 @@
    "title": "Artemis",
    "author": "Andy Weir",
    "shelf": "read",
-   "rating": 5,
+   "isbn": "",
    "pages": 335,
    "read": "",
    "added": "2018-08-20",
@@ -1537,1777 +1537,2073 @@
    "title": "The Reckoners Series",
    "author": "Brandon Sanderson",
    "borrowed": "2026-12-24",
-   "current": true
+   "current": true,
+   "cover": "https://img3.od-cdn.com/ImageType-400/0111-1/E16/2C5/DA/{E162C5DA-E3E3-41A7-8C9F-E1C2150AE216}Img400.jpg"
   },
   {
    "title": "Dead Astronauts",
    "author": "Jeff VanderMeer",
    "borrowed": "2026-12-14",
-   "current": true
+   "current": true,
+   "cover": "https://img3.od-cdn.com/ImageType-400/0887-1/{9DC76E5C-E6C1-4AFE-8663-3FE6A4EFE0F2}IMG400.JPG"
   },
   {
    "title": "The Death of the Banker",
    "author": "Ron Chernow",
    "borrowed": "2026-12-12",
-   "current": true
+   "current": true,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1294-1/F7B/3D1/89/{F7B3D189-5C51-499E-920F-9153D3FCD645}Img400.jpg"
   },
   {
    "title": "Playground",
    "author": "Richard Powers",
    "borrowed": "2026-12-12",
-   "current": true
+   "current": true,
+   "cover": "https://img3.od-cdn.com/ImageType-400/7552-1/{8A0F78AF-417C-403B-9EE7-825336EB1063}IMG400.JPG"
   },
   {
    "title": "Grant",
    "author": "Ron Chernow",
    "borrowed": "2026-12-12",
-   "current": true
+   "current": true,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1191-1/E02/C18/ED/{E02C18ED-7921-4596-BBFC-AFD9C5DCB70D}Img400.jpg"
   },
   {
    "title": "Bewilderment",
    "author": "Richard Powers",
    "borrowed": "2026-12-12",
-   "current": true
+   "current": true,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1191-1/876/5C1/2A/{8765C12A-8C47-426A-814B-9DBBA20FE52E}Img400.jpg"
   },
   {
    "title": "Steelheart",
    "author": "Brandon Sanderson",
    "borrowed": "2026-12-11",
-   "current": true
+   "current": true,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0111-1/{F15213DA-E8B0-4EEF-BAD9-E3798AAD602F}IMG400.JPG"
   },
   {
    "title": "Songs of the Dead",
    "author": "Brandon Sanderson",
    "borrowed": "2026-12-11",
-   "current": true
+   "current": true,
+   "cover": "https://img3.od-cdn.com/ImageType-400/5054-1/{DE271AE3-4D28-47DD-AD0C-85842ACF2658}IMG400.JPG"
   },
   {
    "title": "The Order of Things",
    "author": "Michel Foucault",
    "borrowed": "2026-11-02",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/2343-1/{EBBEA975-B25E-42D0-BCCF-AF044D2D4CCE}IMG400.JPG"
   },
   {
    "title": "Madness and Civilization",
    "author": "Michel Foucault",
    "borrowed": "2026-11-02",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1219-1/A53/62B/97/{A5362B97-9A24-4048-A06B-D6D490C8BDEE}Img400.jpg"
   },
   {
    "title": "Zodiac",
    "author": "Neal Stephenson",
    "borrowed": "2026-10-27",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1493-1/573/828/95/{57382895-90D4-4B57-B044-E4BAA1BA2B97}Img400.jpg"
   },
   {
    "title": "The Time of Our Singing",
    "author": "Richard Powers",
    "borrowed": "2026-10-27",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1694-1/{C74FA7EA-29F3-49FA-A302-5ABF54B3F1D7}IMG400.JPG"
   },
   {
    "title": "The Gold Bug Variations",
    "author": "Richard Powers",
    "borrowed": "2026-10-27",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1694-1/149/B6D/23/{149B6D23-90DC-4DD5-91EA-4CC48AB96D7F}Img400.jpg"
   },
   {
    "title": "Termination Shock",
    "author": "Neal Stephenson",
    "borrowed": "2026-10-27",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0293-1/2FF/8E4/B4/{2FF8E4B4-F787-4D4C-A846-25A076F07F39}Img400.jpg"
   },
   {
    "title": "Stranger in a Strange Land",
    "author": "Robert A. Heinlein",
    "borrowed": "2026-10-27",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0887-1/C53/07A/80/{C5307A80-DF38-46B5-A5B5-AAE556473F79}Img400.jpg"
   },
   {
    "title": "Polostan",
    "author": "Neal Stephenson",
    "borrowed": "2026-10-27",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0293-1/{0F045C38-9E96-4801-AEB7-1C6A283A6304}IMG400.JPG"
   },
   {
    "title": "Permutation City",
    "author": "Greg Egan",
    "borrowed": "2026-10-27",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/4051-1/92E/3BC/F4/{92E3BCF4-2F86-47EC-A676-80C774F6D86D}Img400.jpg"
   },
   {
    "title": "Orfeo",
    "author": "Richard Powers",
    "borrowed": "2026-10-27",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1694-1/081/CFE/86/{081CFE86-1F29-48FF-84B6-99BC11A13733}Img400.jpg"
   },
   {
    "title": "Anathem",
    "author": "Neal Stephenson",
    "borrowed": "2026-10-27",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1493-1/10E/A57/E8/{10EA57E8-75E8-4222-A625-23494967C7B4}Img400.jpg"
   },
   {
    "title": "Rosewater",
    "author": "Tade Thompson",
    "borrowed": "2026-10-06",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/4575-1/2EE/3C7/79/{2EE3C779-8EF7-416A-88D3-61FE17CCFE9A}Img400.jpg"
   },
   {
    "title": "Alexander Hamilton",
    "author": "Ron Chernow",
    "borrowed": "2026-09-20",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1191-1/380/820/E6/{380820E6-069B-4E32-AF66-C9D6F7B14253}Img400.jpg"
   },
   {
    "title": "The Archaeology of Knowledge",
    "author": "Michel Foucault",
    "borrowed": "2026-08-07",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/2343-1/{5E9CECAF-3670-4CE9-B137-25AAFEDB4C10}IMG400.JPG"
   },
   {
    "title": "Never Let Me Go",
    "author": "Kazuo Ishiguro",
    "borrowed": "2026-08-06",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1191-1/4CF/3E5/9D/{4CF3E59D-3AA7-4DE0-8A4F-493BF6B79F54}Img400.jpg"
   },
   {
    "title": "Mark Twain",
    "author": "Ron Chernow",
    "borrowed": "2026-08-06",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1191-1/{A0727E9C-7DB7-49C3-8BE2-268D7209D4E5}IMG400.JPG"
   },
   {
    "title": "Season of the Witch",
    "author": "David Talbot",
    "borrowed": "2026-07-22",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/0439-1/{6767942D-17F5-4724-8C92-EE4C55ABE7D8}IMG400.JPG"
   },
   {
    "title": "Generosity",
    "author": "Richard Powers",
    "borrowed": "2026-07-21",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1493-1/{D8412FCD-7D60-4C38-AB20-925B4D671500}IMG400.JPG"
   },
   {
    "title": "Nexus",
    "author": "Ramez Naam",
    "borrowed": "2026-07-06",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0111-1/CF6/5DE/17/{CF65DE17-0A6E-414D-B04E-A3F4C34835F3}Img400.jpg"
   },
   {
    "title": "The Olympian Affair",
    "author": "Jim Butcher",
    "borrowed": "2026-07-04",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1191-1/{E4018EC9-545B-4FF9-A71A-E0854F2D1577}IMG400.JPG"
   },
   {
    "title": "The Ministry of Time",
    "author": "Kaliane Bradley",
    "borrowed": "2026-07-02",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/5054-1/{63AC1700-6E1F-4004-B27C-A1F870A309A8}IMG400.JPG"
   },
   {
    "title": "Wild Ducks Flying Backward",
    "author": "Tom Robbins",
    "borrowed": "2026-06-19",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1191-1/78F/A53/F6/{78FA53F6-75E0-45E7-8768-0BDFFFFE8DC1}Img400.jpg"
   },
   {
    "title": "The Overstory",
    "author": "Richard Powers",
    "borrowed": "2026-06-13",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1694-1/{D82BD5E1-796F-4D07-BE36-584AF99DE7FA}IMG400.JPG"
   },
   {
    "title": "Where the Axe Is Buried",
    "author": "Ray Nayler",
    "borrowed": "2026-06-09",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/{BC5BE781-8916-4C34-89C0-45B7CFE90047}IMG400.JPG"
   },
   {
    "title": "Extinction",
    "author": "Douglas Preston",
    "borrowed": "2026-05-13",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1493-1/{1C5D539D-709D-41D7-88B7-950149F393A2}IMG400.JPG"
   },
   {
    "title": "What I Talk About When I Talk About Running",
    "author": "Haruki Murakami",
    "borrowed": "2026-04-19",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/0887-1/2D7/99F/D2/{2D799FD2-C7CA-4F4C-ABF6-A86DD8B6E703}Img400.jpg"
   },
   {
    "title": "The Book of Doors",
    "author": "Gareth Brown",
    "borrowed": "2026-04-19",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/0293-1/{AA1D62CD-4066-46E8-AFC9-D32CEF4B5642}IMG400.JPG"
   },
   {
    "title": "Nothing to See Here",
    "author": "Kevin Wilson",
    "borrowed": "2026-04-19",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0293-1/A12/B47/A0/{A12B47A0-8221-4ECF-8079-F2DD6F6DEE61}Img400.jpg"
   },
   {
    "title": "Half Asleep in Frog Pajamas",
    "author": "Tom Robbins",
    "borrowed": "2026-04-19",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1314-1/214/923/E2/{214923E2-CA0C-4990-B899-EB943628872A}Img400.jpg"
   },
   {
    "title": "Fierce Invalids Home from Hot Climates",
    "author": "Tom Robbins",
    "borrowed": "2026-04-19",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1191-1/{1853E415-A4C2-4254-A1A0-BE36CFE93078}IMG400.JPG"
   },
   {
    "title": "Abundance",
    "author": "Ezra Klein, Derek Thompson",
    "borrowed": "2026-04-19",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/5054-1/{631BB847-6A45-4B02-A0E3-2CB1CD3928C2}IMG400.JPG"
   },
   {
    "title": "A Confederacy of Dunces",
    "author": "John Kennedy Toole",
    "borrowed": "2026-04-19",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0887-1/{92C61B70-434E-4413-BE7D-6463FEDC79BE}IMG400.JPG"
   },
   {
    "title": "Warriorborn",
    "author": "Jim Butcher",
    "borrowed": "2026-04-18",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/16561-1/{5DBE67BA-7C76-466E-A10D-1D6BD58079D8}IMG400.JPG"
   },
   {
    "title": "The Aeronaut's Windlass",
    "author": "Jim Butcher",
    "borrowed": "2026-04-09",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1191-1/{D76FDE40-95D2-4C87-AD88-E030188BEF12}IMG400.JPG"
   },
   {
    "title": "What We Can Know",
    "author": "Ian McEwan",
    "borrowed": "2026-04-02",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1694-1/{5D0FD676-49A1-4C1C-9D82-E18165BB5271}IMG400.JPG"
   },
   {
    "title": "Alien Clay",
    "author": "Adrian Tchaikovsky",
    "borrowed": "2026-02-23",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/4575-1/{F044134D-50B5-444B-BA35-25FDA7ACA197}IMG400.JPG"
   },
   {
    "title": "The Wild Shore",
    "author": "Kim Stanley Robinson",
    "borrowed": "2026-02-17",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0887-1/2BB/22F/F8/{2BB22FF8-0A89-40E3-8484-7A8DCF4EF13A}Img400.jpg"
   },
   {
    "title": "Record of a Spaceborn Few",
    "author": "Becky Chambers",
    "borrowed": "2025-12-25",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0293-1/283/82D/C3/{28382DC3-CD65-4908-A014-1802E8A3F2CC}Img400.jpg"
   },
   {
    "title": "Villa Incognito",
    "author": "Tom Robbins",
    "borrowed": "2025-12-15",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1191-1/3D5/B9F/18/{3D5B9F18-8508-4480-9DA8-A63C93D66A63}Img400.jpg"
   },
   {
    "title": "Shards of Earth",
    "author": "Adrian Tchaikovsky",
    "borrowed": "2025-12-15",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/4575-1/{B2DDD738-9D36-429D-8E56-AE56901EDAD9}IMG400.JPG"
   },
   {
    "title": "For and Against Method",
    "author": "Imre Lakatos, Paul Feyerabend",
    "borrowed": "2025-12-15",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1406-1/7EC/28C/F8/{7EC28CF8-ACFB-431B-8732-AA6F2BD2E59D}Img400.jpg"
   },
   {
    "title": "A Closed and Common Orbit",
    "author": "Becky Chambers",
    "borrowed": "2025-12-15",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0293-1/EFA/420/28/{EFA42028-ECF8-4D84-BCD2-A29A3DA51F8F}Img400.jpg"
   },
   {
    "title": "Tibetan Peach Pie",
    "author": "Tom Robbins",
    "borrowed": "2025-12-08",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0293-1/1B5/895/70/{1B589570-0A01-4B84-82AF-E1736EEC3582}Img400.jpg"
   },
   {
    "title": "The Truth and Other Stories",
    "author": "Stanislaw Lem",
    "borrowed": "2025-12-08",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1694-1/{2518D1CE-00EC-4854-A041-50845ED90595}IMG400.JPG"
   },
   {
    "title": "Catch-22",
    "author": "Joseph Heller",
    "borrowed": "2025-10-27",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/0293-1/C26/50B/7E/{C2650B7E-C8A8-4887-819E-D8ECB00F61BB}Img400.jpg"
   },
   {
    "title": "Ringworld",
    "author": "Larry Niven",
    "borrowed": "2025-10-16",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0887-1/{A97F7C05-2F2F-4882-8709-6216D37FAEC6}IMG400.JPG"
   },
   {
    "title": "The Wings Upon Her Back",
    "author": "Samantha Mills",
    "borrowed": "2025-10-14",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/7552-1/{E9CD0987-0A2E-4E89-A5DB-73DEEBACD4A7}IMG400.JPG"
   },
   {
    "title": "Redemption",
    "author": "Brandon Sanderson",
    "borrowed": "2025-10-14",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1694-1/{3B1E6814-70A0-4FAD-891A-E42449CD6686}IMG400.JPG"
   },
   {
    "title": "Isles of the Emberdark",
    "author": "Brandon Sanderson",
    "borrowed": "2025-10-06",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/7552-1/{753DAB90-935B-4BA6-A0E1-669D33C96526}IMG400.JPG"
   },
   {
    "title": "Jitterbug Perfume",
    "author": "Tom Robbins",
    "borrowed": "2025-10-04",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0111-1/3E6/AD9/71/{3E6AD971-5E37-46CB-9098-9268DE2D93D6}Img400.jpg"
   },
   {
    "title": "Awakening",
    "author": "Brandon Sanderson",
    "borrowed": "2025-10-02",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1694-1/{BE9321D8-091A-4C57-8222-661E2C1CCF47}IMG400.JPG"
   },
   {
    "title": "A Memory Called Empire",
    "author": "Arkady Martine",
    "borrowed": "2025-10-02",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/{B3C52070-13C3-4F3C-82C7-AB2929BCC943}IMG400.JPG"
   },
   {
    "title": "A Psalm for the Wild-Built",
    "author": "Becky Chambers",
    "borrowed": "2025-09-28",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1493-1/{269E3881-617A-4239-B6D1-86F7692DD94B}IMG400.JPG"
   },
   {
    "title": "The Emperor's Soul",
    "author": "Brandon Sanderson",
    "borrowed": "2025-09-24",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1694-1/{8587E1C9-A332-4BCD-B847-8B2FF35DBC0E}IMG400.JPG"
   },
   {
    "title": "The Expert System's Brother",
    "author": "Adrian Tchaikovsky",
    "borrowed": "2025-09-04",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1219-1/480/B44/04/{480B4404-A5D2-4734-80E4-C7396123757C}Img400.jpg"
   },
   {
    "title": "Red Moon",
    "author": "Kim Stanley Robinson",
    "borrowed": "2025-09-04",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/0887-1/3E7/1FA/76/{3E71FA76-B80C-4389-BBCD-9D97E201295B}Img400.jpg"
   },
   {
    "title": "Legion",
    "author": "Brandon Sanderson",
    "borrowed": "2025-09-04",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1493-1/0C1/FEE/5A/{0C1FEE5A-B5CF-4EF6-9929-8DB0CB8D8941}Img400.jpg"
   },
   {
    "title": "Dune Messiah",
    "author": "Frank Herbert",
    "borrowed": "2025-09-04",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1493-1/{A0B8DCE6-E708-42F0-BC2A-358E7A1A324E}IMG400.JPG"
   },
   {
    "title": "Domesticating Dragons",
    "author": "Dan Koboldt",
    "borrowed": "2025-09-04",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1219-1/2FD/9FF/30/{2FD9FF30-A1D6-4593-AF88-A5B53F997469}Img400.jpg"
   },
   {
    "title": "Children of Dune",
    "author": "Frank Herbert",
    "borrowed": "2025-09-04",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1493-1/E13/247/88/{E1324788-0F51-4FEA-9249-43DE50FED7D1}Img400.jpg"
   },
   {
    "title": "Warbreaker",
    "author": "Brandon Sanderson",
    "borrowed": "2025-08-30",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1694-1/{A3A20BCF-5C1B-4A4E-89D5-BA6682059B58}IMG400.JPG"
   },
   {
    "title": "The Genesis Machine",
    "author": "Amy Webb, Andrew Hessel",
    "borrowed": "2025-08-04",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/4575-1/{79A1560D-533B-4FF0-BD01-45AE3F16B4C3}IMG400.JPG"
   },
   {
    "title": "Lessons in Chemistry",
    "author": "Bonnie Garmus",
    "borrowed": "2025-08-04",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0211-1/{4EC48AD8-B475-456A-978C-0C5BEE71AA90}IMG400.JPG"
   },
   {
    "title": "The Omnivore's Dilemma",
    "author": "Michael Pollan",
    "borrowed": "2025-07-29",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1191-1/9B6/DA3/54/{9B6DA354-C5E2-4990-8B25-43305661C9F5}Img400.jpg"
   },
   {
    "title": "This Is Your Mind on Plants",
    "author": "Michael Pollan",
    "borrowed": "2025-07-24",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1191-1/DB6/822/21/{DB682221-7817-4CAE-9D62-E851A5BE241C}Img400.jpg"
   },
   {
    "title": "The Singularity Is Near",
    "author": "Ray Kurzweil",
    "borrowed": "2025-07-24",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1191-1/267/82F/FF/{26782FFF-A32A-441D-AAFF-016D380C7374}Img400.jpg"
   },
   {
    "title": "In Defense of Food",
    "author": "Michael Pollan",
    "borrowed": "2025-07-24",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1191-1/BE3/341/5B/{BE33415B-AD64-4D46-9DA7-D8EF07499793}Img400.jpg"
   },
   {
    "title": "Arcanum Unbounded",
    "author": "Brandon Sanderson",
    "borrowed": "2025-07-01",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1493-1/F91/DCB/E4/{F91DCBE4-0D68-4DF9-B95D-C4AF7992FA50}Img400.jpg"
   },
   {
    "title": "Wind and Truth",
    "author": "Brandon Sanderson",
    "borrowed": "2025-06-21",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1493-1/{EF5D847D-DF3F-4EF0-BD45-8756B1691AAB}IMG400.JPG"
   },
   {
    "title": "Rhythm of War",
    "author": "Brandon Sanderson",
    "borrowed": "2025-06-12",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/{63BAB07F-28D2-4ED4-A068-F071203A2A05}IMG400.JPG"
   },
   {
    "title": "The Lost Metal",
    "author": "Brandon Sanderson",
    "borrowed": "2025-06-09",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1493-1/{3476E992-0124-4981-9E83-33EF5F555690}IMG400.JPG"
   },
   {
    "title": "Dawnshard",
    "author": "Brandon Sanderson",
    "borrowed": "2025-06-03",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1694-1/{187204B3-9565-4D50-B799-FF211647AD0D}IMG400.JPG"
   },
   {
    "title": "The Bands of Mourning",
    "author": "Brandon Sanderson",
    "borrowed": "2025-06-02",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1493-1/BC8/730/D5/{BC8730D5-886D-4611-A957-A30D667D08A0}Img400.jpg"
   },
   {
    "title": "Shadows of Self",
    "author": "Brandon Sanderson",
    "borrowed": "2025-05-22",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1493-1/A75/6C2/FC/{A756C2FC-60FF-4C72-A6B1-C377EF3D15FD}Img400.jpg"
   },
   {
    "title": "Oathbringer",
    "author": "Brandon Sanderson",
    "borrowed": "2025-05-22",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1493-1/DA5/95B/D6/{DA595BD6-5A24-4685-A76D-7CF779803D39}Img400.jpg"
   },
   {
    "title": "Edgedancer",
    "author": "Brandon Sanderson",
    "borrowed": "2025-05-20",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1694-1/{AA4C5B6F-0872-472A-9389-3F6B97438EBE}IMG400.JPG"
   },
   {
    "title": "Yumi and the Nightmare Painter",
    "author": "Brandon Sanderson",
    "borrowed": "2025-05-13",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/10433-1/{71115660-EE03-4B02-9A4D-662165D1557C}IMG400.JPG"
   },
   {
    "title": "Words of Radiance",
    "author": "Brandon Sanderson",
    "borrowed": "2025-05-07",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/{69C771CA-6528-4EDB-9DB1-E93FA61DC4B7}IMG400.JPG"
   },
   {
    "title": "The Alloy of Law",
    "author": "Brandon Sanderson",
    "borrowed": "2025-05-07",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/{B7D57BA4-C9D7-48B4-A0FF-5D1422FA5488}IMG400.JPG"
   },
   {
    "title": "The Hero of Ages",
    "author": "Brandon Sanderson",
    "borrowed": "2025-04-16",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1493-1/{722EE967-2053-43A8-8222-B311B238146E}IMG400.JPG"
   },
   {
    "title": "The Hope of Elantris",
    "author": "Brandon Sanderson",
    "borrowed": "2025-04-13",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/10433-1/{C90A66F1-D2FC-4F86-8A3E-CFD39E8F62DF}IMG400.JPG"
   },
   {
    "title": "The Sunlit Man",
    "author": "Brandon Sanderson",
    "borrowed": "2025-04-12",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/7552-1/{1661DDA3-20C7-491D-B947-EF3D6AC32689}IMG400.JPG"
   },
   {
    "title": "The Frugal Wizard's Handbook for Surviving Medieval England",
    "author": "Brandon Sanderson",
    "borrowed": "2025-04-12",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/7552-1/{703EA83E-33E0-40DE-BD3D-8E815E431263}IMG400.JPG"
   },
   {
    "title": "Again, Dangerous Visions",
    "author": "Harlan Ellison",
    "borrowed": "2025-04-11",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0887-1/{5D5D9702-D654-4A03-A111-A4788818406A}IMG400.JPG"
   },
   {
    "title": "The Well of Ascension",
    "author": "Brandon Sanderson",
    "borrowed": "2025-04-09",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/{17814E24-F3B4-4C4C-92AB-EBFF50E987CD}IMG400.JPG"
   },
   {
    "title": "Service Model",
    "author": "Adrian Tchaikovsky",
    "borrowed": "2025-03-29",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/{09C67833-3EFD-4CA6-A682-F1FEB53FCA9A}IMG400.JPG"
   },
   {
    "title": "The Botany of Desire",
    "author": "Michael Pollan",
    "borrowed": "2025-03-18",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1191-1/{39DCE4CC-BE0A-4E91-A257-EC06EB3DBD85}IMG400.JPG"
   },
   {
    "title": "No Baggage",
    "author": "Clara Bensen",
    "borrowed": "2025-03-18",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/0887-1/E9A/4D4/3F/{E9A4D43F-0FCE-4D43-AD58-D8A1AAA87FD5}Img400.jpg"
   },
   {
    "title": "Elantris",
    "author": "Brandon Sanderson",
    "borrowed": "2025-03-18",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1694-1/{16B7DAD6-C1DF-476C-94D2-0A64F3EFFA67}IMG400.JPG"
   },
   {
    "title": "The Dharma Bums",
    "author": "Jack Kerouac",
    "borrowed": "2025-03-15",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1191-1/043/6EE/A4/{0436EEA4-7215-4930-8E23-B01271C507FF}Img400.jpg"
   },
   {
    "title": "Scientist",
    "author": "Richard Rhodes",
    "borrowed": "2025-03-15",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1191-1/102/694/1E/{1026941E-3A52-40BF-91C6-630416BD5CCF}Img400.jpg"
   },
   {
    "title": "Failure Is Not an Option",
    "author": "Gene Kranz",
    "borrowed": "2025-03-15",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1219-1/4E5/B4F/D2/{4E5B4FD2-1C19-401C-8A51-2D3CEEDEF495}Img400.jpg"
   },
   {
    "title": "A Scanner Darkly",
    "author": "Philip K. Dick",
    "borrowed": "2025-03-15",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1191-1/CDD/81A/22/{CDD81A22-21E5-4169-BB1B-EC488D119181}Img400.jpg"
   },
   {
    "title": "The Mountain in the Sea",
    "author": "Ray Nayler",
    "borrowed": "2025-02-22",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/{9CFF280A-EBD3-42B0-968C-9FADF12BA273}IMG400.JPG"
   },
   {
    "title": "The Way of Kings",
    "author": "Brandon Sanderson",
    "borrowed": "2025-02-21",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1493-1/8FB/4B3/07/{8FB4B307-BD64-40DE-A011-86E1866F0D82}Img400.jpg"
   },
   {
    "title": "Kafka on the Shore",
    "author": "Haruki Murakami",
    "borrowed": "2025-02-19",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1191-1/{28723B0E-EF01-4320-9505-7978497A43F5}IMG400.JPG"
   },
   {
    "title": "The Final Empire",
    "author": "Brandon Sanderson",
    "borrowed": "2025-02-03",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/BD0/00B/D9/{BD000BD9-3A9C-402C-A31A-D01A74C5F16A}Img400.jpg"
   },
   {
    "title": "Woolly",
    "author": "Ben Mezrich",
    "borrowed": "2025-01-10",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/5054-1/D23/A07/64/{D23A0764-E5BE-4EBE-9E53-B78F0E498056}Img400.jpg"
   },
   {
    "title": "Things Fall Together",
    "author": "Skylar Tibbits",
    "borrowed": "2025-01-10",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1980-1/{CD99E525-A044-4088-AEF2-FC5A6AA0ED4A}IMG400.JPG"
   },
   {
    "title": "The Design of Everyday Things",
    "author": "Donald A. Norman",
    "borrowed": "2025-01-10",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1219-1/{7021B798-AF83-443A-B36D-728A0CAE0876}IMG400.JPG"
   },
   {
    "title": "Life at the Speed of Light",
    "author": "J. Craig Venter",
    "borrowed": "2025-01-10",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1219-1/26D/795/2C/{26D7952C-36E2-42C3-AC36-C6B98BE4F13A}Img400.jpg"
   },
   {
    "title": "How to Change Your Mind",
    "author": "Michael Pollan",
    "borrowed": "2025-01-10",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1191-1/7A9/79E/33/{7A979E33-C72A-4F7F-9A28-2D64BFB7EBD5}Img400.jpg"
   },
   {
    "title": "Houston, We Have a Narrative",
    "author": "Randy Olson",
    "borrowed": "2025-01-10",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1219-1/55F/A90/B9/{55FA90B9-0DA1-4B16-BE4D-817B682BC03D}Img400.jpg"
   },
   {
    "title": "God of Sperm",
    "author": "Joe Donnelly",
    "borrowed": "2025-01-10",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1294-1/{B580FD47-ED02-4547-A16D-F146F9AA44A9}IMG400.JPG"
   },
   {
    "title": "Ego Is the Enemy",
    "author": "Ryan Holiday",
    "borrowed": "2025-01-10",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/6645-1/{DF52922F-E5D9-42A4-A93C-3D60A73D0711}IMG400.JPG"
   },
   {
    "title": "A Life Decoded",
    "author": "J. Craig Venter",
    "borrowed": "2025-01-10",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1219-1/420/0DF/4F/{4200DF4F-FE9A-49E1-B016-75CE77078BB3}Img400.jpg"
   },
   {
    "title": "A Wizard of Earthsea",
    "author": "Ursula K. Le Guin",
    "borrowed": "2025-01-07",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1694-1/764/1BF/C5/{7641BFC5-5204-4255-9B38-D9BBEB0E8045}Img400.jpg"
   },
   {
    "title": "Big Sur",
    "author": "Jack Kerouac",
    "borrowed": "2025-01-06",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1191-1/594/1C1/30/{5941C130-6548-4A96-B4D9-630760D6AB8A}Img400.jpg"
   },
   {
    "title": "Tress of the Emerald Sea",
    "author": "Brandon Sanderson",
    "borrowed": "2024-12-26",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/7552-1/{B8B6E419-A29E-4059-8B0F-0DA5CC2AEDCB}IMG400.JPG"
   },
   {
    "title": "The Original",
    "author": "Brandon Sanderson, Mary Robinette Kowal",
    "borrowed": "2024-12-26",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1694-1/{13FC0987-F601-4D93-8CC3-EB225614D97D}IMG400.JPG"
   },
   {
    "title": "Firewalkers",
    "author": "Adrian Tchaikovsky",
    "borrowed": "2024-12-21",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/0290-1/9FE/835/C3/{9FE835C3-D520-4726-A283-BB6089E754C9}Img400.jpg"
   },
   {
    "title": "The Dark Dark",
    "author": "Samantha Hunt",
    "borrowed": "2024-12-20",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/2343-1/{73B53563-924E-4FAD-AB57-643BB29B1EA4}IMG400.JPG"
   },
   {
    "title": "Mars",
    "author": "Ben Bova",
    "borrowed": "2024-12-20",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0887-1/{6E249B92-D779-414C-96A6-D89D0F495A89}IMG400.JPG"
   },
   {
    "title": "Love, Kurt",
    "author": "Kurt Vonnegut",
    "borrowed": "2024-12-20",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1191-1/B96/E3E/C5/{B96E3EC5-256B-4F07-8B83-483702B937E0}Img400.jpg"
   },
   {
    "title": "Genentech",
    "author": "Sally Smith Hughes",
    "borrowed": "2024-12-20",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1219-1/066/0C6/23/{0660C623-F0D7-4E10-BCDC-3AC154F0C9E2}Img400.jpg"
   },
   {
    "title": "Empire Builders",
    "author": "Ben Bova",
    "borrowed": "2024-12-20",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0887-1/BC6/81F/42/{BC681F42-7BE9-4A4B-9445-B3F5A661F443}Img400.jpg"
   },
   {
    "title": "Aurora",
    "author": "Kim Stanley Robinson",
    "borrowed": "2024-12-20",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/4575-1/{D979041F-43B5-4296-B457-0AB3AC527F47}IMG400.JPG"
   },
   {
    "title": "Babel-17",
    "author": "Samuel R. Delany",
    "borrowed": "2024-12-06",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/0887-1/0A1/420/23/{0A142023-3A97-40B7-8ED7-7BEF83A1E35B}Img400.jpg"
   },
   {
    "title": "The Best of Bova, Volume 1",
    "author": "Ben Bova",
    "borrowed": "2024-11-27",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0887-1/{2628DA47-9BB3-4330-BE84-9172B3C850D2}IMG400.JPG"
   },
   {
    "title": "The Emperor of Scent",
    "author": "Chandler Burr",
    "borrowed": "2024-11-23",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0111-1/2AD/BA0/A5/{2ADBA0A5-5B46-4DB1-A2FD-A9E6E7C72C31}Img400.jpg"
   },
   {
    "title": "Peacekeepers",
    "author": "Ben Bova",
    "borrowed": "2024-11-17",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1314-1/B73/82D/92/{B7382D92-14B8-4B42-BD59-0A92BB4E3C3E}Img400.jpg"
   },
   {
    "title": "Uranus",
    "author": "Ben Bova",
    "borrowed": "2024-11-12",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/2390-1/861/FB1/06/{861FB106-9B49-4713-85CD-BB4C37E7BC19}Img400.jpg"
   },
   {
    "title": "Privateers",
    "author": "Ben Bova",
    "borrowed": "2024-10-23",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0887-1/6A2/8CC/75/{6A28CC75-C39C-4F26-B580-1BE9423E212F}Img400.jpg"
   },
   {
    "title": "Everywhere an Oink Oink",
    "author": "David Mamet",
    "borrowed": "2024-10-04",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/5054-1/{6F35203B-BA5D-48BD-B3C6-DFF0138C42F8}IMG400.JPG"
   },
   {
    "title": "The Paper Menagerie and Other Stories",
    "author": "Ken Liu",
    "borrowed": "2024-09-18",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/5054-1/458/570/2C/{4585702C-99FE-4DFC-BEDF-05F55BEC577A}Img400.jpg"
   },
   {
    "title": "The Very Best of the Best",
    "author": "Gardner Dozois",
    "borrowed": "2024-09-15",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/E67/906/5A/{E679065A-FE62-44C3-B1D3-4792C4710B3F}Img400.jpg"
   },
   {
    "title": "What It Means When a Man Falls from the Sky",
    "author": "Lesley Nneka Arimah",
    "borrowed": "2024-09-11",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1191-1/489/A21/CA/{489A21CA-1FEE-403F-B7D0-C2607D162D88}Img400.jpg"
   },
   {
    "title": "Stories of Your Life and Others",
    "author": "Ted Chiang",
    "borrowed": "2024-09-05",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1219-1/E56/348/54/{E5634854-4A0C-4971-95FB-9C38A1A8C2DE}Img400.jpg"
   },
   {
    "title": "Exhalation",
    "author": "Ted Chiang",
    "borrowed": "2024-09-05",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1191-1/BBA/798/4E/{BBA7984E-7A18-4ADF-A1D5-FA1BE72BD5AA}Img400.jpg"
   },
   {
    "title": "Walkaway",
    "author": "Cory Doctorow",
    "borrowed": "2024-08-12",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0887-1/{26D82E38-06FE-41F5-8D01-75536B0C39BD}IMG400.JPG"
   },
   {
    "title": "Bird by Bird",
    "author": "Anne Lamott",
    "borrowed": "2024-07-28",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1694-1/E73/5C5/C2/{E735C5C2-74E6-4056-BE2E-35663063A33C}Img400.jpg"
   },
   {
    "title": "Madness Is Better Than Defeat",
    "author": "Ned Beauman",
    "borrowed": "2024-07-24",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1191-1/758/AB5/56/{758AB556-7348-48A4-B71E-B8E90F60FD0A}Img400.jpg"
   },
   {
    "title": "The Silent War",
    "author": "Ben Bova",
    "borrowed": "2024-07-22",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/11F/005/FC/{11F005FC-1283-48C8-B363-78172DA9B073}Img400.jpg"
   },
   {
    "title": "The Rock Rats",
    "author": "Ben Bova",
    "borrowed": "2024-07-22",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1493-1/B78/40B/DC/{B7840BDC-42BB-4136-98EC-7E77CE48B153}Img400.jpg"
   },
   {
    "title": "The Aftermath",
    "author": "Ben Bova",
    "borrowed": "2024-07-22",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1493-1/{4EFBE31F-8AAF-4081-AC19-B99EA64DB045}IMG400.JPG"
   },
   {
    "title": "The Power Broker",
    "author": "Robert A. Caro",
    "borrowed": "2024-07-21",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1191-1/9DF/62E/4B/{9DF62E4B-8175-44F9-9178-143F7500327E}Img400.jpg"
   },
   {
    "title": "The Precipice",
    "author": "Ben Bova",
    "borrowed": "2024-07-20",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1493-1/19A/423/0F/{19A4230F-97DD-4224-B897-E24CA4298780}Img400.jpg"
   },
   {
    "title": "The Midnight Library",
    "author": "Matt Haig",
    "borrowed": "2024-07-20",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1191-1/FC6/CA6/E6/{FC6CA6E6-1746-497A-9CA2-5A752E0D85FE}Img400.jpg"
   },
   {
    "title": "Escape Pod",
    "author": "S.B. Divya, Mur Lafferty",
    "borrowed": "2024-07-20",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0111-1/20A/906/49/{20A90649-26A4-4A30-A97C-B97691DA16EF}Img400.jpg"
   },
   {
    "title": "The Power of Habit",
    "author": "Charles Duhigg",
    "borrowed": "2024-07-06",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1191-1/{29B07BB9-7B99-435B-84DE-66D3260BA445}IMG400.JPG"
   },
   {
    "title": "Dare to Lead",
    "author": "Brené Brown",
    "borrowed": "2024-07-06",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1191-1/426/268/11/{42626811-1908-4B8D-8A28-B6F1F18402F7}Img400.jpg"
   },
   {
    "title": "All Hands on Deck",
    "author": "Will Sofrin",
    "borrowed": "2024-07-06",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1694-1/{A967195C-31F5-4EE2-85F1-73F69D2A7088}IMG400.JPG"
   },
   {
    "title": "The Graveyard Book",
    "author": "Neil Gaiman",
    "borrowed": "2024-07-05",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0293-1/8EA/0B7/EF/{8EA0B7EF-4837-4ACF-AB69-E0C946DB5AC6}Img400.jpg"
   },
   {
    "title": "Leviathan Wakes",
    "author": "James S. A. Corey",
    "borrowed": "2024-06-06",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0017-1/9A5/FA7/FC/{9A5FA7FC-778B-44A7-B7DC-03E732B8F5E3}Img400.jpg"
   },
   {
    "title": "To Sleep in a Sea of Stars",
    "author": "Christopher Paolini",
    "borrowed": "2024-06-02",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1493-1/{728FE462-DD2F-468A-820E-D65F1C906BB3}IMG400.JPG"
   },
   {
    "title": "Summerland",
    "author": "Hannu Rajaniemi",
    "borrowed": "2024-06-02",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1493-1/B2A/E78/C6/{B2AE78C6-CEE5-4B16-AA62-980F56C76F59}Img400.jpg"
   },
   {
    "title": "Radicalized",
    "author": "Cory Doctorow",
    "borrowed": "2024-06-02",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/383/26A/5B/{38326A5B-3C2A-40ED-8563-C36E146E4A6E}Img400.jpg"
   },
   {
    "title": "Cage of Souls",
    "author": "Adrian Tchaikovsky",
    "borrowed": "2024-06-02",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/7723-1/86D/B96/C5/{86DB96C5-D3D5-4F04-A571-B1446A19CA3B}Img400.jpg"
   },
   {
    "title": "Bear Head",
    "author": "Adrian Tchaikovsky",
    "borrowed": "2024-06-02",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/7723-1/7B0/580/1D/{7B05801D-295E-49FB-9A30-861C48862DE0}Img400.jpg"
   },
   {
    "title": "American Prometheus",
    "author": "Kai Bird, Martin J. Sherwin",
    "borrowed": "2024-05-27",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/0887-1/{868F8857-784B-4A59-A5F6-A375DC3472BE}IMG400.JPG"
   },
   {
    "title": "Tomorrow, and Tomorrow, and Tomorrow",
    "author": "Gabrielle Zevin",
    "borrowed": "2024-05-22",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1191-1/{A38E1A4D-0B91-4832-8892-0C4E517C6926}IMG400.JPG"
   },
   {
    "title": "The Wicked + The Divine, Book 3",
    "author": "Kieron Gillen",
    "borrowed": "2024-05-12",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/11618-1/{9D7FE0FE-4826-49DB-978F-FED07304D98F}IMG400.JPG"
   },
   {
    "title": "The Wicked + The Divine, Book 2",
    "author": "Kieron Gillen",
    "borrowed": "2024-05-12",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/7860-1/221/C79/22/{221C7922-04CC-4758-8094-BBF08FAB57BD}Img400.jpg"
   },
   {
    "title": "The Wicked + The Divine, Book 1",
    "author": "Kieron Gillen",
    "borrowed": "2024-05-12",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/7860-1/{4F58BA25-2409-4B47-BA2B-E31E56C7991A}IMG400.JPG"
   },
   {
    "title": "A Carnival of Snackery",
    "author": "David Sedaris",
    "borrowed": "2024-05-11",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0887-1/84A/7F7/BA/{84A7F7BA-9763-4C7D-8F19-173F0000F435}Img400.jpg"
   },
   {
    "title": "Dogs of War",
    "author": "Adrian Tchaikovsky",
    "borrowed": "2024-05-07",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/7723-1/{C4EE7120-FD01-4037-8E1E-049BF5F3D6F5}IMG400.JPG"
   },
   {
    "title": "The Inexplicables",
    "author": "Cherie Priest",
    "borrowed": "2024-05-05",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/10433-1/{6F39E37F-5E6E-41BA-A3C9-4D0BEFE86D7A}IMG400.JPG"
   },
   {
    "title": "Tanglefoot",
    "author": "Cherie Priest",
    "borrowed": "2024-05-05",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/10433-1/{22B1B2C2-C204-4613-BAAD-A528C703E979}IMG400.JPG"
   },
   {
    "title": "Fiddlehead",
    "author": "Cherie Priest",
    "borrowed": "2024-05-05",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/10433-1/{0D4B6A8C-4613-4BA3-8ADB-0758FF0A3250}IMG400.JPG"
   },
   {
    "title": "The 48 Laws of Power",
    "author": "Robert Greene",
    "borrowed": "2024-05-02",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1294-1/5A3/315/C1/{5A3315C1-F75F-4CD4-842B-F85031509E45}Img400.jpg"
   },
   {
    "title": "Venomous Lumpsucker",
    "author": "Ned Beauman",
    "borrowed": "2024-04-25",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0111-1/1FC/60B/E7/{1FC60BE7-E636-4E95-89A9-48B5404EC298}Img400.jpg"
   },
   {
    "title": "The Wicked + The Divine, Volume 1",
    "author": "Kieron Gillen",
    "borrowed": "2024-04-22",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/4479-1/015/65B/BD/{01565BBD-CF32-49EA-8F2B-92D7741171A8}Img400.jpg"
   },
   {
    "title": "Ganymede",
    "author": "Cherie Priest",
    "borrowed": "2024-04-21",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1493-1/1A5/F92/8D/{1A5F928D-160C-49DA-AEAC-5FC49EF414F1}Img400.jpg"
   },
   {
    "title": "Dreadnought",
    "author": "Cherie Priest",
    "borrowed": "2024-04-21",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1493-1/8A7/3B6/DF/{8A73B6DF-F73E-411B-8374-C16AECB09AB9}Img400.jpg"
   },
   {
    "title": "Boneshaker",
    "author": "Cherie Priest",
    "borrowed": "2024-04-21",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/984/B45/D3/{984B45D3-DE25-4C15-87C1-3919E60DC3E5}Img400.jpg"
   },
   {
    "title": "You Could Make This Place Beautiful",
    "author": "Maggie Smith",
    "borrowed": "2024-03-04",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/5054-1/{096EBCC9-6EF7-4E2B-8BC3-CDD4DC34C119}IMG400.JPG"
   },
   {
    "title": "Station Eleven",
    "author": "Emily St. John Mandel",
    "borrowed": "2024-03-04",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1191-1/{21B9BAD4-A9A6-4472-A6B3-85AD326718F4}IMG400.JPG"
   },
   {
    "title": "Breakfast of Champions",
    "author": "Kurt Vonnegut",
    "borrowed": "2024-02-07",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0293-1/986/8C3/F3/{9868C3F3-E3C8-4F32-9CCE-7B5E0D907E55}Img400.jpg"
   },
   {
    "title": "An American Sickness",
    "author": "Elisabeth Rosenthal",
    "borrowed": "2024-02-07",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1191-1/77B/581/BC/{77B581BC-4AF7-489A-8AB8-E8A12FEC016C}Img400.jpg"
   },
   {
    "title": "Light Bringer",
    "author": "Pierce Brown",
    "borrowed": "2024-02-03",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1694-1/{56D415D2-DF58-42C4-898E-158DD5CE49A2}IMG400.JPG"
   },
   {
    "title": "Dark Age",
    "author": "Pierce Brown",
    "borrowed": "2024-01-12",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1694-1/{61442772-42DA-4831-9B43-3C533741FB42}IMG400.JPG"
   },
   {
    "title": "The Ring of Solomon",
    "author": "Jonathan Stroud",
    "borrowed": "2024-01-11",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1191-1/AD1/E58/43/{AD1E5843-EFDD-4AF2-AA49-D7243B1F42F4}Img400.jpg"
   },
   {
    "title": "Someone Who Will Love You in All Your Damaged Glory",
    "author": "Raphael Bob-Waksberg",
    "borrowed": "2024-01-11",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1191-1/C69/793/6C/{C697936C-989C-406C-90CE-B28D075F593D}Img400.jpg"
   },
   {
    "title": "Ptolemy's Gate",
    "author": "Jonathan Stroud",
    "borrowed": "2024-01-11",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1191-1/1DD/CA1/74/{1DDCA174-3B44-4364-BFFB-265E992DE71C}Img400.jpg"
   },
   {
    "title": "Bad Science",
    "author": "Ben Goldacre",
    "borrowed": "2024-01-11",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1219-1/7EF/F98/0A/{7EFF980A-7427-400C-99CA-0EFDEC2EE6A5}Img400.jpg"
   },
   {
    "title": "The Golem's Eye",
    "author": "Jonathan Stroud",
    "borrowed": "2023-12-20",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1191-1/AE5/F22/1A/{AE5F221A-34D4-4D08-8C87-F3BA2D3F3937}Img400.jpg"
   },
   {
    "title": "The Storied Life of A. J. Fikry",
    "author": "Gabrielle Zevin",
    "borrowed": "2023-12-18",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1294-1/009/EA4/A1/{009EA4A1-B426-42CA-9104-4ACBD2391146}Img400.jpg"
   },
   {
    "title": "Morning Star",
    "author": "Pierce Brown",
    "borrowed": "2023-12-13",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1694-1/{392A6A03-E0AA-4F67-AE6C-06F6CB4A32C1}IMG400.JPG"
   },
   {
    "title": "Iron Gold",
    "author": "Pierce Brown",
    "borrowed": "2023-12-13",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1694-1/{8891610E-2FE6-4829-BA67-63102D0A8FBF}IMG400.JPG"
   },
   {
    "title": "Golden Son",
    "author": "Pierce Brown",
    "borrowed": "2023-12-13",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1694-1/{E2B864F8-D9B8-42D9-BD83-D0745C5E7BA4}IMG400.JPG"
   },
   {
    "title": "Red Rising",
    "author": "Pierce Brown",
    "borrowed": "2023-12-10",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/10433-1/{5D78B2CC-315D-4BAF-B771-E1242C058B2C}IMG400.JPG"
   },
   {
    "title": "The End of the World is Just the Beginning",
    "author": "Peter Zeihan",
    "borrowed": "2023-12-06",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0293-1/{7E005083-889D-4C96-9F4E-291B100C4F11}IMG400.JPG"
   },
   {
    "title": "Pride and Prejudice",
    "author": "Jane Austen",
    "borrowed": "2023-12-06",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/2389-1/6A6/00B/7A/{6A600B7A-AFDA-4F0F-A32C-5BE178267B0E}Img400.jpg"
   },
   {
    "title": "The Amulet of Samarkand",
    "author": "Jonathan Stroud",
    "borrowed": "2023-12-05",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1191-1/1B9/354/84/{1B935484-9025-4E4B-AF92-A5DD4A559792}Img400.jpg"
   },
   {
    "title": "Mr. Penumbra's 24-Hour Bookstore",
    "author": "Robin Sloan",
    "borrowed": "2023-12-05",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/FAF/182/E5/{FAF182E5-2F05-4729-B2CD-139D6BB0B19E}Img400.jpg"
   },
   {
    "title": "The Wise Man's Fear",
    "author": "Patrick Rothfuss",
    "borrowed": "2023-12-03",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0111-1/{5D051668-3356-4E36-89DD-07607451935B}IMG400.JPG"
   },
   {
    "title": "The Narrow Road Between Desires",
    "author": "Patrick Rothfuss",
    "borrowed": "2023-11-24",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1694-1/{B2468E6E-ED86-488B-967E-A208BD6EDFB5}IMG400.JPG"
   },
   {
    "title": "The Slow Regard of Silent Things",
    "author": "Patrick Rothfuss",
    "borrowed": "2023-11-21",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1191-1/{344B4E6E-B0E0-49ED-91D9-C1BB040CE37C}IMG400.JPG"
   },
   {
    "title": "Arnold",
    "author": "Arnold Schwarzenegger",
    "borrowed": "2023-11-07",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0439-1/{26980C73-E3CC-4ACE-B4CF-15DF90CE9F39}IMG400.JPG"
   },
   {
    "title": "The Magic Strings of Frankie Presto",
    "author": "Mitch Albom",
    "borrowed": "2023-11-06",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0293-1/173/E24/30/{173E2430-3011-4AB1-95B9-F7923AFB5E2D}Img400.jpg"
   },
   {
    "title": "The Left Hand of Darkness",
    "author": "Ursula le Guin",
    "borrowed": "2023-11-04",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0211-1/E2B/D02/98/{E2BD0298-9246-438B-8D7E-BC773035AFAE}Img400.jpg"
   },
   {
    "title": "State of Fear",
    "author": "Michael Crichton",
    "borrowed": "2023-11-04",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0293-1/{5E31C79C-C073-47B2-B9FE-D1AEA54238DA}IMG400.JPG"
   },
   {
    "title": "New York 2140",
    "author": "Kim Stanley Robinson",
    "borrowed": "2023-11-04",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/4575-1/{D388320F-E8BF-48A0-B0E7-A2FA62042C59}IMG400.JPG"
   },
   {
    "title": "Gideon the Ninth",
    "author": "Tamsyn Muir",
    "borrowed": "2023-11-04",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1694-1/{4456BD6C-F0C4-4C7B-80E9-6BD545931BE7}IMG400.JPG"
   },
   {
    "title": "Delta-v",
    "author": "Daniel Suarez",
    "borrowed": "2023-11-04",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1191-1/B21/92A/9F/{B2192A9F-CD13-4C9E-8557-EDA589838CB7}Img400.jpg"
   },
   {
    "title": "Children of Memory",
    "author": "Adrian Tchaikovsky",
    "borrowed": "2023-11-04",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/4575-1/{6A5CD337-9C7B-4B48-B118-9E5A7F84B70B}IMG400.JPG"
   },
   {
    "title": "Braiding Sweetgrass",
    "author": "Robin Wall Kimmerer",
    "borrowed": "2023-11-04",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1219-1/DAF/C2E/9C/{DAFC2E9C-D834-4673-8589-58615421F54D}Img400.jpg"
   },
   {
    "title": "The Subtle Art of Not Giving a F*ck",
    "author": "Mark Manson",
    "borrowed": "2023-10-19",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0293-1/BF5/143/7D/{BF51437D-BE51-4C7A-977B-E3DAEE0ED3A5}Img400.jpg"
   },
   {
    "title": "Saga, Volume 9",
    "author": "Brian K. Vaughan",
    "borrowed": "2023-10-14",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/7860-1/032/261/9B/{0322619B-522B-4D25-8397-4222CBEDE779}Img400.jpg"
   },
   {
    "title": "Saga, Volume 8",
    "author": "Brian K. Vaughan",
    "borrowed": "2023-10-14",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/7860-1/CA9/8A1/1A/{CA98A11A-E935-491B-8A70-26487EA3595B}Img400.jpg"
   },
   {
    "title": "Saga, Volume 7",
    "author": "Brian K. Vaughan",
    "borrowed": "2023-10-14",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/7860-1/F2A/82A/9C/{F2A82A9C-273F-4DD0-A78F-7ACAFB497729}Img400.jpg"
   },
   {
    "title": "Saga, Volume 6",
    "author": "Brian K. Vaughan",
    "borrowed": "2023-10-14",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/7860-1/6C7/B63/C2/{6C7B63C2-353D-45F5-9025-6B373C541E23}Img400.jpg"
   },
   {
    "title": "Saga, Volume 5",
    "author": "Brian K. Vaughan",
    "borrowed": "2023-10-14",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/4479-1/0A7/3BD/C8/{0A73BDC8-8DA6-4C7F-BF3E-32988EF37BDA}Img400.jpg"
   },
   {
    "title": "Saga, Volume 4",
    "author": "Brian K. Vaughan",
    "borrowed": "2023-10-14",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/11618-1/{C81A96E3-5C5B-4359-BC75-E602A5C2ECAA}IMG400.JPG"
   },
   {
    "title": "Saga, Volume 3",
    "author": "Brian K. Vaughan",
    "borrowed": "2023-10-14",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/4479-1/9BC/8C0/B6/{9BC8C0B6-3F05-49AD-B604-8C1960A60D18}Img400.jpg"
   },
   {
    "title": "Saga, Volume 2",
    "author": "Brian K. Vaughan",
    "borrowed": "2023-10-14",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/11618-1/{D38F4ADD-01FB-4909-B5BE-F8425E3A8009}IMG400.JPG"
   },
   {
    "title": "Saga, Volume 10",
    "author": "Brian K. Vaughan",
    "borrowed": "2023-10-14",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/7860-1/{9543A182-8E37-414A-AEA9-D43454F8F4BD}IMG400.JPG"
   },
   {
    "title": "Saga, Volume 1",
    "author": "Brian K. Vaughan",
    "borrowed": "2023-10-14",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/11618-1/{01A4D302-EE72-4575-9C24-6476DBA3C17A}IMG400.JPG"
   },
   {
    "title": "Saga, Book Three",
    "author": "Brian K. Vaughan",
    "borrowed": "2023-10-14",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/7860-1/E09/99F/93/{E0999F93-C1B2-4B76-9CF2-342C41D57973}Img400.jpg"
   },
   {
    "title": "Saga, Book One",
    "author": "Brian K. Vaughan",
    "borrowed": "2023-10-14",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/4479-1/852/7B7/59/{8527B759-B1CA-4FAC-92B1-D8704BB2B021}Img400.jpg"
   },
   {
    "title": "Daisy Jones & the Six",
    "author": "Taylor Jenkins Reid",
    "borrowed": "2023-10-14",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1191-1/{ED0EFF75-087B-4BA6-9D9A-464D14A51904}IMG400.JPG"
   },
   {
    "title": "Shift",
    "author": "Hugh Howey",
    "borrowed": "2023-10-13",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/0887-1/{B185F016-C58F-4864-A503-C50E7E07EF6B}IMG400.JPG"
   },
   {
    "title": "Recursion",
    "author": "Blake Crouch",
    "borrowed": "2023-10-13",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1191-1/986/1B7/EA/{9861B7EA-C3FE-4025-8BA9-F9775B0B2334}Img400.jpg"
   },
   {
    "title": "Dust",
    "author": "Hugh Howey",
    "borrowed": "2023-10-13",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0887-1/{398954D8-AC0C-49BC-AEB8-39E6233484A3}IMG400.JPG"
   },
   {
    "title": "Black Science Compendium",
    "author": "Rick Remender",
    "borrowed": "2023-09-20",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/11618-1/{A7228ACB-BEA0-438E-A090-3719011984AC}IMG400.JPG"
   },
   {
    "title": "Children of Ruin",
    "author": "Adrian Tchaikovsky",
    "borrowed": "2023-08-29",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0017-1/547/06D/19/{54706D19-34AA-4EA3-BDB0-3CFE74C311AF}Img400.jpg"
   },
   {
    "title": "East of West, Volume 4",
    "author": "Jonathan Hickman",
    "borrowed": "2023-08-26",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/4479-1/EDA/EEB/BA/{EDAEEBBA-4645-4046-8C07-D9B85AB5E92D}Img400.jpg"
   },
   {
    "title": "Antarctica",
    "author": "Kim Stanley Robinson",
    "borrowed": "2023-08-16",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0111-1/{2EE843B9-A278-4944-868D-668511850689}IMG400.JPG"
   },
   {
    "title": "East of West, Volume 2",
    "author": "Jonathan Hickman",
    "borrowed": "2023-08-09",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/4479-1/144/1D6/C1/{1441D6C1-2FD0-49F8-B9B6-6682A9924445}Img400.jpg"
   },
   {
    "title": "East of West, Volume 9",
    "author": "Jonathan Hickman",
    "borrowed": "2023-07-31",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/7860-1/CD2/798/C4/{CD2798C4-099E-44E3-AF22-A57E6C5CDF13}Img400.jpg"
   },
   {
    "title": "East of West, Volume 8",
    "author": "Jonathan Hickman",
    "borrowed": "2023-07-31",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/7860-1/4EC/927/40/{4EC92740-61F7-4DA5-A63D-A3AA8352EFFC}Img400.jpg"
   },
   {
    "title": "East of West, Volume 7",
    "author": "Jonathan Hickman",
    "borrowed": "2023-07-31",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/7860-1/EFF/B22/C4/{EFFB22C4-E6C4-48A4-9E09-545D722540FE}Img400.jpg"
   },
   {
    "title": "East of West, Volume 6",
    "author": "Jonathan Hickman",
    "borrowed": "2023-07-31",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/4479-1/D12/52C/3B/{D1252C3B-5038-4667-8E0B-45D46368DAEA}Img400.jpg"
   },
   {
    "title": "East of West, Volume 5",
    "author": "Jonathan Hickman",
    "borrowed": "2023-07-31",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/7860-1/FF8/6DC/6D/{FF86DC6D-32BB-4D93-93CA-D2CF40E26A3D}Img400.jpg"
   },
   {
    "title": "East of West, Volume 3",
    "author": "Jonathan Hickman",
    "borrowed": "2023-07-31",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/4479-1/E16/323/07/{E1632307-A8B4-4BDF-8BB7-88B0CCDE9F34}Img400.jpg"
   },
   {
    "title": "East of West, Volume 10",
    "author": "Jonathan Hickman",
    "borrowed": "2023-07-31",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/7860-1/D44/21E/95/{D4421E95-9184-442D-A775-6775EC5EB033}Img400.jpg"
   },
   {
    "title": "Greenlights",
    "author": "Matthew McConaughey",
    "borrowed": "2023-07-24",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1191-1/{17FF81C0-4980-47EA-869F-81F43FF256D1}IMG400.JPG"
   },
   {
    "title": "The Third Policeman",
    "author": "Flann O'Brien",
    "borrowed": "2023-07-16",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/0992-1/1F2/737/8F/{1F27378F-B249-4DD9-B9CB-84B1789CB85F}Img400.jpg"
   },
   {
    "title": "Veniss Underground",
    "author": "Jeff VanderMeer",
    "borrowed": "2023-07-14",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0887-1/{156CBC3A-F95C-4D64-8D0F-1D38FE9E2ADF}IMG400.JPG"
   },
   {
    "title": "Tokyo Ghost, Volume 1",
    "author": "Rick Remender",
    "borrowed": "2023-07-14",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/7860-1/7DC/93A/78/{7DC93A78-7721-47AD-B2CC-A0CEC4F43D21}Img400.jpg"
   },
   {
    "title": "Timequake",
    "author": "Kurt Vonnegut",
    "borrowed": "2023-07-14",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/7B2/734/B9/{7B2734B9-8D95-416D-A79C-240E2A67862E}Img400.jpg"
   },
   {
    "title": "The Castoffs, Volume 1",
    "author": "MK Reed, Brian \"Smitty\" Smith",
    "borrowed": "2023-07-14",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/8290-1/584/145/53/{58414553-79C4-4573-B22F-96E2F4A53A17}Img400.jpg"
   },
   {
    "title": "H.P. Lovecraft's At the Mountains of Madness, Volume 1",
    "author": "Gou Tanabe",
    "borrowed": "2023-07-14",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/11618-1/{B3155440-5CBD-4216-A613-A4310734B9C0}IMG400.JPG"
   },
   {
    "title": "Four Treasures of the Sky",
    "author": "Jenny Tinghui Zhang",
    "borrowed": "2023-07-14",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/{C08F8993-F1DD-4633-B548-541B933FACD7}IMG400.JPG"
   },
   {
    "title": "East of West, Volume 1",
    "author": "Jonathan Hickman",
    "borrowed": "2023-07-14",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/7860-1/4F7/130/83/{4F713083-BA00-4819-AA61-C7AAFEBE1738}Img400.jpg"
   },
   {
    "title": "Black Star",
    "author": "Eric A. Glover",
    "borrowed": "2023-07-14",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/4951-1/{08E24E00-BF98-43FC-AC1A-2D20ECFB440C}IMG400.JPG"
   },
   {
    "title": "Black Science, Omnibus Volume 1",
    "author": "Rick Remender",
    "borrowed": "2023-07-14",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/11618-1/{7B346D10-1522-463C-9E56-AC406B4C5F78}IMG400.JPG"
   },
   {
    "title": "Behemoth",
    "author": "Scott Westerfeld",
    "borrowed": "2023-07-10",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/5054-1/{FFE28E89-860B-4E5C-8D75-C47D79570855}IMG400.JPG"
   },
   {
    "title": "Goliath",
    "author": "Scott Westerfeld",
    "borrowed": "2023-06-28",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1294-1/499/0F5/73/{4990F573-63A0-4F20-9CFF-148B48D729DC}Img400.jpg"
   },
   {
    "title": "Cinder",
    "author": "Marissa Meyer",
    "borrowed": "2023-06-28",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1493-1/91C/217/6E/{91C2176E-EFFE-4819-9866-5D0441F12272}Img400.jpg"
   },
   {
    "title": "Leviathan",
    "author": "Scott Westerfeld",
    "borrowed": "2023-06-26",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/5054-1/{1521531A-A07F-4541-83D4-1E43D774B447}IMG400.JPG"
   },
   {
    "title": "IXth Generation, Volume 1",
    "author": "Matt Hawkins",
    "borrowed": "2023-06-22",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/11618-1/{7E100487-1CBA-4A5D-98DC-CA369E807870}IMG400.JPG"
   },
   {
    "title": "Eleanor Oliphant Is Completely Fine",
    "author": "Gail Honeyman",
    "borrowed": "2023-06-22",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1191-1/F37/FE4/E2/{F37FE4E2-EAA5-4C2A-B611-6DFC233AA7E5}Img400.jpg"
   },
   {
    "title": "Dark Matter, Volume 1",
    "author": "Joseph Mallozzi",
    "borrowed": "2023-06-22",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/0111-1/73C/A13/FB/{73CA13FB-CEDA-4F22-BEC6-B048A50B252E}Img400.jpg"
   },
   {
    "title": "The 500 Hats of Bartholomew Cubbins",
    "author": "Dr. Seuss",
    "borrowed": "2023-05-28",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0111-1/DF7/80B/33/{DF780B33-9D60-413E-97C7-686781D32541}Img400.jpg"
   },
   {
    "title": "Renegades",
    "author": "Marissa Meyer",
    "borrowed": "2023-05-20",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1493-1/EBE/F8F/C3/{EBEF8FC3-8C58-47FF-BEFE-DC5F27944980}Img400.jpg"
   },
   {
    "title": "Starclimber",
    "author": "Kenneth Oppel",
    "borrowed": "2023-05-14",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0293-1/{68B0CCE3-24BD-4AF8-8608-FD65FCB69D09}IMG400.JPG"
   },
   {
    "title": "The Tattooist of Auschwitz",
    "author": "Heather Morris",
    "borrowed": "2023-05-01",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0293-1/{1099974E-63D4-4029-B77B-2B19F646016C}IMG400.JPG"
   },
   {
    "title": "The Storyteller",
    "author": "Dave Grohl",
    "borrowed": "2023-05-01",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0293-1/20F/8C4/23/{20F8C423-3D5F-481C-83CC-BA2E87ABEBE0}Img400.jpg"
   },
   {
    "title": "The Rosie Project",
    "author": "Graeme Simsion",
    "borrowed": "2023-05-01",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1294-1/AEE/2A7/FF/{AEE2A7FF-11C8-44A7-B5C0-54D78FB9BDF3}Img400.jpg"
   },
   {
    "title": "Talking to Strangers",
    "author": "Malcolm Gladwell",
    "borrowed": "2023-05-01",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/0887-1/060/52A/BF/{06052ABF-9472-4A56-82D6-466BEE89F153}Img400.jpg"
   },
   {
    "title": "Happy-Go-Lucky",
    "author": "David Sedaris",
    "borrowed": "2023-05-01",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/4575-1/{3D90763C-1DA4-45F1-A351-FEAB2B1D5252}IMG400.JPG"
   },
   {
    "title": "Educated",
    "author": "Tara Westover",
    "borrowed": "2023-05-01",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1191-1/223/60B/76/{22360B76-2638-4E67-8741-BA745F314A24}Img400.jpg"
   },
   {
    "title": "A Wrinkle In Time",
    "author": "Madeleine L'Engle",
    "borrowed": "2023-05-01",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1191-1/001/6BA/F3/{0016BAF3-03DB-4580-98E1-3E3E01A5CF18}Img400.jpg"
   },
   {
    "title": "The Color of Magic",
    "author": "Terry Pratchett",
    "borrowed": "2023-04-30",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0293-1/{23DA81E9-D4D2-40E5-BC70-5ABF11202341}IMG400.JPG"
   },
   {
    "title": "Bagombo Snuff Box",
    "author": "Kurt Vonnegut",
    "borrowed": "2023-04-26",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1294-1/0A0/ACE/97/{0A0ACE97-9698-44B2-A915-5B3D3D8825A2}Img400.jpg"
   },
   {
    "title": "The Long Way to a Small, Angry Planet",
    "author": "Becky Chambers",
    "borrowed": "2023-04-19",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/0293-1/E7C/71F/E6/{E7C71FE6-D3ED-459F-87E6-E4868F92CD4A}Img400.jpg"
   },
   {
    "title": "The Light Fantastic",
    "author": "Terry Pratchett",
    "borrowed": "2023-04-19",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0293-1/{968F3E91-D5EF-4F77-BE85-AA2EA8EF6357}IMG400.JPG"
   },
   {
    "title": "Sir Gawain and the Green Knight",
    "author": "Anonymous",
    "borrowed": "2023-04-17",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0992-1/D68/A7D/66/{D68A7D66-10F7-46CF-B42A-679A4B3A4971}Img400.jpg"
   },
   {
    "title": "Walking to Aldebaran",
    "author": "Adrian Tchaikovsky",
    "borrowed": "2023-04-09",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1219-1/6C6/54E/35/{6C654E35-457E-4146-96F8-DB318F8663A6}Img400.jpg"
   },
   {
    "title": "The Year of the Flood",
    "author": "Margaret Atwood",
    "borrowed": "2023-04-09",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1191-1/C09/D8B/17/{C09D8B17-9A95-47FB-B4F0-4E1B04834CA2}Img400.jpg"
   },
   {
    "title": "The Terraformers",
    "author": "Annalee Newitz",
    "borrowed": "2023-04-09",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/{9FB2907E-FEAF-4737-B0AF-AA448BD9DAA0}IMG400.JPG"
   },
   {
    "title": "12 Rules for Life",
    "author": "Jordan B. Peterson",
    "borrowed": "2023-03-26",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1191-1/{C27AB72C-AA23-4324-9BDC-65BEBAB5FEA5}IMG400.JPG"
   },
   {
    "title": "Consider Phlebas",
    "author": "Iain M. Banks",
    "borrowed": "2023-03-19",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0887-1/4C3/5B1/74/{4C35B174-C84D-4055-9F6C-C2D7C3DB58A3}Img400.jpg"
   },
   {
    "title": "Terraform",
    "author": "various authors, Claire L. Evans",
    "borrowed": "2023-03-16",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0887-1/{6AEA43E7-F64A-4767-8F1C-CB6938236EF9}IMG400.JPG"
   },
   {
    "title": "Trigger Warning",
    "author": "Neil Gaiman",
    "borrowed": "2023-03-15",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0293-1/56D/7F9/D7/{56D7F9D7-38AD-475D-8490-59DEE1F8F2D0}Img400.jpg"
   },
   {
    "title": "Fortunately, the Milk",
    "author": "Neil Gaiman",
    "borrowed": "2023-03-14",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0293-1/F8F/014/56/{F8F01456-43D6-4B49-872D-667B6C325BA1}Img400.jpg"
   },
   {
    "title": "Parable of the Talents",
    "author": "Octavia E. Butler",
    "borrowed": "2023-03-12",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1694-1/{E64F93BB-EF28-49E5-8FFB-4AFDB4851272}IMG400.JPG"
   },
   {
    "title": "Upgrade",
    "author": "Blake Crouch",
    "borrowed": "2023-03-10",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1191-1/{277AA9E9-6302-4283-8018-45F815F98050}IMG400.JPG"
   },
   {
    "title": "Old Venus",
    "author": "George R. R. Martin, Gardner Dozois (eds.)",
    "borrowed": "2023-03-08",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1191-1/B3C/0A8/17/{B3C0A817-AB24-4CE4-A208-C7489429D66F}Img400.jpg"
   },
   {
    "title": "Don Quixote",
    "author": "Miguel de Cervantes",
    "borrowed": "2023-03-03",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1219-1/B07/A4D/C6/{B07A4DC6-2552-451E-AF1C-599E6CAC90B5}Img400.jpg"
   },
   {
    "title": "The View from the Cheap Seats",
    "author": "Neil Gaiman",
    "borrowed": "2023-03-01",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0293-1/2A1/976/EE/{2A1976EE-69EC-4206-99A1-58DE275FB33A}Img400.jpg"
   },
   {
    "title": "Norse Mythology",
    "author": "Neil Gaiman",
    "borrowed": "2023-03-01",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0293-1/114/18D/9D/{11418D9D-67E5-49A2-AB9D-94B37CC580B7}Img400.jpg"
   },
   {
    "title": "An Absolutely Remarkable Thing",
    "author": "Hank Green",
    "borrowed": "2023-03-01",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/1191-1/6EF/1D7/DD/{6EF1D7DD-8223-4BC7-A784-C130FE3F1009}Img400.jpg"
   },
   {
    "title": "The Draco Tavern",
    "author": "Larry Niven",
    "borrowed": "2022-12-11",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/2363-1/{4C50A85C-61CA-4837-8EB7-EA02826562F4}IMG400.JPG"
   },
   {
    "title": "Oryx and Crake",
    "author": "Margaret Atwood",
    "borrowed": "2022-12-06",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/1191-1/{7D150241-9073-4527-BEE2-CD60AD43B8AF}IMG400.JPG"
   },
   {
    "title": "Cryptonomicon",
    "author": "Neal Stephenson",
    "borrowed": "2022-12-02",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/1493-1/7BA/F3F/CD/{7BAF3FCD-52AF-475E-8929-678A4270D0C3}Img400.jpg"
   },
   {
    "title": "Ducks",
    "author": "Kate Beaton",
    "borrowed": "2022-11-18",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0111-1/{DFC59D02-6812-4477-A910-ECD8BA2E4166}IMG400.JPG"
   },
   {
    "title": "The Science of Science Fiction Writing",
    "author": "James Gunn",
    "borrowed": "2022-03-11",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/12293-1/{BED63A84-23B8-41BE-ACCA-CFC80F94F088}IMG400.JPG"
   },
   {
    "title": "Sea Of Stars, Volume 2",
    "author": "Jason Aaron, Dennis Hallum",
    "borrowed": "2022-03-11",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/11618-1/{DDEBA282-1CD3-4B15-90E8-214278A10502}IMG400.JPG"
   },
   {
    "title": "Pump Six and Other Stories",
    "author": "Paolo Bacigalupi",
    "borrowed": "2022-03-11",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/0439-1/{81DCE898-61E5-42F7-8D1E-1DFE85393049}IMG400.JPG"
   },
   {
    "title": "Haunted",
    "author": "Chuck Palahniuk",
    "borrowed": "2021-08-23",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/0111-1/2DE/433/86/{2DE43386-9F2B-43D1-86B3-68EB04B56D45}Img400.jpg"
   },
   {
    "title": "Tell-All",
    "author": "Chuck Palahniuk",
    "borrowed": "2021-07-23",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0111-1/9CF/4A5/9C/{9CF4A59C-862A-4FEC-923C-421A86AAFE19}Img400.jpg"
   },
   {
    "title": "Snuff",
    "author": "Chuck Palahniuk",
    "borrowed": "2021-07-23",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0111-1/A0E/D57/C9/{A0ED57C9-7E07-4F1B-8BF1-E1074D0D1CE3}Img400.jpg"
   },
   {
    "title": "Make Something Up",
    "author": "Chuck Palahniuk",
    "borrowed": "2021-07-23",
-   "current": false
+   "current": false,
+   "cover": "https://img3.od-cdn.com/ImageType-400/0111-1/877/BDF/B6/{877BDFB6-9C4F-41CB-B99A-BB42367F0B6A}Img400.jpg"
   },
   {
    "title": "Fugitives and Refugees",
    "author": "Chuck Palahniuk",
    "borrowed": "2021-07-23",
-   "current": false
+   "current": false,
+   "cover": "https://img2.od-cdn.com/ImageType-400/0111-1/593/14B/18/{59314B18-112F-4AA9-89F6-E15F52999869}Img400.jpg"
   },
   {
    "title": "Consider This",
    "author": "Chuck Palahniuk",
    "borrowed": "2021-07-23",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0017-1/3AC/A5A/8A/{3ACA5A8A-D938-4FE0-AA36-69474186E3F6}Img400.jpg"
   },
   {
    "title": "Beautiful You",
    "author": "Chuck Palahniuk",
    "borrowed": "2021-07-14",
-   "current": false
+   "current": false,
+   "cover": "https://img1.od-cdn.com/ImageType-400/0111-1/540/F44/79/{540F4479-C74C-48F0-9735-DF61D0F65932}Img400.jpg"
   }
  ],
  "loans_to": "2026-12-24"
