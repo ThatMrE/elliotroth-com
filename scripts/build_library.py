@@ -14,13 +14,18 @@ that is copied.
 
 A loan is a book read, at Elliot's word, and a loan still running is a book
 being read. A loan of a book Goodreads already holds adds only its date; a
-book Goodreads has as to-read moves to read. A Libby book has no rating and
-no page count, and sits in the year it was last borrowed.
+book Goodreads has as to-read moves to read. A Libby book has no page
+count, and sits in the year it was last borrowed.
 
 The room is an inline SVG, so it is whole without scripts. What is data and
-what is scenery: a spine's colour is the rating, its thickness is the page
+what is scenery: a spine wears its book's cover, its thickness is the page
 count, and its place is when it was read (newest first, top shelf, left to
 right). A spine's height, the desk, the lamp and the rug stand for nothing.
+
+Covers come from scripts/library_covers.py, which needs the network and
+Pillow and is run by hand after an import. It writes two sprite sheets into
+assets/library/ and data/library_covers.json; this script only reads them.
+Ratings are not imported and are not shown.
 """
 import csv
 import datetime
@@ -38,6 +43,10 @@ ROOT = bw.ROOT
 SITE = bw.SITE
 esc = bw.esc
 DATA = os.path.join(ROOT, 'data', 'library.json')
+COVERS = os.path.join(ROOT, 'data', 'library_covers.json')
+SHEET = '/assets/library/spines.jpg'
+# a book with no cover still gets a colour, from the flyer's own
+PLAIN = ('#f2ff3d', '#ff2d6f', '#f5f2e8', '#c4004a', '#b9c400', '#8a0038')
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 
 
@@ -83,7 +92,7 @@ def import_csv(path):
             'title': title,
             'author': clean(r.get('Author')),
             'shelf': clean(r.get('Exclusive Shelf')) or 'to-read',
-            'rating': min(5, number(r.get('My Rating'))),
+            'isbn': clean(r.get('ISBN13')) or clean(r.get('ISBN')),
             'pages': number(r.get('Number of Pages')),
             'read': day(r.get('Date Read')),
             'added': day(r.get('Date Added')),
@@ -148,7 +157,8 @@ def import_libby(path):
             continue
         author = ', '.join(a.strip() for a in clean(r.get('author')).split(',')[:2])
         k = key(title, author)
-        e = loans.setdefault(k, {'title': title, 'author': author, 'borrowed': at, 'current': False})
+        e = loans.setdefault(k, {'title': title, 'author': author, 'borrowed': at, 'current': False,
+                                 'cover': clean(r.get('cover'))})
         e['borrowed'] = max(e['borrowed'], at)
         e['current'] = e['current'] or bool(clean(r.get('details')))
     if not loans:
@@ -167,19 +177,21 @@ def load():
     books = lib.get('books') or []
     have = {}
     for b in books:
-        b['borrowed'] = ''
+        b['borrowed'] = b['cover'] = ''
         have.setdefault(key(b['title'], b['author']), b)
     for e in lib.get('loans') or []:
         k = key(e['title'], e['author'])
         b = have.get(k)
         if b:
             b['borrowed'] = e['borrowed']
+            b['cover'] = e.get('cover', '')
             if b['shelf'] == 'to-read':
                 b['shelf'] = 'read'
             continue
         b = {'id': 'L' + hashlib.md5('|'.join(k).encode()).hexdigest()[:10], 'title': e['title'],
              'author': e['author'], 'shelf': 'currently-reading' if e['current'] else 'read',
-             'rating': 0, 'pages': 0, 'read': '', 'added': '', 'year': 0, 'borrowed': e['borrowed']}
+             'pages': 0, 'read': '', 'added': '', 'year': 0, 'borrowed': e['borrowed'],
+             'cover': e.get('cover', '')}
         have[k] = b
         books.append(b)
     if not books:
@@ -191,8 +203,13 @@ def load():
                    key=lambda b: (b['added'] or '', b['id']), reverse=True)
     other = [b for b in books if b['shelf'] not in ('read', 'currently-reading', 'to-read')]
     order = desk + read + holds + other
+    covers = json.load(open(COVERS, encoding='utf-8')) if os.path.exists(COVERS) else {}
+    lib['grid'] = covers.get('grid') or [1, 1]
     for i, b in enumerate(order):
         b['i'] = i
+        b['cell'], b['tone'] = (covers.get('books') or {}).get(b['id'], [-1, ''])
+        if not b['tone']:
+            b['tone'] = PLAIN[int(hashlib.md5(b['id'].encode()).hexdigest()[:4], 16) % len(PLAIN)]
     return lib, order, desk, read, holds, other
 
 
@@ -220,7 +237,8 @@ def pt(x, y, z):
 
 
 class Canvas:
-    def __init__(self):
+    def __init__(self, grid=(1, 1)):
+        self.grid = grid
         self.out = []
         self.box = [1e9, 1e9, -1e9, -1e9]
 
@@ -242,15 +260,33 @@ class Canvas:
         self.face([(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)], cls + ' fx')
         self.face([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], cls + ' ft')
 
-    def book(self, b, x0, x1, y0, y1, z0, z1, spine):
-        """One book. spine is 'x' when the spine is the +x face, else 'y'."""
+    def book(self, b, x0, x1, y0, y1, z0, z1, spine, flat=False):
+        """One book. spine is 'x' when the spine is the +x face, else 'y'.
+        The cover goes on the spine, or on the top of a book lying flat."""
         fx = [(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)]
         fy = [(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)]
         top = [(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
         front, side = (fx, fy) if spine == 'x' else (fy, fx)
-        cls = 'h' if b['shelf'] == 'to-read' else f'r{b["rating"]}'
-        self.out.append(f'<g class="b {cls}" data-i="{b["i"]}"><title>{esc(b["title"])}, {esc(b["author"])}</title>'
-                        f'<path class="s" d="{self.d(side)}{self.d(top)}"/><path d="{self.d(front)}"/></g>')
+        tone = b['tone']
+        dark = '#' + ''.join(f'{int(int(tone[i:i + 2], 16) * 0.6):02x}' for i in (1, 3, 5))
+        art = ''
+        if b['cell'] >= 0:
+            # the unit square, carried onto the face: top left, then right, then down
+            if flat:
+                tl, tr, bl = (x0, y0, z1), (x1, y0, z1), (x0, y1, z1)
+            elif spine == 'x':
+                tl, tr, bl = (x1, y1, z1), (x1, y0, z1), (x1, y1, z0)
+            else:
+                tl, tr, bl = (x0, y1, z1), (x1, y1, z1), (x0, y1, z0)
+            (ox, oy), (rx, ry), (dx, dy) = pt(*tl), pt(*tr), pt(*bl)
+            cols, rows = self.grid
+            art = (f'<g clip-path="url(#er-lib-u)" transform="matrix({rx - ox:.2f} {ry - oy:.2f} {dx - ox:.2f} '
+                   f'{dy - oy:.2f} {ox:.1f} {oy:.1f})"><image height="{rows}" href="{SHEET}" '
+                   f'preserveAspectRatio="none" width="{cols}" x="{-(b["cell"] % cols)}" y="{-(b["cell"] // cols)}"/></g>')
+        lid, edge = (top, side + front) if flat else (front, side + top)
+        self.out.append(f'<g class="b" data-i="{b["i"]}"><title>{esc(b["title"])}, {esc(b["author"])}</title>'
+                        f'<path d="{"".join(self.d(f) for f in (edge[:4], edge[4:]))}" fill="{dark}"/>'
+                        f'<path d="{self.d(lid)}" fill="{tone}"/>{art}</g>')
 
 
 def bump(b, lo, hi):
@@ -263,8 +299,8 @@ def thick(b):
     return 0.7 + min(max(b['pages'] or 280, 60), 1000) / 1000 * 2.3
 
 
-def room(desk, read, holds):
-    c = Canvas()
+def room(desk, read, holds, grid):
+    c = Canvas(grid)
     natural = sum(thick(b) for b in read) or 1.0
     room_len = ROW * 0.96
     rows = min(8, max(2, math.ceil(natural / room_len)))
@@ -322,7 +358,7 @@ def room(desk, read, holds):
         x0, y0 = 47 + pile * 8.2, 47 + (pile % 2) * 4
         t = thick(b) * 0.9
         base = z.get(pile, 17)
-        c.book(b, x0, x0 + 6.4, y0, y0 + 9, base, base + t, 'y')
+        c.book(b, x0, x0 + 6.4, y0, y0 + 9.6, base, base + t, 'y', flat=True)
         z[pile] = base + t
 
     # the holds cart: the newest of what is waiting
@@ -348,10 +384,6 @@ def room(desk, read, holds):
 
 # -------------------------------------------------------------------- page
 
-def stars(n):
-    return f'{n} of 5' if n else 'not rated'
-
-
 def when(d):
     if not d:
         return ''
@@ -366,8 +398,6 @@ def dated(b):
 
 def row(b):
     bits = [esc(b['author'])] if b['author'] else []
-    if b['shelf'] == 'read':
-        bits.append(stars(b['rating']))
     if b['shelf'] != 'to-read' and dated(b):
         bits.append(dated(b))
     if b['pages']:
@@ -387,7 +417,7 @@ def drawer(label, books, opened=False):
 
 
 def page(lib, order, desk, read, holds, other):
-    vb, art, placed, shown = room(desk, read, holds)
+    vb, art, placed, shown = room(desk, read, holds, lib['grid'])
     years = {}
     for b in read:
         years.setdefault((b['read'] or b['borrowed'])[:4] or 'No date', []).append(b)
@@ -411,9 +441,6 @@ def page(lib, order, desk, read, holds, other):
     if paged:
         big = max(paged, key=lambda b: b['pages'])
         cards.append(('Longest', big['title'], f'{big["pages"]:,} pages'))
-    fives = sum(1 for b in read if b['rating'] == 5)
-    if fives:
-        cards.append(('Five stars', f'{fives:,}', 'the yellow spines'))
     stat = ''.join(f'<div class="er-lib-stat"><dt>{esc(a)}</dt><dd><b>{esc(v)}</b><span>{esc(n)}</span></dd></div>'
                    for a, v, n in cards)
 
@@ -442,16 +469,16 @@ def page(lib, order, desk, read, holds, other):
     if holds:
         notes.append(f'The cart holds the newest {shown:,} of {len(holds):,} on hold.' if shown < len(holds)
                      else f'The cart holds all {len(holds):,} on hold.')
-    slim = [[b['title'], b['author'], b['shelf'], b['rating'], b['pages'],
+    slim = [[b['title'], b['author'], b['shelf'], b['cell'], b['pages'],
              '' if b['shelf'] == 'to-read' else dated(b), b['id'] if b['id'].isdigit() else ''] for b in order]
     data = json.dumps(slim, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     loans = bool(lib.get('loans'))
     lede = ('My Goodreads shelves and my Libby loans as a reading room. ' if loans else
             'My Goodreads history as a reading room. ') + (
-        'A spine is a book. Its colour is what I thought of it and its thickness is how long it is.')
+        'A spine is a book, wearing its cover. Its thickness is how long it is.')
     src = f'Built from my {lib.get("source", "Goodreads export")} of {lib.get("exported", "")}'
     if loans:
-        notes.append('A book from Libby has no rating here, and sits in the year I last borrowed it.')
+        notes.append('A book from Libby sits in the year I last borrowed it.')
         src += f' and my Libby loans up to {lib.get("loans_to", "")}'
     src += '. Linked titles go to Goodreads.'
     label = (f'A drawing of a reading room. {len(read):,} books stand on two walls of shelves, '
@@ -469,16 +496,13 @@ def page(lib, order, desk, read, holds, other):
 <section class="er-section er-lib-roomband" id="room">
 <div class="er-wrap">
 <figure class="er-lib-room">
-<svg aria-label="{esc(label)}" class="er-lib-svg" role="img" viewBox="{vb}" xmlns="http://www.w3.org/2000/svg">
-<defs><radialGradient id="er-lib-glow"><stop offset="0" stop-color="#f2ff3d" stop-opacity=".5"/><stop offset="1" stop-color="#f2ff3d" stop-opacity="0"/></radialGradient></defs>
+<svg aria-label="{esc(label)}" class="er-lib-svg" data-grid="{lib['grid'][0]} {lib['grid'][1]}" role="img" viewBox="{vb}" xmlns="http://www.w3.org/2000/svg">
+<defs><clipPath id="er-lib-u"><rect height="1" width="1"/></clipPath><radialGradient id="er-lib-glow"><stop offset="0" stop-color="#f2ff3d" stop-opacity=".5"/><stop offset="1" stop-color="#f2ff3d" stop-opacity="0"/></radialGradient></defs>
 {art}
 </svg>
 <div aria-live="polite" class="er-lib-card" hidden=""></div>
-<figcaption class="er-lib-key">
-<span><i class="k5"></i>5 stars</span><span><i class="k4"></i>4</span><span><i class="k3"></i>3</span><span><i class="k2"></i>2 or 1</span><span><i class="k0"></i>not rated</span><span><i class="kh"></i>on hold</span>
-</figcaption>
 </figure>
-<p class="er-lib-note">Newest reads start top left. Thickness is page count, where I have one. A spine's height, the desk lamp and the rug stand for nothing. {" ".join(notes)}</p>
+<p class="er-lib-note">Newest reads start top left. Thickness is page count, where I have one. A book with no cover to show gets a plain colour. A spine's height, the desk lamp and the rug stand for nothing. {" ".join(notes)}</p>
 <dl class="er-lib-stats">{stat}</dl>
 </div>
 </section>

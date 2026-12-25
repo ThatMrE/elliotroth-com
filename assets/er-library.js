@@ -10,6 +10,7 @@
   try { books = JSON.parse(src.textContent); } catch (e) { return; }
 
   var card = document.querySelector('.er-lib-card');
+  var grid = (svg.getAttribute('data-grid') || '1 1').split(' ').map(Number);
   var spines = {};
   svg.querySelectorAll('.b').forEach(function (g) { spines[g.getAttribute('data-i')] = g; });
   var on = null;
@@ -28,9 +29,17 @@
     if (on) on.classList.add('on');
     if (!card) return;
     card.textContent = '';
+    if (b[3] >= 0) {
+      var pic = document.createElement('div');
+      pic.className = 'er-lib-cover';
+      pic.style.backgroundImage = 'url(/assets/library/covers.jpg)';
+      pic.style.backgroundSize = (grid[0] * 96) + 'px ' + (grid[1] * 144) + 'px';
+      pic.style.backgroundPosition = (-(b[3] % grid[0]) * 96) + 'px ' + (-Math.floor(b[3] / grid[0]) * 144) + 'px';
+      card.appendChild(pic);
+    }
     card.appendChild(el('b', b[0]));
     if (b[1]) card.appendChild(el('span', b[1]));
-    var line = b[2] === 'read' ? (b[3] ? b[3] + ' of 5 stars' : 'Read, not rated')
+    var line = b[2] === 'read' ? 'Read'
       : b[2] === 'currently-reading' ? 'On the desk now'
         : b[2] === 'to-read' ? 'On hold' : 'Shelf: ' + b[2];
     if (b[5]) line += ' · ' + b[5];
