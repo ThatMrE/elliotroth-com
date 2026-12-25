@@ -200,7 +200,7 @@ def block(topics, reef):
 <div class="er-reef-card er-reef-card--intro">
 <div class="sqsrte-scaled-text"><h1>Storyteller. <br/><span class="er-reef-a">Inventor.</span> <br/><span class="er-reef-b">Community Builder.</span></h1></div>
 <p class="er-lede">Everything I do, grown into one reef. Each coral is a subject. Each fish is one thing I built, wrote, said or won. Scroll to swim.</p>
-<p class="er-hero-cta"><a href="/contact/">Book me to speak</a><a href="/#work-with-me">Hire me to consult</a></p>
+<p class="er-hero-cta"><a href="/contact/#talks">Book me to speak</a><a href="/contact/#advice">Hire me to consult</a></p>
 <p class="er-hero-note"><span class="er-sticker" data-er-availability>Booking now &middot; SF &middot; will travel</span></p>
 <p class="er-zine-count"><span><b>{total}</b> fish</span><span><b>{len(topics)}</b> corals</span><span><b>{sum(1 for s in species if counts[s])}</b> species</span></p>
 <nav aria-label="Corals"><ul class="er-reef-nav">{nav}</ul></nav>

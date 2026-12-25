@@ -4552,3 +4552,30 @@ svg.er-plate-art { display: block; width: 100%; height: auto; color: #14100a; ov
   .er-exp-head > .er-wrap > .er-plate--head { grid-column: 2; grid-row: 1 / span 8; align-self: start; margin: 0; }
   .er-plate--head .er-plate-art { max-height: 190px; }
 }
+
+/* =========================================================================
+   WORK WITH ME, on the contact page. The four ways to book me and the
+   coaching rates moved here from the homepage, so every "work with me"
+   on the site lands on one page with the form on it.
+   ========================================================================= */
+
+/* what to put in the first message, at the foot of each way's card */
+.er-section .er-card .er-card-tell {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--er-line);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.er-section .er-card .er-card-tell b { color: var(--er-ink); font-weight: 700; }
+
+/* a button elsewhere on the site can land on one way: /contact/#talks */
+.er-card[id] { scroll-margin-top: 50vh; }
+.er-card:target { box-shadow: 0 0 0 3px var(--er-acid), var(--er-float); }
+#book, #coaching { scroll-margin-top: 90px; }
+
+/* the rates open their own band here, so they need no rule above them */
+#rates > .er-wrap > .er-coaching { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* the stat row closes Whoami on the homepage */
+#whoami .er-stats { margin-top: clamp(40px, 5vw, 64px); }

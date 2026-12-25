@@ -86,7 +86,7 @@ def hero_html(block):
 {photo}
 <div class="er-hero-copy">
 <div class="sqsrte-scaled-text"><h1>Storyteller. <br/><span class="er-acid">Inventor.</span> <br/><span class="er-hot">Community Builder.</span></h1></div>
-<p class="er-hero-cta"><a href="/contact/">Book me to speak</a><a href="/#work-with-me">Hire me to consult</a></p>
+<p class="er-hero-cta"><a href="/contact/#talks">Book me to speak</a><a href="/contact/#advice">Hire me to consult</a></p>
 <p class="er-hero-note"><span class="er-sticker" data-er-availability>Booking now &middot; SF &middot; will travel</span></p>
 </div>
 </section>'''
