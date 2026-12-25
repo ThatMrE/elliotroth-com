@@ -3421,7 +3421,6 @@ html:not(.er-js) .er-map { display: none; }
    nothing here is a lab-notebook pastiche.
    ========================================================= */
 
-.er-lab-legend { margin-top: 18px; }
 .er-lab-tools { margin-bottom: 12px; gap: 8px; }
 .er-lab-tools .er-filter { padding: 7px 13px; font-size: 0.74rem; }
 
@@ -4410,3 +4409,173 @@ dialog.er-arc-share,
 @media (max-width: 600px) {
   .er-site { --er-site-pad: 20px; }
 }
+
+/* =========================================================================
+   FIELD NOTEBOOK: the research section, as a naturalist's investigation.
+   Every experiment is drawn as a specimen (scripts/research_plates.py) and
+   laid in a cabinet with its label. The palette, the type and the rounded
+   shapes are the site's own; only the drawings are new.
+   ========================================================================= */
+
+/* a specimen drawing: i ink line, f fine line, w wash, a accent, d dot.
+   The wash only shows on a specimen that runs today. */
+svg.er-plate-art { display: block; width: 100%; height: auto; color: #14100a; overflow: visible; }
+.er-plate-art .i,
+.er-plate-art .f { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.er-plate-art .i { stroke-width: 1.7; }
+.er-plate-art .f { stroke-width: 0.9; opacity: 0.62; }
+.er-plate-art .d { fill: currentColor; }
+.er-plate-art .w,
+.er-plate-art .a { fill: none; }
+.er-plate-art--live .w { fill: var(--er-acid); }
+.er-plate-art--live .a { fill: var(--er-hot); }
+
+/* the plate a drawing sits on: squared notebook paper, a shade under newsprint */
+.er-plate,
+.er-section span.er-plate {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--er-r-m);
+  background-color: #ebe6d5;
+  background-image:
+    linear-gradient(rgba(20, 16, 10, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 16, 10, 0.07) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: center;
+}
+
+.er-section span.er-plate-no {
+  position: absolute;
+  display: block;
+  top: 8px;
+  left: 12px;
+  font-family: var(--er-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(20, 16, 10, 0.72);
+}
+
+/* ---- the opening: the notebook's title page, with a hand lens ---- */
+.er-field-open { display: grid; gap: 28px; align-items: center; }
+.er-lens { display: block; width: min(60%, 220px); height: auto; }
+.er-lens .g { fill: rgba(242, 255, 61, 0.05); }
+.er-lens .i { fill: none; stroke: var(--er-acid); stroke-width: 3; stroke-linecap: round; }
+.er-lens .f { fill: none; stroke: var(--er-acid); stroke-width: 1.2; stroke-linecap: round; opacity: 0.6; }
+.er-lens .h { fill: none; stroke: var(--er-acid); stroke-width: 14; stroke-linecap: round; }
+.er-lens .er-plate-art .i,
+.er-lens .er-plate-art .f { stroke: var(--er-paper); stroke-width: 1.3; }
+.er-lens .er-plate-art .f { stroke-width: 0.7; }
+.er-lens .er-plate-art--live .w { fill: rgba(242, 255, 61, 0.2); }
+.er-lens .er-plate-art--live .a { fill: var(--er-hot); }
+
+@media (min-width: 860px) {
+  .er-field-open { grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; }
+  .er-lens { width: 300px; justify-self: end; }
+}
+
+/* ---- the key: ruled paper, one habitat to a form ---- */
+.er-field-key {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(20, 16, 10, 0.055) 31px 32px);
+}
+
+.er-key {
+  list-style: none;
+  margin: 30px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 26px 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 900px) { .er-key { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.er-section .er-key li { font-size: 0.98rem; line-height: 1.45; color: rgba(20, 16, 10, 0.82); scroll-margin-top: 96px; }
+.er-key .er-plate { margin-bottom: 12px; }
+.er-key .er-plate-art { max-height: 132px; }
+.er-section .er-key b {
+  display: block;
+  font-family: var(--er-sans);
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #14100a;
+}
+.er-section .er-key span.er-key-form { display: block; margin-top: 4px; font-size: 0.9rem; color: rgba(20, 16, 10, 0.74); }
+
+.er-section .er-key-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin: 30px 0 0;
+  font-family: var(--er-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #14100a;
+}
+.er-section .er-key-marks > span { display: inline-flex; align-items: center; gap: 9px; }
+.er-section span.er-key-dot { display: block; width: 18px; height: 18px; border-radius: 50%; border: 1.7px solid #14100a; }
+.er-section span.er-key-dot--on { background: var(--er-acid); }
+.er-section .er-key-note { margin: 12px 0 0; font-size: 0.9rem; color: rgba(20, 16, 10, 0.74); }
+
+/* ---- the cabinet: a specimen, then its label ---- */
+.er-exp--plate .er-plate-art { max-height: 150px; }
+.er-section .er-exp--plate .er-exp-t { overflow-wrap: anywhere; font-size: clamp(1.35rem, 2.3vw, 1.75rem); }
+.er-exp--plate .er-exp-tag { padding-top: 2px; }
+
+@media (max-width: 600px) {
+  .er-exp--plate .er-plate-art { max-height: 124px; }
+  .er-key { gap: 22px 16px; }
+  .er-key .er-plate { padding: 8px; }
+  .er-key .er-plate-art { max-height: 96px; }
+}
+
+/* ---- one experiment: its plate, beside the label ---- */
+.er-plate--head { max-width: 320px; margin: 0 0 22px; padding-bottom: 12px; }
+.er-plate--head .er-plate-art { max-height: 120px; }
+.er-section .er-plate--head figcaption {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: rgba(20, 16, 10, 0.78);
+}
+.er-section .er-plate--head figcaption a { color: #8a0038; font-weight: 700; }
+
+@media (min-width: 900px) {
+  .er-exp-head > .er-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: 48px; }
+  .er-exp-head > .er-wrap > * { grid-column: 1; }
+  .er-exp-head > .er-wrap > .er-plate--head { grid-column: 2; grid-row: 1 / span 8; align-self: start; margin: 0; }
+  .er-plate--head .er-plate-art { max-height: 190px; }
+}
+
+/* =========================================================================
+   WORK WITH ME, on the contact page. The four ways to book me and the
+   coaching rates moved here from the homepage, so every "work with me"
+   on the site lands on one page with the form on it.
+   ========================================================================= */
+
+/* what to put in the first message, at the foot of each way's card */
+.er-section .er-card .er-card-tell {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--er-line);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.er-section .er-card .er-card-tell b { color: var(--er-ink); font-weight: 700; }
+
+/* a button elsewhere on the site can land on one way: /contact/#talks */
+.er-card[id] { scroll-margin-top: 50vh; }
+.er-card:target { box-shadow: 0 0 0 3px var(--er-acid), var(--er-float); }
+#book, #coaching { scroll-margin-top: 90px; }
+
+/* the rates open their own band here, so they need no rule above them */
+#rates > .er-wrap > .er-coaching { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* the stat row closes Whoami on the homepage */
+#whoami .er-stats { margin-top: clamp(40px, 5vw, 64px); }

@@ -24,11 +24,11 @@ SECTION_RE = re.compile(
 BAD_SRC = ('squarespace', 'sqspcdn', 'polyfiller', 'universal__', 'static__vta',
            'static__versioned', 'website-component', '/@sqs__')
 NAV = (
-    ('/#work-with-me', 'Work With Me', None),
+    ('/contact/', 'Work With Me', None),
     ('/writing/', 'Writing', 'writing'),
     ('/research/', 'Research', 'research'),
     ('/music/', 'Music', 'music'),
-    ('/portfolio/', 'Portfolio', 'portfolio'),
+    ('https://elliotroth.me', 'Portfolio', None),
     ('/community', 'Community', None),
     ('/contact/', 'Contact', 'contact'),
 )
@@ -86,7 +86,7 @@ def hero_html(block):
 {photo}
 <div class="er-hero-copy">
 <div class="sqsrte-scaled-text"><h1>Storyteller. <br/><span class="er-acid">Inventor.</span> <br/><span class="er-hot">Community Builder.</span></h1></div>
-<p class="er-hero-cta"><a href="/contact/">Book me to speak</a><a href="/#work-with-me">Hire me to consult</a></p>
+<p class="er-hero-cta"><a href="/contact/#talks">Book me to speak</a><a href="/contact/#advice">Hire me to consult</a></p>
 <p class="er-hero-note"><span class="er-sticker" data-er-availability>Booking now &middot; SF &middot; will travel</span></p>
 </div>
 </section>'''
@@ -213,7 +213,8 @@ def header(current):
     links = []
     for href, label, key in NAV:
         mark = ' aria-current="page"' if key and key == current else ''
-        links.append(f'<a{mark} href="{href}">{label}</a>')
+        rel = ' rel="noopener"' if href.startswith('http') else ''
+        links.append(f'<a{mark} href="{href}"{rel}>{label}</a>')
     links.append('<a class="er-nav-social" href="https://x.com/thatmre" rel="noopener">X</a>')
     links.append('<a class="er-nav-social" href="https://www.linkedin.com/in/thatmre" rel="noopener">LinkedIn</a>')
     return '''<header class="er-top">

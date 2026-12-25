@@ -106,10 +106,11 @@ second time. Those sections are gone, at Elliot's call: day jobs, the
 built-things cards, past talks, recordings, prizes, press pills and the
 latest-writing strip.
 
-- **Below the reef, the homepage says only what the reef does not:** Whoami,
-  the four ways to book him, coaching and rates, the stat row, the bio, the
-  Receipts stories, the talks he can give with one featured video, the books,
-  the photos and the contact band. Don't add a list of things there; add the
+- **Below the reef, the homepage says only what the reef does not:** Whoami
+  with the stat row, the bio, the Receipts stories, the talks he can give with
+  one featured video, the books, the photos and the contact band. The four
+  ways to book him and the coaching rates are on `/contact/` (next section
+  but one). Don't add a list of things there; add the
   thing to its source and let the reef and archive show it.
 - **The lists' source is `archive/_src/site-lists.html`.** It holds the old
   sections' markup verbatim (day jobs, the `er-built` block, recordings, past
@@ -219,6 +220,50 @@ Never hand-edit those pages.
 - **References in a draft** are checked against PubMed (title, journal, year,
   DOI) before they go in, and a claim about a paper says only what its
   abstract says.
+- **It looks like a naturalist's investigation**, at Elliot's call: a field
+  notebook. The index opens under a hand lens, then a key on ruled paper
+  ("How to read a plate"), then the cabinet, where every experiment is a
+  specimen drawn on squared paper above its label. Each experiment page
+  carries its own plate beside the title. The palette, type and rounded
+  shapes are still the site's; only the drawings are new.
+- **A specimen is drawn from the experiment's own data**, by
+  `scripts/research_plates.py` (inline SVG, no script, no image files). Its
+  form is its category (off-world a radiolarian, n-of-1 a single cell,
+  molecules a ring lattice, instruments a moth, commons a colony, proposals a
+  pod). It carries one part per readout (a spine, a vacuole, a ring, a wing
+  spot, a daughter colony, a pea). It is washed in colour only if its status
+  is one that runs today (`STATUS`), and is an outline otherwise, so a
+  proposal is always an empty pod. The tilt, the curl of a tendril and the
+  length of a wing are seeded from the experiment number so two drawings are
+  not the same picture; they stand for nothing, and the key says so. The hand
+  lens is scenery. Don't draw a specimen by hand, and don't add a mark that
+  implies a measurement (a scale bar, a date) the data does not hold.
+- **A new category needs a form.** The build refuses to write if a category
+  in use has no entry in `FORMS` in `research_plates.py`.
+- `/research/#<category>` lands on that habitat's entry in the key without
+  scripts, and on the cabinet filtered to it with them.
+
+## The header and the music page
+
+- **The header's "Work With Me" goes to `/contact/`**, and its "Portfolio"
+  goes out to `https://elliotroth.me`, both at Elliot's call. The links live
+  in the shell (`404.html`) and in every hand-made page. `/portfolio/` still
+  exists and is linked from inside pages.
+- **The contact page is the site's one call to action**, at Elliot's call.
+  "Work with me" lives there and nowhere else: the four ways to book him
+  (each card also says what to put in the first message), then the form,
+  then the coaching rates, which are the only place those numbers live.
+  Every button on the site that asks for work goes to `/contact/`; don't
+  build a second booking section on another page. The reef's two opening
+  buttons land on a card (`/contact/#talks`, `/contact/#advice`), which is
+  outlined while it is the target. The homepage carries a few lines of
+  script that send the old `/#work-with-me` and `/#coaching` links on to the
+  same anchors on the contact page.
+- **The music page's header describes MR. E** in the words of thatmre.com's
+  own description (ska-punk, psytrance, drum and bass, comedic science rap;
+  the four-face mask), links there, and carries "Book me to DJ", which goes
+  to `/contact/`. The contact form has "A DJ set" among its choices for that
+  reason.
 
 ## The library (`/library/`)
 
@@ -446,7 +491,7 @@ python3 -m http.server 8899
 ```
 
 Then, across `/index.html`, `/archive/`, `/mind/`, `/portfolio/`, `/portfolio/websites/`,
-`/contact/`, `/feedback/`, `/press/`, `/music/`, `/rider/`, `/404.html`,
+`/contact/`, `/feedback/`, `/press/`, `/music/`, `/rider/`, `/library/`, `/404.html`,
 `/research/` and every `/research/<slug>/`, `/writing/` and every
 `/writing/<slug>/`:
 
