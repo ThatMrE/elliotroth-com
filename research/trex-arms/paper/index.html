@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T. rex arms were not wings: preprint | Elliot Roth</title>
+<meta name="description" content="A preprint with interactive figures that tests whether the arms of Tyrannosaurus rex were wings. Not peer reviewed.">
+<link rel="canonical" href="https://elliotroth.com/research/trex-arms/paper/">
+<link rel="icon" href="/favicon.svg">
+<style>
+/* Layout idea: a journal preprint. One narrow reading column, figures as numbered plates that break slightly wider than the text. */
+:root{
+  --bg:#f4f3ee; --paper:#ffffff; --ink:#191919; --muted:#666666; --line:#dcdad2; --accent:#a8392b;
+  --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --body:"Source Sans 3",system-ui,sans-serif; --ui:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --grid:#e6e4dc; --good:#2f7a4f; --badc:#a8392b;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#111312; --paper:#191919; --ink:#efefef; --muted:#9c9c9c; --line:#333533; --accent:#e2674c;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --grid:#2c2e2c; --good:#6cc391; --badc:#ee7a62; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:#111312; --paper:#191919; --ink:#efefef; --muted:#9c9c9c; --line:#333533; --accent:#e2674c;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --grid:#2c2e2c; --good:#6cc391; --badc:#ee7a62; color-scheme:dark; }
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.page{max-width:860px;margin:0 auto;padding:36px 22px 80px}
+.col{max-width:700px;margin:0 auto}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:0 0 14px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:25px;line-height:1.15;margin:44px 0 10px;text-wrap:balance}
+h3{font-family:var(--ui);font-weight:600;font-size:16px;margin:26px 0 6px}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+.meta{font-family:var(--ui);font-size:14px;color:var(--muted);margin:0 0 6px}
+.abstract{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:22px 0}
+.abstract h2{margin:0 0 8px;font-size:15px;font-family:var(--mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.status{font-family:var(--ui);font-size:14px;border-left:3px solid var(--accent);padding:6px 0 6px 12px;margin:14px 0;color:var(--ink)}
+nav.toc{font-family:var(--ui);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+nav.toc a{text-decoration:none}
+/* Figures are print-style plates: white paper and fixed inks in both themes, so the palette reads the same on screen and in print. */
+figure{margin:26px 0;--paper:#ffffff;--ink:#191919;--muted:#5a5a5a;--line:#dcdad2;--grid:#9a9a9a;--s1:#041840;--s2:#993052;--s3:#BD820E;color-scheme:light;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px 16px 12px}
+figure h4{font-family:var(--ui);font-weight:600;font-size:15px;margin:0 0 2px}
+figure .sub{font-family:var(--ui);font-size:13px;color:var(--muted);margin:0 0 10px}
+figcaption{font-family:var(--ui);font-size:13px;color:var(--muted);margin-top:10px;line-height:1.5}
+figcaption b{color:var(--ink)}
+.plot{width:100%;overflow-x:auto}
+.plot svg{display:block;width:100%;height:auto;min-width:520px;font-family:var(--ui)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--ui);font-size:13px;color:var(--ink);margin:0 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{flex:none}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font-family:var(--ui);font-size:12.5px;line-height:1.4;padding:6px 9px;border-radius:6px;max-width:260px;z-index:10;opacity:0;transition:opacity .08s}
+details.tv{font-family:var(--ui);font-size:13px;margin-top:8px}
+details.tv summary{cursor:pointer;color:var(--muted)}
+.tablewrap{overflow-x:auto;margin:14px 0 18px}
+table{border-collapse:collapse;width:100%;font-family:var(--ui);font-size:14px;line-height:1.45}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:12.5px;color:var(--muted)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-family:var(--ui);font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.pill.no{color:var(--badc)} .pill.yes{color:var(--good)} .pill.q{color:var(--muted)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;font-family:var(--ui);font-size:13.5px;margin:6px 0 12px}
+.calc label{display:flex;flex-direction:column;gap:2px}
+.calc label span{display:flex;justify-content:space-between}
+.calc input{width:100%;accent-color:#041840}
+.hero{font-family:var(--display);font-weight:700;font-size:40px;line-height:1;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.herosub{font-family:var(--ui);font-size:13.5px;color:var(--muted);margin:0 0 8px}
+button.reset{font-family:var(--ui);font-size:13px;padding:5px 10px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;cursor:pointer}
+.refs{font-family:var(--ui);font-size:13.5px;line-height:1.5;padding-left:20px}
+.refs li{margin-bottom:7px}
+.small{font-family:var(--ui);font-size:13.5px;color:var(--muted)}
+@media (max-width:600px){ body{font-size:16px} .calc{grid-template-columns:1fr} }
+@media print{ body{background:#fff} .page{padding:0} nav.toc,button.reset,details.tv{display:none} figure{break-inside:avoid} h2{break-after:avoid} }
+
+/* elliotroth.com edition: self-hosted type, one type family pair, upright only */
+@font-face{font-family:"Jost";font-style:normal;font-weight:400 700;font-display:swap;src:url("/assets/fonts/jost-latin.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400 700;font-display:swap;src:url("/assets/fonts/source-sans-3-latin.woff2") format("woff2")}
+:root{--display:Futura,"Futura PT","Jost","Century Gothic","Avenir Next",system-ui,sans-serif;--body:"Source Sans 3","Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--ui:var(--body);--mono:var(--body)}
+i,em,cite,figcaption i{font-style:normal}
+.er-back{font-family:var(--body);font-size:14px;margin:0 0 14px}
+</style>
+</head>
+<body>
+<div class="tip" id="tip"></div>
+<div class="page">
+<div class="col">
+  <p class="kicker">Preprint, not peer reviewed. Version 1, December 2026</p>
+  <h1>The forelimbs of <i>Tyrannosaurus rex</i> were not wings: a biomechanical and comparative test, with the questions that remain open</h1>
+  <p class="meta">Author: Elliot Roth</p>
+  <p class="meta">Companion interactive model: <a href="/research/trex-arms/model/">T. rex arm wing test</a></p>
+  <p class="status">Read this as a working paper. The calculations are simple and deliberately generous to the wing idea. Several inputs are assumptions, and each is labelled. Literature was read partly as abstracts. The analysis and text were prepared with the help of an AI assistant (Claude) and have not been checked by a specialist.</p>
+
+  <div class="abstract">
+    <h2>Abstract</h2>
+    <p>The arms of <i>Tyrannosaurus rex</i> are built from the same bones as a bird's wing, which invites the question of whether they were small wings. We split that question into five meanings and test each. (1) Flight or gliding: at a sprint, fully feathered arms would lift about 0.07% of body weight. About 1,300 m² of wing would be needed against roughly 1 m² available. Pushing every input in favour of wings at once reaches about 4%. The upper arm bone would be overloaded about 11 times, and flight feathers could not be made strong enough or fitted on the forearm. (2) Balance: the arms could tilt the body by about 0.006°. (3) A withered wing: tyrannosaur ancestors had long grasping arms, not wings. Three joined tyrannosaur arms are preserved with the elbow at 79° to 143°, above the 31° typical of fossil birds. One of the three falls where birds and reptiles overlap. (4) Display: the arms would cover 0.67% of body length squared, below an emu. They grow more slowly than the body, the opposite of most display structures. Bones cannot exclude display. (5) Shared ancestry with wings: true. We conclude the arms were not wings in any working sense. We list seven open questions, each with a fossil test that could change part of this conclusion. Preserved skin from the arm is the most important.</p>
+  </div>
+
+</div>
+<figure id="fig0" class="viz">
+  <h4>Graphical abstract</h4>
+  <div class="plot" id="p0"></div>
+  <figcaption><b>a</b>, Side view of the model animal with the arm highlighted. The body outline is schematic. The arm is drawn to scale. <b>b</b>, Each symbol is one model animal (n = 14) at its top speed. Filled symbols use measured wing area and body mass. Open symbols use assumed values. The tyrannosaur values assume a full fan of arm feathers, which no fossil shows. <b>c</b>, The two squares share one scale. What the bones cannot settle is display, because no skin is known from the arm.</figcaption>
+</figure>
+<div class="col">
+  <nav class="toc"><a href="#intro">1 Introduction</a><a href="#methods">2 Methods</a><a href="#results">3 Results</a><a href="#discussion">4 Discussion</a><a href="#open">5 Open questions</a><a href="#limits">6 Limitations</a><a href="#refs">References</a></nav>
+
+  <h2 id="intro">1. Introduction</h2>
+  <p>Birds are living theropod dinosaurs, and tyrannosaurs are close relatives of the line that led to them. The upper arm bone, the two forearm bones and the fingers of <i>T. rex</i> match, bone for bone, the skeleton inside a bird's wing. Some relatives of <i>T. rex</i> carried simple feathers. It is therefore reasonable to ask whether the famously small arms were small wings.</p>
+  <p>The question hides five different claims, and they need different evidence:</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Meaning</th><th>What it would require</th></tr></thead>
+    <tbody>
+      <tr><td>A. A limb that flies or glides</td><td>Enough lift, a bone and feathers that survive the load, a shoulder that can make the stroke</td></tr>
+      <tr><td>B. A limb that helps balance or turning</td><td>Enough force to change the body's motion</td></tr>
+      <tr><td>C. A withered wing</td><td>Ancestors that had working wings</td></tr>
+      <tr><td>D. A display structure</td><td>Visibility, and the growth pattern of a signal</td></tr>
+      <tr><td>E. The same limb as a wing by descent</td><td>Matching bones in related animals</td></tr>
+    </tbody>
+  </table></div>
+  <p>We test A to D and treat E as established. Throughout, the wing idea is given its best case. The arms are assumed to carry a full fan of feathers, although no feathers are known from any <i>T. rex</i> arm.</p>
+
+  <h2 id="methods">2. Methods</h2>
+  <h3>2.1 Model animal</h3>
+  <p>The model is a rigged three-dimensional skeleton scaled to a 12 m adult of 8,400 kg. Arm reach is set from measured bones (upper arm 385 mm in the specimen FMNH PR 2081). Other tyrannosaurs, growth stages, early birds and living birds are produced by rescaling, with arm length taken from measured specimens where these exist. The model is available at the link above.</p>
+  <h3>2.2 Lift</h3>
+  <p>Lift = ½ × air density × speed² × lift coefficient × wing area. We use air density 1.225 kg/m³, a lift coefficient of 1.6 (high for a real wing). The adult has a sprint speed of 8 m/s. Wing area is the combined area of both feathered arms (0.97 m² for the adult). The result is given as a share of body weight.</p>
+  <h3>2.3 Bone and feather strength</h3>
+  <p>The upper arm bone is treated as a hollow round tube fixed at the shoulder, with body weight shared between the two hands. Bending stress is compared with a bone strength of 150 MPa and a safety factor of 2. Adult width is 52 mm, from an average measured circumference of 163 mm in seven specimens (Larson 2008, Table 8.5). For feathers, each arm is given 26 flight feathers in the pattern of <i>Archaeopteryx</i>. Each feather is a solid keratin rod (200 MPa), which is the strongest possible shaft.</p>
+  <h3>2.4 Elbow angle</h3>
+  <p>Flying birds have a fold of skin with a muscle and tendon along the front of the wing that stops the elbow from straightening fully. Fossil skeletons buried with joints still connected preserve this limit (Uno and Hirasawa 2023). That study measured 35 fossil skeletons of modern-type birds and 71 fossil reptiles outside the dinosaurs. We took their published values for two tyrannosaurs. We added one measurement of our own, from a public photograph of the <i>Nanotyrannus</i> skeleton NCSM 40000 (Zanno and Napoli 2025). The authors caution that one specimen records one posture, so their conclusions are drawn for groups, not single animals.</p>
+  <h3>2.5 Bone cross-sections</h3>
+  <p>For 140 living bird species we used CT measurements of the upper arm bone at mid-shaft (Alfieri et al. 2025, supplementary data). The measurements are bone length, total cross-section area, and the share of that area filled by bone. Width is expressed as the diameter of a circle of equal area. The <i>T. rex</i> point uses the measured width and a wall thickness estimate, so its bone fill (about 80%) is calculated, not scanned.</p>
+  <h3>2.6 Display</h3>
+  <p>Visibility is scored as wing or arm area divided by body length squared. Growth is taken from the trend of arm length against body size within tyrannosaur growth series.</p>
+
+  <h3>2.7 Family tree and rearranged arm</h3>
+  <p>The family tree uses the branching order of Brusatte and Carr (2016), with one skeleton per animal. That study left <i>Nanotyrannus</i> out as a juvenile <i>T. rex</i>. Its placement here, outside the family of large late tyrannosaurs, follows Zanno and Napoli (2025) and is disputed by other authors. Arm lengths, finger counts and preserved body covering are placed beside each name. For the rearranged arm, we used three lengths from a mounted skeleton based mainly on the specimen MOR 555 (Padian 2022): upper arm 37 cm, forearm 20 cm, second finger 25 cm. We laid them in a straight line and gave them a feather fan of the same form as in 2.1. Lift was recalculated from the new area with the equation in 2.2.</p>
+  <h3>2.8 Figures</h3>
+  <p>Figures follow the conventions of the Iris scientific visualization skills (Steenwyk, github.com/JLSteenwyk/iris). Each panel has one job. A drawing of what was measured sits beside the data where that helps. Every individual record is shown. Measured values (filled symbols) are kept apart from assumed or calculated ones (open symbols). The graphical abstract follows the Iris graphical-abstract guidance: one observation shown in context, on its true scale, with its main qualification. Groups keep one colour and one shape in every figure. They use the Iris <code>deep_three</code> palette (navy circle, rose diamond, gold square). No distinction rests on colour alone. That palette is an Iris design. Iris builds on the colour-blind-friendly palettes of ggpubfigs (Steenwyk and Rokas 2021), which are not used here. The figures are drawn in the browser as vector graphics from the values listed under each one. They were not rendered with the Iris Python or R templates, and no reader study was run.</p>
+
+  <h2 id="results">3. Results</h2>
+  <h3>3.1 The arms cannot produce useful lift</h3>
+  <p>An adult's feathered arms lift 0.074% of its weight at a full sprint. Supporting the body would need about 1,300 m² of wing, more than a thousand times what is there. Animals that do fly or glide sit at or above 100% on the same calculation (Figure 1). The hatchling, the most favourable growth stage, reaches 0.8%.</p>
+</div>
+
+<figure id="fig1" class="viz">
+  <h4>Figure 1. Share of body weight the wings or arms can lift</h4>
+  <p class="sub">At each animal's top running, gliding or swimming speed. Logarithmic scale: each step is ten times the last.</p>
+  <div class="plot" id="p1"></div>
+  <details class="tv"><summary>Show as table</summary><div id="t1"></div></details>
+  <figcaption>Each symbol is one model animal (n = 14), placed at its top running, gliding or swimming speed. Colour and shape give the group. Filled symbols use a measured wing area and body mass. Open symbols use an assumed wing area or body size. The dashed line marks full support of body weight. All tyrannosaur values assume a full fan of arm feathers, which no fossil shows. The penguin value is for air. In water its flippers produce a force near body weight.</figcaption>
+</figure>
+
+<div class="col">
+  <p>The result does not depend on fine choices. Figure 2 lets every input be changed. Doubling speed, tripling arm area, halving body mass, and raising both air density and the lift coefficient by half, all together, gives about 4%.</p>
+</div>
+
+<figure id="fig2" class="viz">
+  <h4>Figure 2. Try to make the arms fly</h4>
+  <p class="sub">Move any input. The starting values are those used in this paper.</p>
+  <div class="calc" id="calc"></div>
+  <div class="hero" id="heroV">0.074%</div>
+  <p class="herosub" id="heroS">of body weight lifted. Wing area needed for full support: 1,314 m².</p>
+  <div class="plot" id="p2"></div>
+  <button class="reset" id="reset">Reset to paper values</button>
+  <figcaption>The diamond shows the lifted share on a log axis from 0.01% to 100%. Starting values are those used in this paper. No combination within published ranges for mass and speed comes near the right-hand end.</figcaption>
+</figure>
+
+<div class="col">
+  <h3>3.2 The bone and the feathers would fail</h3>
+  <p>If the arms did carry the body, the upper arm bone would be loaded to about 11 times its safe limit. Its safe load at the hand is about 1.3% of body weight (roughly 110 kg). Each of the 26 flight feathers would have to carry about the weight of two adult people on a shaft several centimetres thick. The 14 forearm shafts laid side by side would need more than twice the length of the forearm. For comparison, the same calculation gives <i>Archaeopteryx</i> a shaft under a millimetre thick, close to its fossils.</p>
+  <h3>3.3 The joints are not wing joints</h3>
+  <p>The shoulder socket faces down and back, so the arm cannot be raised above the back for a flight stroke. The elbow gives a further test (Figure 3). Fossil skeletons of modern-type birds are preserved with the elbow at a middle value of 31° (n = 35). Fossil reptiles without the wing fold lie at 138° (n = 71). Maniraptoran dinosaurs, the group that includes birds, stay under 110° (Uno and Hirasawa 2023). Three tyrannosaur arms preserved with joints connected lie at 79°, 111° and about 143°. All three are above the bird value. The evidence is suggestive, not decisive. The bird and reptile samples overlap between about 32° and 92°, so 79° could belong to either. The 111° value sits at the study's cut-off for the absence of a wing fold. Only the third value, measured here from a photograph, lies clearly in the reptile range.</p>
+</div>
+
+<figure id="fig3" class="viz">
+  <h4>Figure 3. Elbow angle preserved in fossil arms with joints connected</h4>
+  <p class="sub">A small angle means a folded, wing-like arm. A large angle means a nearly straight arm.</p>
+  <div class="plot" id="p3"></div>
+  <details class="tv"><summary>Show as table</summary><div id="t3"></div></details>
+  <figcaption><b>a</b>, Arms drawn with the elbow at the stated angle. Bone lengths are schematic. <b>b</b>, Reference groups show the middle value, with a line to the quartile nearest the other group (Uno and Hirasawa 2023). Both reference groups are fossil skeletons, not living animals. Each tyrannosaur symbol is one specimen (n = 3). The <i>Nanotyrannus</i> value was measured for this paper from one slanted photograph with the forearm partly buried. Its line is a likely range, not a statistical interval.</figcaption>
+</figure>
+
+<div class="col">
+  <h3>3.4 The ancestors had grasping arms, and the arm shrank from there</h3>
+  <p>A withered wing needs winged ancestors. The earliest well-known tyrannosaur relatives, <i>Guanlong</i> and <i>Dilong</i>, had long arms with three clawed, grasping fingers. <i>Dilong</i> preserves simple hair-like filaments, not vaned feathers (Bell et al. 2017). No body covering is preserved in <i>Guanlong</i>. The upper arm then shortened against the thigh through the family (Figure 4). One published rule calls a structure vestigial on two conditions (Senter 2010). It is reduced to a third or less against neighbouring bones, when compared with three successive related groups. It has also lost its form at the far end. The arm as a whole does not qualify: it roughly halved, and it kept two working clawed fingers. Only the third finger, reduced to a splint, meets the rule. Not all authors agree: one study of claw mechanics refers to the <i>T. rex</i> arm as a functional vestigial structure (Qin et al. 2023).</p>
+</div>
+
+<figure id="fig4" class="viz">
+  <h4>Figure 4. Upper arm length as a share of thigh length</h4>
+  <p class="sub">Early relatives at the top, <i>T. rex</i> at the bottom. One skeleton per animal.</p>
+  <div class="plot" id="p4"></div>
+  <details class="tv"><summary>Show as table</summary><div id="t4"></div></details>
+  <figcaption>Each row is one skeleton, early relatives at the top. The grey bar is the thigh bone, set to 100%. The coloured bar is the upper arm bone of the same skeleton on the same scale. The arm shortened by about half relative to the leg, starting from a grasping arm. Open bar: <i>Nanotyrannus</i> lengths are approximate.</figcaption>
+</figure>
+
+<div class="col">
+  <h3>3.5 Bone build: dense like a hard-working limb, with a correction</h3>
+  <p>We expected withered wings to have slender, hollow bones. The data do not support that (Figure 5). Measured against bone length, the emu sits in the middle of the flying birds and the kiwi near their dense, slender edge. The source study does find both unusually slender once body size is taken into account (Alfieri et al. 2025). What stands out instead is a small group with very dense bone: a penguin, a shearwater, a diving petrel and a murre. All four drive their wings through water. The <i>T. rex</i> upper arm, at about 80% bone (a calculated value), lies with that group. Only the Humboldt penguin (84%) and a shearwater (81%) are denser. The emu, kiwi and flightless cormorant are far lower (50% to 61%).</p>
+  <p>This supports a limb that carried high forces. It does not by itself separate "wing" from "arm", and thick-walled limb bones may simply be normal for a large land dinosaur. Other evidence points the same way: healed injuries in the shoulder girdle and strong muscle scars. Variation between individuals in upper arm girth (about 8%, n = 7) is similar to that of the thigh bone (about 8%, n = 17). Both values are calculated from Larson 2008, Table 8.5. The source study reads the dense bone of the diving birds mainly as ballast against buoyancy.</p>
+</div>
+
+<figure id="fig5" class="viz">
+  <h4>Figure 5. Upper arm bone build in 140 living birds and <i>T. rex</i></h4>
+  <p class="sub">Across: how stout the bone is (width as a share of length). Up: how much of the cross-section is bone.</p>
+  <div class="plot" id="p5"></div>
+  <details class="tv"><summary>Show labelled points as table</summary><div id="t5"></div></details>
+  <figcaption><b>a</b>, Cross-sections drawn so that the dark ring covers the stated share of the section. <b>b</b>, Each symbol is one scanned specimen of one species (n = 140 birds, Alfieri et al. 2025). Dashed lines mark the middle values for all 140 birds. Emu and the flightless cormorant sit among flying birds, and the kiwi at their dense edge. The stout birds at far right are hummingbirds and a swift. For <i>T. rex</i> the width is the mean of seven specimens, each measured as girth against its own length (Larson 2008). The bone fill is calculated from an estimated wall, so its symbol is open. Hover any point for the species.</figcaption>
+</figure>
+
+<div class="col">
+  <h3>3.6 Display: small, and growing the wrong way</h3>
+  <p>Birds that display with their wings present large surfaces (Figure 6). A feathered <i>T. rex</i> arm would cover 0.67% of body length squared, below the emu. Display structures usually grow faster than the body and appear at maturity. Tyrannosaur arms grow more slowly than the body (a trend of −0.126 across growth series), so juveniles have the relatively longest arms. There is no known change in arm form at maturity, and no reliable difference between the sexes.</p>
+  <p>One caution runs the other way. In the club-winged manakin, males have a solid forearm bone more than three times the usual volume (Bostwick et al. 2012, two males scanned). The authors attribute it to mate choice for wing-made sound. A heavy arm bone is therefore not proof of grasping. In that bird, though, the heavy bone sits in a wing still used for normal flight, with enlarged feathers attached to it.</p>
+</div>
+
+<figure id="fig6" class="viz">
+  <h4>Figure 6. How visible the wings or arms are</h4>
+  <p class="sub">Wing or arm area as a share of body length squared. Logarithmic scale.</p>
+  <div class="plot" id="p6"></div>
+  <details class="tv"><summary>Show as table</summary><div id="t6"></div></details>
+  <figcaption>Each symbol is one model animal (n = 13). Filled symbols use a measured wing area. Open symbols use an assumed area. Display wings lie between about 20% and 80%. The peacock value counts wings only. Its fanned train adds two to three times its body length squared. The <i>T. rex</i> value assumes a full fan of arm feathers.</figcaption>
+</figure>
+
+<div class="col">
+  <h3>3.7 The arm on the family tree</h3>
+  <p>Placing the arm on the family tree shows the order of events (Figure 7). Wings, meaning arms with vaned feathers, appear on the bird line, which split from the tyrannosaur line before either had them. On the tyrannosaur line the arm starts at more than half the length of the thigh with three working fingers. It then shortens and loses the third finger. At no point on that line does a fossil show a wing.</p>
+</div>
+<figure id="fig7" class="viz">
+  <h4>Figure 7. Arm change on the tyrannosaur family tree</h4>
+  <div class="plot" id="p7"></div>
+  <figcaption>Each row is one animal, represented by one skeleton (n = 7). The branching order of the tyrannosaurs other than <i>Nanotyrannus</i> follows Brusatte and Carr (2016). The dashed <i>Nanotyrannus</i> branch follows Zanno and Napoli (2025), whose placement is disputed. Branch lengths carry no meaning, and ages are approximate. Solid bars on branches are inferred changes, not observations. Filled symbols are measured lengths. Open symbols are approximate. Finger marks show working fingers in black and a splint in grey. "Covering found" lists what fossils of that animal preserve anywhere on the body. No large late tyrannosaur preserves skin from the arm (Bell et al. 2017).</figcaption>
+  <details class="tv"><summary>Show as table</summary><div id="t7"></div></details>
+</figure>
+<div class="col">
+  <h3>3.8 Rearranging the arm bones as a wing</h3>
+  <p>Restorations of this arm have been wrong before. An early museum mount gave <i>T. rex</i> three fingers by analogy with <i>Allosaurus</i>. A <i>Gorgosaurus</i> described in 1914 and later a complete <i>T. rex</i> arm then showed two (American Museum of Natural History, Smithsonian Magazine). So it is fair to ask whether a different arrangement of the same bones would make a wing. The order of the bones cannot change, because arms are known with the joints still connected. The pose can. Figure 8 lays the three segments of one arm out straight and spreads a feather fan behind them.</p>
+</div>
+<figure id="fig8" class="viz">
+  <h4>Figure 8. The arm bones as mounted and rearranged as a wing</h4>
+  <div class="plot" id="p8"></div>
+  <figcaption><b>a</b>, Upper arm, forearm and second finger of a mounted skeleton based mainly on the specimen MOR 555. They are drawn to one scale with the elbow bent as in a mounted skeleton. Lengths are approximate values from a mounted skeleton (Padian 2022). <b>b</b>, The same three segments in a straight line. The shaded fan is the feather area assumed throughout this paper. The larger dashed outline assumes feathers as long as the whole arm. Bone shapes are schematic. No feathers are known from any <i>T. rex</i> arm.</figcaption>
+</figure>
+<div class="col">
+  <div class="tablewrap"><table>
+    <thead><tr><th>Arrangement</th><th class="num">Wing area, both sides</th><th class="num">Share of body weight lifted at a sprint</th></tr></thead>
+    <tbody>
+      <tr><td>Feather fan assumed in this paper</td><td class="num">0.97 m²</td><td class="num">0.074%</td></tr>
+      <tr><td>Arm straight, feathers as long as the arm</td><td class="num">1.34 m²</td><td class="num">0.10%</td></tr>
+      <tr><td>Arm straight, feathers twice as long as the arm</td><td class="num">2.69 m²</td><td class="num">0.21%</td></tr>
+      <tr><td>Leg bones used as the wing instead (about 3.1 m a side)</td><td class="num">19.2 m²</td><td class="num">1.5%</td></tr>
+      <tr><td>Needed to carry the body</td><td class="num">1,314 m²</td><td class="num">100%</td></tr>
+    </tbody>
+  </table></div>
+  <p>Pose barely matters. Lift depends on wing area, and area is capped by bone length. The best arrangement of the real arm bones lifts about a fifth of one percent of body weight. Even the longest bones in the skeleton would lift about 1.5%. To carry the body, each arm bone would need to be about 37 times longer. The proportions are also unlike a wing. The upper arm is the longest segment (45% of the total). A wing carries its flight feathers on the forearm and hand.</p>
+  <h3>3.9 Does the rearranged arm help any other idea?</h3>
+  <p>The same rearrangement was checked against the other proposed uses. The values in the third column are scaled from the model results by wing area and were not rerun.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Proposed use</th><th>Arm as mounted</th><th>Spread as a wing</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td>Flight or gliding</td><td>Lifts 0.074% of weight</td><td>0.10% to 0.21%</td><td><span class="pill no">Still fails</span></td></tr>
+      <tr><td>Balance or turning</td><td>Tilts the body 0.006°</td><td>About 0.008° to 0.016°</td><td><span class="pill no">Still fails</span></td></tr>
+      <tr><td>Display</td><td>0.67% of body length squared</td><td>0.93% to 1.9%</td><td><span class="pill q">Slightly better</span></td></tr>
+      <tr><td>Gripping a mate</td><td>Hands point inward and forward</td><td>Hands point out to the side</td><td><span class="pill no">Worse</span></td></tr>
+      <tr><td>Holding prey</td><td>Hand reaches 42% of the way to the snout</td><td>Hand points away from the mouth</td><td><span class="pill no">Worse</span></td></tr>
+      <tr><td>Striking or slashing</td><td>Short swing close to the body</td><td>Longest reach, 0.82 m</td><td><span class="pill q">Longer reach, weakest bone position</span></td></tr>
+    </tbody>
+  </table></div>
+  <p>Display gains the most and still falls short. The spread arm moves from below an emu (1.0%) to about a dodo (2.0%). Birds that display with their wings sit between about 20% and 80% (Figure 6). Grasping gets worse for two reasons: the hand points away from a partner or the mouth. A straight arm is also the weakest position for the bone, because a load at the hand bends the upper arm most. Whether the animal could hold this pose at all is doubtful and was not tested here.</p>
+
+  <h3>3.10 Dense bone in other dinosaurs: diving or carrying weight</h3>
+  <p>The densest wing bones in Figure 5 belong to birds that swim with their wings. That raises the question of whether dense bone marks a diver among dinosaurs too. One study compared thigh and rib bone density across living and extinct animals and found dense bone in two fish-eating dinosaurs (Fabbri et al. 2022).</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Dinosaur</th><th>Bone density reported</th><th>Reading</th></tr></thead>
+    <tbody>
+      <tr><td><i>Spinosaurus</i></td><td>Dense</td><td>Foraged underwater (Fabbri et al. 2022)</td></tr>
+      <tr><td><i>Baryonyx</i></td><td>Dense</td><td>Foraged underwater (Fabbri et al. 2022)</td></tr>
+      <tr><td><i>Suchomimus</i>, a close relative of both</td><td>Not dense</td><td>Did not dive (Fabbri et al. 2022)</td></tr>
+      <tr><td><i>T. rex</i> and other land predators</td><td>Not dense: open marrow cavity in the thigh bone (Fabbri et al. 2022)</td><td>Land animal</td></tr>
+      <tr><td>Sauropods</td><td>Dense thigh bones, with spongy bone filling the marrow cavity; ribs not affected (Fabbri et al. 2022)</td><td>Weight-bearing, not diving</td></tr>
+    </tbody>
+  </table></div>
+  <p>Two cautions apply. A reanalysis found problems with the data, the lifestyle categories and the statistical method. It concluded that the diving result does not hold (Myhrvold et al. 2024). And dense bone has two causes: ballast for diving and support for great weight (Fabbri et al. 2022, Myhrvold et al. 2024). The second is the better fit for <i>T. rex</i>. Nothing in its skeleton or diet suggests an aquatic life, and the arm would be as useless a paddle as it is a wing. The arm's 80% bone fill is also a calculated value, not a measurement. A scan of a tyrannosaur arm bone would show which kind of dense bone it is.</p>
+  <h3>3.11 Reduced limbs are usually reused</h3>
+  <p>A reduced limb is rarely a useless one. Living and extinct animals put shrunken limbs to new uses, which fall into four groups: mating, fighting, moving in a new medium, and signalling.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Animal</th><th>Reduced part</th><th>New use</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Whales and dolphins</td><td>Hip bones, with no hind legs</td><td>Anchor the muscles that move the penis. Size and shape track mating system, inferred from testes size, in 130 animals of 29 species</td><td>Dines et al. 2014</td></tr>
+      <tr><td>Solitaire</td><td>Wing</td><td>Club for fighting</td><td>Hume and Steel 2013</td></tr>
+      <tr><td>Penguins</td><td>Wing</td><td>Paddle for swimming underwater</td><td>Ksepka et al. 2015</td></tr>
+      <tr><td>Ostrich</td><td>Wing</td><td>Sexual display, locomotion and fanning</td><td>Farlie et al. 2017</td></tr>
+      <tr><td>Pythons and boas</td><td>Hind limbs reduced to spurs</td><td>Spurs are rubbed on the partner in courtship, a habit inferred to be ancestral for the group. Spur poking in male combat is recorded in boas and one python</td><td>Senter et al. 2014</td></tr>
+      <tr><td>Alvarezsaurs such as <i>Mononykus</i></td><td>Arm reduced to one large clawed finger, with the others reduced or lost</td><td>Digging into hard material, probably for insects. Joint range allows digging strokes, and muscle leverage resembles that of digging mammals. Efficient digging appears only in late members of the group</td><td>Leedham et al. 2026; Qin et al. 2023; Senter 2023</td></tr>
+      <tr><td>Abelisaurs such as <i>Carnotaurus</i></td><td>Arms more reduced against the body than those of <i>T. rex</i>; vestigial below the elbow by Senter's rule</td><td>Not known. No grasping ability (Delcourt 2018). Muscle scars show the arm was not functionless. Display, stimulating a partner or clasping during mating have been suggested without a test (Burch 2017, on <i>Majungasaurus</i>)</td><td>Burch 2017; Delcourt 2018; Senter 2010</td></tr>
+    </tbody>
+  </table></div>
+  <p>The whale case shows how such a use can be tested. Hip bones that looked like leftovers turned out to be larger in species with more intense competition for mates. A rib used as a control showed no such pattern (Dines et al. 2014). The same design, comparing arm robustness with a marker of mating behaviour across species, cannot yet be run for tyrannosaurs. Too few arms are known, and sex cannot be told from most skeletons.</p>
+  <p>Two points from these studies bear on <i>T. rex</i>. In abelisaurs, the other group of large predators with tiny arms, reduction also began at the far end of the limb (Pol and Rauhut 2012, from one early skeleton, and Burch 2017). This is the same direction seen on the tyrannosaur line in 3.4 and 3.7. And the abelisaur arm, which is more reduced than that of <i>T. rex</i>, still kept many separate muscles for the wrist and fingers (Burch 2017). A small arm with strong muscle scars is therefore a repeated pattern in large predatory dinosaurs, and in neither group does it involve a wing.</p>
+
+  <h3>3.12 Bone density: measured values and projections</h3>
+  <p>The bird scans can be sorted by how each species uses its wings (Figure 9a). Birds that swim with their wings have denser wing bones than all other birds (middle value 58.5% against 42.2%, one-sided Mann-Whitney test, p = 0.00002, n = 9 and 131). Birds that swim with their feet do not differ from ordinary fliers (47.2% against 41.8%, p = 0.22). Dense bone therefore goes with using the wing in water, not with living on water. Only two species reach 80%: a shearwater and a penguin.</p>
+  <p>For <i>T. rex</i> only the outside of the upper arm bone is measured (52 mm across, 385 mm long). This makes it stouter than 97% of the bird bones. Its wall thickness is unknown. Figure 9b therefore projects the bending strength of the bone across every possible bone fill.</p>
+</div>
+<figure id="fig9" class="viz">
+  <h4>Figure 9. Bone fill by wing use, and what bone fill would mean for the <i>T. rex</i> arm</h4>
+  <div class="plot" id="p9"></div>
+  <figcaption><b>a</b>, Each symbol is one scanned species (n = 140), grouped by the wing use recorded in the source study. Vertical bars mark the middle value of each row. Points are spread vertically only to separate them. The bottom row is not a measurement. The dashed line spans the possible range for <i>T. rex</i> and the open symbol is the value assumed in the model. <b>b</b>, Projected safe load at the hand for a tube 52 mm across, for any bone fill. All points are calculations, so all are open. Assumed: bone strength 150 MPa, safety factor 2, arm length 0.9 m.</figcaption>
+  <details class="tv"><summary>Show as table</summary><div id="t9"></div></details>
+</figure>
+<div class="col">
+  <p>Two results follow. First, filling the bone barely helps. Going from the typical bird value (43%) to the model value (80%) uses 85% more bone and adds 41% to the safe load. Most bending strength comes from the outer wall. Second, hollowing the bone would barely save weight: about 0.6 kg per arm on an animal of 8,400 kg. This assumes a bone density of 1,900 kg per cubic metre. A flying bird gains from a light wing bone. <i>T. rex</i> would gain nothing measurable. A thick-walled arm bone is therefore best read as the absence of pressure to be light, not as an adaptation for diving or flight.</p>
+  <p>The wing verdict does not depend on the unknown wall. Across the whole range the hand could safely carry 80 to 117 kg, between 1.0% and 1.4% of body weight.</p>
+
+  <h2 id="discussion">4. Discussion</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Meaning of "wing"</th><th>Verdict</th><th>Main evidence</th></tr></thead>
+    <tbody>
+      <tr><td>A. Flies or glides</td><td><span class="pill no">Rejected</span></td><td>Lift 0.07% of weight; bone overloaded 11 times; feathers cannot be built; shoulder cannot make the stroke</td></tr>
+      <tr><td>B. Balance or turning</td><td><span class="pill no">Rejected</span></td><td>Tilt of 0.006° at a sprint; fails at every growth stage modelled</td></tr>
+      <tr><td>C. Withered wing</td><td><span class="pill no">Rejected</span></td><td>No winged ancestor; arm halved, not reduced to a third; working hand retained; elbows not folded</td></tr>
+      <tr><td>D. Display</td><td><span class="pill q">Unlikely, not excluded</span></td><td>Very small; grows more slowly than the body; ordinary variation. No skin or colour evidence either way</td></tr>
+      <tr><td>E. Same limb as a wing by descent</td><td><span class="pill yes">Accepted</span></td><td>Matching bones; shared ancestry with birds</td></tr>
+    </tbody>
+  </table></div>
+  <p>The rejections of A and B rest on physics and joint shape. They fail by factors of ten to a thousand and do not depend on feathers, family trees or rare fossils. The rejection of C rests on the fossil record of early tyrannosaurs, which is thinner. It would be reopened by a single early relative with vaned arm feathers.</p>
+  <p>Two arguments often made against wings should be dropped. A clawed, unfused hand and the absence of feather anchor bumps on the forearm are both shared with <i>Archaeopteryx</i>, which had wings. Neither carries weight here.</p>
+  <p>What the arms were for is a separate question and is not settled by this paper. The dense bone, muscle scars and healed injuries point to a limb that worked hard over a short reach. In the companion model the adult hand reaches 42% of the way to the snout tip, which limits any role in feeding.</p>
+  <p>Studies of living birds suggest how such an arm could arise without any wing stage. Flightless birds shrink their wings in more than one way. In the emu the limb bud starts to grow late. The result is a very small wing with a single finger (Young et al. 2019, Farlie et al. 2017, de Bakker et al. 2013). In the ostrich the wing grows at a rate normal for flying birds and keeps three fingers, but the body outgrows it (Faux and Field 2017). The same has been proposed for steamer ducks, which are heavier with relatively short wings (Faux and Field 2017, Campagna et al. 2019). The Galapagos cormorant keeps every bone and finger, but its wing stops growing early (Burga et al. 2017). Faux and Field group it with the emu. Across flightless birds the DNA changes involved lie mostly in regulatory regions, not in the genes themselves (Sackton et al. 2019). The <i>T. rex</i> arm is complete and well formed and falls behind the body during growth. That fits the ostrich pattern or the cormorant pattern better than the emu one, and growth rings could tell those two apart (open question 5). This is an analogy only. No tyrannosaur DNA exists.</p>
+
+  <h2 id="open">5. Open questions</h2>
+  <p>Each row gives a test and the result that would change part of the conclusion.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Question</th><th>Why it is open</th><th>Test</th><th>Result that would change the conclusion</th></tr></thead>
+    <tbody>
+      <tr><td>1. Was the arm feathered?</td><td>Skin is known from the neck, hips and tail of <i>T. rex</i>, none from the arm</td><td>Search prepared and unprepared arm blocks for skin, including the <i>Nanotyrannus</i> specimen still partly in rock</td><td>Vaned feathers on the arm would reopen display (D). Scales would close it further</td></tr>
+      <tr><td>2. What did a hatchling's arm look like?</td><td>No hatchling arm is known. Its length here is projected from a growth trend</td><td>New embryo or hatchling finds</td><td>Proportionally much larger, feathered arms would reopen a juvenile balance role (B)</td></tr>
+      <tr><td>3. Is the straight elbow general?</td><td>Three specimens, one measured from a photograph</td><td>Measure every tyrannosaur arm preserved with joints connected, from the fossil</td><td>A tightly folded elbow would be evidence for a wing-type skin fold</td></tr>
+      <tr><td>4. How dense is the arm bone really?</td><td>Bone fill is calculated from an estimated wall</td><td>CT scan or thin section of a <i>T. rex</i> upper arm bone, and of other large theropods for comparison</td><td>A thin wall would weaken the hard-working-limb reading</td></tr>
+      <tr><td>5. Did the arm stop growing early?</td><td>The growth-pattern idea in Section 4 is untested</td><td>Compare yearly growth rings in an arm bone and a leg bone of one individual</td><td>Arm rings stopping before leg rings would point to an arm that stopped early (cormorant pattern). Rings stopping together would point to an arm simply outgrown (ostrich pattern)</td></tr>
+      <tr><td>6. Are there marks of display on the forearm?</td><td>The manakin shows display can reshape a forearm bone</td><td>Examine forearm bones for ridges or anchor bumps; compare arm variation with skull-ornament variation</td><td>Anchor structures would support display (D)</td></tr>
+      <tr><td>7. Did any early tyrannosaur have wing feathers?</td><td>Filaments are known; vaned arm feathers are not</td><td>New feathered specimens from the Jurassic and Early Cretaceous</td><td>Vaned arm feathers in an early relative would reopen the withered-wing reading (C)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="limits">6. Limitations</h2>
+  <ul>
+    <li>The lift, bone and feather calculations are first-order estimates, not flow or finite-element simulations.</li>
+    <li>Feathered arm area is assumed. No feathers are known from a <i>T. rex</i> arm.</li>
+    <li>Several comparison birds use assumed wing areas, masses or bone sizes (dodo, solitaire, <i>Hesperornis</i>, great argus, kiwi). For <i>Hesperornis</i> the wing was a rudimentary upper arm bone held against the body (Marsh 1880), so its values are upper bounds. They are marked in the figures.</li>
+    <li>One specimen per species in the bird bone data and in the arm-to-thigh comparison.</li>
+    <li>The <i>Nanotyrannus</i> elbow angle comes from a single oblique photograph.</li>
+    <li>Thick limb bone walls may be general in large land dinosaurs. We did not test other theropod arms or legs.</li>
+    <li>The shoulder socket direction, the muscle scar reading and the published ranges for body mass and speed were taken as generally reported. They were not rechecked against primary sources for this paper.</li>
+    <li>The <i>Archaeopteryx</i> arm ratio and the ages in Figure 7 were not checked against original sources. The <i>Nanotyrannus</i> placement was checked against the abstract of Zanno and Napoli (2025) only. Its bone lengths, finger count and state of preparation were not confirmed against the full paper. A publisher correction to that paper was not read.</li>
+    <li>The elbow test rests on three specimens. One lies where birds and reptiles overlap and one sits at the published cut-off, so only the photograph-based value is clearly outside the bird range.</li>
+    <li>Reference check. Every reference was compared with the claims made from it. Twenty-four were read in full text. Fabbri et al. (2022) was read as the accepted manuscript, Alfieri et al. (2025) and Sackton et al. (2019) as their preprint versions, and Campagna et al. (2019), de Bakker et al. (2013), Senter (2010) and Zanno and Napoli (2025) as abstracts only. The two web pages on the history of the mount were not checked against primary papers.</li>
+    <li>In 3.12 the wing-swimming group has nine species and the flightless land group two. Wing use follows the source study's table, matched by genus. Every <i>T. rex</i> value in Figure 9 is a projection.</li>
+    <li>The dense bone comparison in 3.10 rests on one disputed study (Fabbri et al. 2022). No density values were extracted. The use of abelisaur arms is unknown. Display is a suggestion only.</li>
+    <li>The rearranged arm uses approximate segment lengths from one mounted skeleton. Whether the shoulder and elbow allow that pose was not tested. The leg length in the area table is an approximate value.</li>
+    <li>The genetic comparison is by analogy with living birds and cannot be tested directly.</li>
+  </ul>
+
+  <h2>Data and code</h2>
+  <p>All calculations run in the companion model, where every input can be changed: <a href="/research/trex-arms/model/">T. rex arm wing test</a>. The values plotted here are listed under each figure.</p>
+
+  <h2 id="refs">References</h2>
+  <ol class="refs">
+    <li>Alfieri F, et al. (2025). Constrained variation in the internal architecture of avian wing bones. bioRxiv preprint (version used here). <a href="https://doi.org/10.1101/2025.08.07.669070">doi:10.1101/2025.08.07.669070</a>. Since published in Functional Ecology 39(12):3611-3627. <a href="https://doi.org/10.1111/1365-2435.70178">doi:10.1111/1365-2435.70178</a></li>
+    <li>American Museum of Natural History. How <i>T. rex</i> "lost" its third claw. <a href="https://www.amnh.org/explore/news-blogs/on-exhibit-posts/t-rex-third-claw">link</a></li>
+    <li>Bell PR, et al. (2017). Tyrannosauroid integument reveals conflicting patterns of gigantism and feather evolution. Biology Letters. <a href="https://doi.org/10.1098/rsbl.2017.0092">doi:10.1098/rsbl.2017.0092</a></li>
+    <li>Bostwick KS, et al. (2012). Massive, solidified bone in the wing of a volant courting bird. Biology Letters. <a href="https://doi.org/10.1098/rsbl.2012.0382">doi:10.1098/rsbl.2012.0382</a></li>
+    <li>Brusatte SL, Carr TD (2016). The phylogeny and evolutionary history of tyrannosauroid dinosaurs. Scientific Reports 6:20252. <a href="https://doi.org/10.1038/srep20252">doi:10.1038/srep20252</a></li>
+    <li>Burch SH (2017). Myology of the forelimb of <i>Majungasaurus crenatissimus</i> and (Theropoda, Abelisauridae) and the morphological consequences of extreme limb reduction. Journal of Anatomy 231(4):515-531. <a href="https://doi.org/10.1111/joa.12660">doi:10.1111/joa.12660</a></li>
+    <li>Burga A, et al. (2017). A genetic signature of the evolution of loss of flight in the Galapagos cormorant. Science. <a href="https://doi.org/10.1126/science.aal3345">doi:10.1126/science.aal3345</a></li>
+    <li>Campagna L, McCracken KG, Lovette IJ (2019). Gradual evolution towards flightlessness in steamer ducks. Evolution. <a href="https://doi.org/10.1111/evo.13758">doi:10.1111/evo.13758</a></li>
+    <li>de Bakker MAG, et al. (2013). Digit loss in archosaur evolution and the interplay between selection and constraints. Nature. <a href="https://doi.org/10.1038/nature12336">doi:10.1038/nature12336</a></li>
+    <li>Delcourt R (2018). Ceratosaur palaeobiology: new insights on evolution and ecology of the southern rulers. Scientific Reports 8:9730. <a href="https://doi.org/10.1038/s41598-018-28154-x">doi:10.1038/s41598-018-28154-x</a></li>
+    <li>Dines JP, et al. (2014). Sexual selection targets cetacean pelvic bones. Evolution 68(11):3296-306. <a href="https://doi.org/10.1111/evo.12516">doi:10.1111/evo.12516</a></li>
+    <li>Fabbri M, et al. (2022). Subaqueous foraging among carnivorous dinosaurs. Nature 603:852-857. <a href="https://doi.org/10.1038/s41586-022-04528-0">doi:10.1038/s41586-022-04528-0</a></li>
+    <li>Farlie PG, et al. (2017). Co-option of the cardiac transcription factor Nkx2.5 during development of the emu wing. Nature Communications. <a href="https://doi.org/10.1038/s41467-017-00112-7">doi:10.1038/s41467-017-00112-7</a></li>
+    <li>Faux C, Field DJ (2017). Distinct developmental pathways underlie independent losses of flight in ratites. Biology Letters. <a href="https://doi.org/10.1098/rsbl.2017.0234">doi:10.1098/rsbl.2017.0234</a></li>
+    <li>Hume JP, Steel L (2013). Fight club: a unique weapon in the wing of the solitaire. Biological Journal of the Linnean Society 110. <a href="https://julianhume.co.uk/wp-content/uploads/2010/07/Hume-Steel-solitaire-2013.pdf">link</a>. 110(1):32-44, <a href="https://doi.org/10.1111/bij.12087">doi:10.1111/bij.12087</a></li>
+    <li>Ksepka DT, et al. (2015). Bone histology in extant and fossil penguins. Journal of Anatomy. <a href="https://doi.org/10.1111/joa.12367">doi:10.1111/joa.12367</a></li>
+    <li>Larson P (2008). Variation and sexual dimorphism in <i>Tyrannosaurus rex</i>. In: <i>Tyrannosaurus rex, the Tyrant King</i>. Indiana University Press. Pages 102-128.</li>
+    <li>Leedham S, et al. (2026). Range of motion and myology support a digging function for the forelimbs of alvarezsauroid dinosaurs. Proceedings of the Royal Society B 293(2070). <a href="https://doi.org/10.1098/rspb.2026.0565">doi:10.1098/rspb.2026.0565</a></li>
+    <li>Marsh OC (1880). Odontornithes: a monograph on the extinct toothed birds of North America. <a href="https://archive.org/details/odontornithesmon00mars_0">link</a></li>
+    <li>Myhrvold NP, et al. (2024). Diving dinosaurs? Caveats on the use of bone compactness and pFDA for inferring lifestyle. PLoS One 19(3):e0298957. <a href="https://doi.org/10.1371/journal.pone.0298957">doi:10.1371/journal.pone.0298957</a></li>
+    <li>Padian K (2022). Why tyrannosaurid forelimbs were so short: an integrative hypothesis. Acta Palaeontologica Polonica 67. <a href="https://www.app.pan.pl/archive/published/app67/app009212021.html">link</a>. 67(1):63-76, <a href="https://doi.org/10.4202/app.00921.2021">doi:10.4202/app.00921.2021</a></li>
+    <li>Pol D, Rauhut OWM (2012). A Middle Jurassic abelisaurid from Patagonia and the early diversification of theropod dinosaurs. Proceedings of the Royal Society B 279:3170-5. <a href="https://doi.org/10.1098/rspb.2012.0660">doi:10.1098/rspb.2012.0660</a></li>
+    <li>Qin Z, et al. (2023). Functional space analyses reveal the function and evolution of the most bizarre theropod manual unguals. Communications Biology 6:181. <a href="https://doi.org/10.1038/s42003-023-04552-4">doi:10.1038/s42003-023-04552-4</a></li>
+    <li>Sackton TB, et al. (2019). Convergent regulatory evolution and loss of flight in paleognathous birds. Science. <a href="https://doi.org/10.1126/science.aat7244">doi:10.1126/science.aat7244</a></li>
+    <li>Senter P (2010). Vestigial skeletal structures in dinosaurs. Journal of Zoology. <a href="https://digitalcommons.uncfsu.edu/college_health_science_technology/268">link</a>. Journal of Zoology 280(1):60-71, <a href="https://doi.org/10.1111/j.1469-7998.2009.00640.x">doi:10.1111/j.1469-7998.2009.00640.x</a></li>
+    <li>Senter PJ (2023). Restudy of shoulder motion in the theropod dinosaur <i>Mononykus olecranus</i> (Alvarezsauridae). PeerJ 11:e16605. <a href="https://doi.org/10.7717/peerj.16605">doi:10.7717/peerj.16605</a></li>
+    <li>Senter P, Harris SM, Kent DL (2014). Phylogeny of courtship and male-male combat behavior in snakes. PLoS One 9(9):e107528. <a href="https://doi.org/10.1371/journal.pone.0107528">doi:10.1371/journal.pone.0107528</a></li>
+    <li>Smithsonian Magazine. How <i>Tyrannosaurus</i> lost a finger. <a href="https://www.smithsonianmag.com/science-nature/how-tyrannosaurus-lost-a-finger-165824277/">link</a></li>
+    <li>Steenwyk JL (2026). Iris: the art of scientific visualization, version 2.1.0. <a href="https://github.com/JLSteenwyk/iris">github.com/JLSteenwyk/iris</a></li>
+    <li>Steenwyk JL, Rokas A (2021). ggpubfigs: colorblind-friendly color palettes and ggplot2 graphic system extensions for publication-quality scientific figures. Microbiology Resource Announcements 10(44):e00871-21. <a href="https://doi.org/10.1128/MRA.00871-21">doi:10.1128/MRA.00871-21</a></li>
+    <li>Uno Y, Hirasawa T (2023). Origin of the propatagium in non-avian dinosaurs. Zoological Letters. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9951497">link</a>. Zoological Letters 9:4, <a href="https://doi.org/10.1186/s40851-023-00204-x">doi:10.1186/s40851-023-00204-x</a></li>
+    <li>Young JJ, et al. (2019). Attenuated Fgf signaling underlies the forelimb heterochrony in the emu. Current Biology. <a href="https://doi.org/10.1016/j.cub.2019.09.014">doi:10.1016/j.cub.2019.09.014</a></li>
+    <li>Zanno LE, Napoli JG (2025). <i>Nanotyrannus</i> and <i>Tyrannosaurus</i> coexisted at the close of the Cretaceous. Nature. <a href="https://doi.org/10.1038/s41586-025-09801-6">doi:10.1038/s41586-025-09801-6</a>. Nature 648:357-367. Publisher correction: Nature 650:E14 (2026), <a href="https://doi.org/10.1038/s41586-026-10185-4">doi:10.1038/s41586-026-10185-4</a></li>
+  </ol>
+  <p class="small">Most of the journal articles listed here were retrieved through PubMed, and each is linked by its DOI. Further sources for individual measurements are listed in the companion model.</p>
+</div>
+</div>
+
+<script>
+const PTS = [["Acanthisitta chloris", 8.7, 51.5], ["Accipiter cooperi", 7.7, 41.3], ["Aegotheles cristatus", 8.3, 37.6], ["Alcedo atthis", 7.3, 56.8], ["Anas discors", 6.7, 44.9], ["Anhinga anhinga", 4.7, 68.9], ["Anser fabalis", 6.7, 37.9], ["Anseranas semipalmata", 6.2, 36.7], ["Apteryx australis", 5.7, 61.2], ["Aramus guarauna", 7.1, 32.1], ["Archilochus colubris", 21.8, 49.5], ["Ardea goliath", 5.7, 28.1], ["Arenaria interpres", 6.9, 53.2], ["Atelornis pittoides", 7.7, 36.8], ["Aythya ferina", 6.2, 46.8], ["Balaeniceps rex", 6.6, 22.9], ["Balearica pavonina", 6.6, 36.4], ["Barnardius zonarius", 8.8, 47.6], ["Bonasa umbellus", 9.9, 41.6], ["Bucco capensis", 7.4, 34.8], ["Bucorvus abyssinicus", 9.1, 27.1], ["Burhinus senegalensis", 5.9, 52.7], ["Buteo rufofuscus", 6.8, 39.6], ["Calyptomena viridis", 9.4, 34.7], ["Capito niger", 8.8, 44.6], ["Caprimulgus macrurus", 9.0, 32.6], ["Caracara cheriway", 7.0, 41.8], ["Cariama cristata", 7.0, 41.2], ["Cathartes aura", 7.6, 27.1], ["Centropus toulou", 7.4, 42.3], ["Ceratopipra erythrocephala", 9.2, 35.8], ["Chaetura pelagica", 28.2, 46.7], ["Charadrius vociferus", 6.5, 50.8], ["Chauna chavaria", 6.5, 33.3], ["Choloroceryle amazona", 7.4, 46.2], ["Chordeiles minor", 7.0, 42.3], ["Chroicocephalus novaehollandiae", 4.9, 57.4], ["Chunga burmeisteri", 8.0, 45.5], ["Climacteris melanura", 8.8, 38.2], ["Coccyzus americanus", 8.5, 29.2], ["Colinus virginianus", 8.0, 47.4], ["Colius striatus", 8.4, 51.5], ["Columba oenas", 10.5, 35.5], ["Columbina minuta", 10.1, 44.5], ["Coracias benghalensis", 6.9, 40.9], ["Corvus albus", 8.3, 37.5], ["Corythaeola cristata", 9.2, 24.9], ["Crypturellus tataupa", 8.6, 47.9], ["Dendrocygna bicolor", 5.5, 47.6], ["Dromaius novaehollandiae", 7.5, 50.0], ["Elaenia flavogaster", 9.2, 40.8], ["Eudromia elegans", 8.9, 40.3], ["Eurypyga helias", 7.2, 39.8], ["Falco sparverius", 8.2, 46.0], ["Fregata aquila", 5.5, 35.3], ["Fringilla coelebs", 8.9, 41.7], ["Furnarius rufus", 8.2, 34.0], ["Gallus varius", 9.2, 50.7], ["Gavia immer", 5.9, 36.1], ["Glareola pratincola", 6.5, 51.1], ["Haematopus ostralegus", 6.7, 54.0], ["Hemiprocne comata", 13.1, 42.2], ["Ixobrychus minutus", 5.1, 44.7], ["Jynx torquilla", 7.7, 55.5], ["Leipoa ocellata", 9.9, 36.0], ["Lepidocolaptes angustirostris", 8.8, 44.9], ["Leptoptilos crumeniferus", 11.9, 26.7], ["Leptosomus discolor", 7.4, 40.2], ["Leptotila rufazilla", 10.8, 36.1], ["Melanopareia torquata", 7.7, 47.0], ["Menura novaehollandiae", 8.7, 48.4], ["Mesitornis unicolor", 9.2, 50.1], ["Micrastur ruficollis", 8.3, 40.0], ["Momota momota", 8.3, 39.8], ["Monias benschi", 9.4, 39.0], ["Morus bassanus", 4.3, 58.5], ["Myrmornis torquata", 8.1, 43.1], ["Nannopterum harrisi", 6.3, 54.5], ["Neodrepanis coruscans", 8.8, 53.2], ["Neopelma chrysocephalum", 9.0, 49.7], ["Nestor notabilis", 8.5, 40.0], ["Nothoprocta ornata", 7.6, 38.1], ["Numida meleagris", 9.5, 44.5], ["Oceanites oceanicus", 8.3, 64.0], ["Oceanodroma leucorhoa", 5.8, 63.7], ["Odontophorous guttatus", 9.3, 47.1], ["Opisthocomus hoazin", 8.9, 39.3], ["Ortalis ruficauda", 8.2, 37.2], ["Oxyruncus cristatus", 9.2, 44.3], ["Oxyura jamacensis", 5.8, 68.3], ["Pedionomus torquatus", 7.5, 64.7], ["Pelagodroma marina", 7.8, 57.5], ["Pelecanoides urinatrix", 6.0, 76.2], ["Pelecanus occidentalis", 5.4, 27.7], ["Phaethon aethereus", 5.8, 54.1], ["Phaethornis superciliousus", 21.4, 57.8], ["Phalacrocorax carbo", 5.3, 57.1], ["Phoebastria irrorata", 4.1, 60.7], ["Phoenicopterus ruber", 6.0, 34.7], ["Picus viridis", 8.8, 42.5], ["Piprites chloris", 8.7, 49.4], ["Pitta sordida", 7.1, 50.9], ["Podargus strigoides", 7.3, 36.1], ["Porphyrio martinica", 6.1, 62.5], ["Probosciger aterriumus", 8.3, 49.9], ["Psittacus erithacus", 9.3, 40.0], ["Psittrichas fulgidus", 9.7, 39.5], ["Psophia crepitans", 9.0, 37.0], ["Pterocles quadricinctus", 9.3, 50.1], ["Pterodroma lessoni", 5.0, 74.5], ["Puffinus lherminieri", 5.1, 81.0], ["Rallus phiillipensis", 6.8, 40.8], ["Recurvirostra avosetta", 5.9, 51.8], ["Rostratula benghalensis", 6.6, 48.1], ["Rynchops niger", 6.2, 51.8], ["Sagittarius serpentarius", 6.8, 30.7], ["Sarothrura rufa", 6.1, 62.0], ["Schiffornis virescens", 9.5, 40.4], ["Sclerurus mexicanus", 8.9, 42.0], ["Scopus umbretta", 6.4, 36.1], ["Spheniscus humboldti", 12.8, 84.1], ["Steatornis caripensis", 7.6, 38.1], ["Sterna hirundo", 5.6, 53.8], ["Strix aluco", 6.3, 51.0], ["Syrrhaptes paradoxus", 10.5, 41.6], ["Theristicus caudatus", 7.2, 37.7], ["Tigrisoma lineatum", 6.5, 40.1], ["Tinamus major", 9.0, 38.4], ["Todus mexicanus", 7.8, 36.5], ["Topaza pyra", 22.4, 50.3], ["Treron capellei", 10.5, 43.3], ["Tringa ochrophus", 6.9, 54.5], ["Trogon melanurus", 9.0, 35.9], ["Turdus olivater", 8.4, 50.0], ["Turnix varius", 8.1, 60.5], ["Tyto alba", 6.1, 38.8], ["Upupa epops", 8.5, 39.4], ["Uria sp", 6.1, 75.7], ["Urocolius macrourus", 9.1, 49.7], ["Vultur gryphus", 7.2, 42.0]];
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const txt=(p,s,a)=>{const t=el('text',Object.assign({'font-size':12,fill:'var(--ink)'},a),p);t.textContent=s;return t;};
+const tip=document.getElementById('tip');
+function showTip(ev,html){tip.innerHTML=html;tip.style.opacity=1;const w=tip.offsetWidth,x=Math.min(window.innerWidth-w-8,ev.clientX+14);tip.style.left=Math.max(8,x)+'px';tip.style.top=(ev.clientY+14)+'px';}
+function hideTip(){tip.style.opacity=0;}
+function hov(node,html){node.addEventListener('mousemove',e=>showTip(e,html));node.addEventListener('mouseleave',hideTip);node.setAttribute('tabindex','0');node.addEventListener('focus',()=>{const r=node.getBoundingClientRect();showTip({clientX:r.left+r.width/2,clientY:r.top},html);});node.addEventListener('blur',hideTip);}
+const fmt=v=>v>=100?v.toFixed(0):v>=1?v.toFixed(1):v>=0.1?v.toFixed(2):v.toFixed(3);
+function table(id,head,rows){document.getElementById(id).innerHTML='<div class="tablewrap"><table><thead><tr>'+head.map((h,i)=>'<th'+(i?' class="num"':'')+'>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td'+(i?' class="num"':'')+'>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
+
+// Identity is carried by colour and shape together (Iris deep_three: ink circle, berry diamond, ochre square).
+// Filled = measured inputs. Open = assumed or calculated inputs.
+const COL=['var(--s1)','var(--s2)','var(--s3)'];
+const GN=['Flying birds and winged dinosaurs','Tyrannosaurs','Flightless birds'];
+function mark(p,x,y,g,open,r=6,alpha=1){const c=COL[g],a=open?{fill:'var(--paper)',stroke:c,'stroke-width':2}:{fill:c,stroke:'var(--paper)','stroke-width':1.5,'fill-opacity':alpha};
+  if(g===0)return el('circle',Object.assign({cx:x,cy:y,r},a),p);
+  if(g===1){const d=r*1.25;return el('path',Object.assign({d:`M${x} ${y-d} L${x+d} ${y} L${x} ${y+d} L${x-d} ${y} Z`},a),p);}
+  const h=r*0.9;return el('rect',Object.assign({x:x-h,y:y-h,width:2*h,height:2*h},a,open?{}:{stroke:'var(--s1)','stroke-width':1}),p);}
+function legend(fig,items){const f=document.getElementById(fig);let L=f.querySelector('.legend');if(!L){L=document.createElement('div');L.className='legend';f.insertBefore(L,f.querySelector('.plot'));}
+  L.innerHTML='';items.forEach(it=>{const s=document.createElement('span');const v=el('svg',{width:18,height:18,viewBox:'0 0 18 18','aria-hidden':'true'});
+    if(it.bar)el('rect',{x:1,y:6,width:16,height:6,rx:3,fill:it.open?'var(--paper)':it.bar,stroke:it.bar,'stroke-width':it.open?1.5:0},v);else mark(v,9,9,it.g,it.open,5);
+    s.appendChild(v);s.appendChild(document.createTextNode(it.t));L.appendChild(s);});}
+function xaxis(svg,x0,x1,y,ticks,lab){el('line',{x1:x0,x2:x1,y1:y,y2:y,stroke:'var(--ink)','stroke-width':1},svg);
+  ticks.forEach(([x,s])=>{el('line',{x1:x,x2:x,y1:y,y2:y+5,stroke:'var(--ink)','stroke-width':1},svg);txt(svg,s,{x,y:y+18,'text-anchor':'middle','font-size':11.5});});
+  if(lab)txt(svg,lab,{x:(x0+x1)/2,y:y+38,'text-anchor':'middle','font-size':12.5});}
+const panel=(svg,x,y,l,h)=>{txt(svg,l,{x,y,'font-size':15,'font-weight':700});if(h)txt(svg,h,{x:x+16,y,'font-size':12.5,'font-weight':600});};
+
+function dotLog(id,data,o){
+  const W=820,LW=250,R=74,rowH=24,top=22,bottom=top+data.length*rowH,H=bottom+50,x0=LW,x1=W-R;
+  const lx=v=>x0+(Math.log10(v)-Math.log10(o.min))/(Math.log10(o.max)-Math.log10(o.min))*(x1-x0);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});el('title',{},svg).textContent=o.label;el('desc',{},svg).textContent=o.alt;
+  if(o.threshold){const x=lx(o.threshold);el('line',{x1:x,x2:x,y1:top-4,y2:bottom+4,stroke:'var(--ink)','stroke-width':1,'stroke-dasharray':'4 3'},svg);txt(svg,o.tlabel,{x:x-6,y:top+2,'text-anchor':'end','font-size':11.5});}
+  data.forEach((d,i)=>{const y=top+i*rowH+rowH/2,x=lx(d.v),g=el('g',{},svg);
+    txt(g,d.n,{x:x0-12,y:y+4,'text-anchor':'end','font-size':12.5,'font-weight':d.g===1?600:400});
+    el('line',{x1:x0,x2:x-9,y1:y,y2:y,stroke:'var(--grid)','stroke-width':1,'stroke-dasharray':'1 3'},g);
+    mark(g,x,y,d.g,d.a);txt(g,fmt(d.v)+o.unit,{x:x+12,y:y+4,'font-size':11.5});
+    hov(el('rect',{x:0,y:y-rowH/2,width:W,height:rowH,fill:'transparent'},g),'<b>'+d.n+'</b><br>'+GN[d.g]+'<br>'+fmt(d.v)+o.unit+(d.note?'<br>'+d.note:'')+(d.a?'<br>Wing area or body size assumed':''));});
+  const ticks=[];for(let p=Math.ceil(Math.log10(o.min));p<=Math.log10(o.max)+1e-9;p++){const v=Math.pow(10,p);ticks.push([lx(v),v+o.unit]);}
+  xaxis(svg,x0,x1,bottom+6,ticks,o.xlab);
+  document.getElementById(id).appendChild(svg);
+}
+const LG3=[{g:0,t:GN[0]},{g:2,t:GN[2]},{g:1,t:GN[1]},{g:0,open:1,t:'Open symbol: wing area or body size assumed'}];
+const LIFT=[
+ {n:'Archaeopteryx',v:127.1,g:0},{n:'Wild turkey',v:110.5,g:0},{n:'Microraptor',v:110.3,g:0},{n:'Ostrich',v:15.0,g:2},{n:'Flightless ibis (Xenicibis)',v:8.0,g:2,a:1},
+ {n:'Guanlong',v:1.9,g:1},{n:'Emu',v:1.4,g:2,a:1},{n:'T. rex hatchling',v:0.832,g:1,a:1,note:'Arm length projected from a growth trend'},{n:'Dodo',v:0.599,g:2,a:1},{n:'Solitaire',v:0.385,g:2,a:1},
+ {n:'Emperor penguin (in air)',v:0.124,g:2,note:'At swimming speed, in air'},{n:'Kiwi',v:0.100,g:2,a:1},{n:'T. rex adult',v:0.074,g:1,note:'Full fan of arm feathers assumed'},{n:'Hesperornis',v:0.019,g:2,a:1}];
+
+// Graphical abstract (Iris: one observation with context, result on its true scale, then the qualification)
+(function(){const W=820,H=400,svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});el('title',{},svg).textContent='Graphical abstract. T. rex arms were not wings';
+  el('desc',{},svg).textContent='Left: a schematic side view of T. rex with the small arm highlighted. Right: on a log axis, three flying animals lift 110 to 127 percent of body weight, eight flightless birds lift 0.02 to 15 percent, and adult T. rex with feathered arms lifts 0.074 percent. Below: a large square for the 1,314 square metres of wing needed beside a tiny square for the 0.97 square metres available, drawn to the same scale.';
+  txt(svg,'T. rex arms were not wings',{x:16,y:30,'font-size':22,'font-weight':700});
+  txt(svg,'Even with a full fan of feathers assumed, an adult\'s arms would lift 0.07% of its weight at a sprint.',{x:16,y:52,'font-size':13});
+  // a: where the measure comes from. Body outline is schematic. The arm is drawn to the model scale (12 m animal, 21.5 px per metre).
+  panel(svg,16,84,'a','What was tested');
+  const ox=16,oy=96,g=el('g',{transform:`translate(${ox},${oy})`},svg),body='#c9c9c9',far='#dedede';
+  el('path',{d:'M134 66 Q164 64 172 94 Q174 112 164 124 L152 122 Q142 102 134 86 Z',fill:far},g);
+  el('path',{d:'M160 120 L148 148 L172 160',fill:'none',stroke:far,'stroke-width':8,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  el('path',{d:'M2 78 Q60 62 120 56 Q160 50 190 56 Q202 46 212 36 Q224 26 246 30 L270 40 Q277 46 270 54 L240 62 Q228 70 220 78 Q210 96 192 102 Q168 108 150 104 Q120 100 96 92 Q50 88 2 78 Z',fill:body},g);
+  el('path',{d:'M118 62 Q150 58 158 92 Q160 112 150 124 L138 122 Q126 100 116 84 Z',fill:body},g);
+  el('path',{d:'M146 120 L134 148 L160 160',fill:'none',stroke:body,'stroke-width':9,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  el('path',{d:'M244 53 L269 50',stroke:'var(--paper)','stroke-width':1.4},g);el('circle',{cx:238,cy:38,r:2,fill:'var(--paper)'},g);
+  el('path',{d:'M203 84 L206 92 L211 95.5 L216 97',fill:'none',stroke:'var(--s2)','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  el('circle',{cx:209,cy:90,r:16,fill:'none',stroke:'var(--s2)','stroke-width':1.2,'stroke-dasharray':'3 2'},g);
+  el('line',{x1:209,y1:106,x2:209,y2:176,stroke:'var(--ink)','stroke-width':0.8},g);
+  txt(g,'the arm: reach about 0.9 m',{x:209,y:190,'text-anchor':'middle','font-size':12,'font-weight':600});
+  txt(g,'on a 12 m, 8,400 kg animal',{x:209,y:205,'text-anchor':'middle','font-size':11.5});
+  el('line',{x1:4,x2:272,y1:166,y2:166,stroke:'var(--ink)','stroke-width':0.8},g);
+  txt(svg,'Body outline schematic. Arm length to scale.',{x:16,y:320,'font-size':11.5,fill:'var(--muted)'});
+  // b: the result on its true (log) scale
+  const x0=420,x1=W-30,top=96,lane=34,lx=v=>x0+(Math.log10(v)+2)/(Math.log10(300)+2)*(x1-x0);
+  panel(svg,318,84,'b','Share of body weight the wings or arms can lift');
+  const X100=lx(100);el('line',{x1:X100,x2:X100,y1:top+4,y2:top+3*lane+6,stroke:'var(--ink)','stroke-dasharray':'4 3'},svg);txt(svg,'full support',{x:X100-5,y:top+12,'text-anchor':'end','font-size':11.5});
+  [[0,'Flying animals (n = 3)'],[2,'Flightless birds (n = 8)'],[1,'Tyrannosaurs (n = 3)']].forEach(([gp,name],i)=>{const y=top+i*lane+lane/2+6;
+    txt(svg,name,{x:x0-10,y:y+4,'text-anchor':'end','font-size':11.5,'font-weight':gp===1?600:400});
+    el('line',{x1:x0,x2:x1,y1:y,y2:y,stroke:'var(--grid)','stroke-dasharray':'1 3'},svg);
+    LIFT.filter(d=>d.g===gp).forEach(d=>{const m=mark(svg,lx(d.v),y,gp,d.a,5.5);hov(m,'<b>'+d.n+'</b><br>'+fmt(d.v)+'%'+(d.a?'<br>Wing area or body size assumed':''));});});
+  const yT=top+2*lane+lane/2+6,xT=lx(0.074);el('line',{x1:xT,y1:yT+9,x2:xT,y2:yT+22,stroke:'var(--ink)','stroke-width':0.8},svg);
+  txt(svg,'adult T. rex: 0.074%',{x:xT,y:yT+35,'text-anchor':'middle','font-size':12.5,'font-weight':700});
+  txt(svg,'ostrich 15%',{x:lx(15),y:top+lane+lane/2-6,'text-anchor':'middle','font-size':11.5});
+  const ay=top+3*lane+50,ticks=[];[0.01,0.1,1,10,100].forEach(v=>ticks.push([lx(v),v+'%']));xaxis(svg,x0,x1,ay,ticks,null);
+  txt(svg,'log scale; open symbols use an assumed wing area or body size',{x:x1,y:ay+34,'text-anchor':'end','font-size':11.5,fill:'var(--muted)'});
+  // c: the same result as area, both squares on one scale (1 px = 0.5 m)
+  panel(svg,318,300,'c','Wing area, drawn to one scale');
+  const side=Math.sqrt(1314)/0.5,ss=Math.sqrt(0.97)/0.5,sx0=330,sy0=312;
+  el('rect',{x:sx0,y:sy0,width:side,height:side,fill:'none',stroke:'var(--ink)','stroke-width':1},svg);
+  txt(svg,'needed to carry the body: 1,314 m\u00B2',{x:sx0+side+10,y:sy0+14,'font-size':12});
+  el('rect',{x:sx0+side+12,y:sy0+35,width:ss,height:ss,fill:'var(--s2)'},svg);el('circle',{cx:sx0+side+12+ss/2,cy:sy0+35+ss/2,r:7,fill:'none',stroke:'var(--s2)','stroke-width':1,'stroke-dasharray':'3 2'},svg);
+  txt(svg,'available on both arms: 0.97 m\u00B2',{x:sx0+side+26,y:sy0+40,'font-size':12,'font-weight':600});
+  txt(svg,'Not settled by bones: display. No skin is known from the arm.',{x:sx0+side+10,y:sy0+70,'font-size':12});
+  document.getElementById('p0').appendChild(svg);
+  legend('fig0',[{g:0,t:GN[0]},{g:2,t:GN[2]},{g:1,t:GN[1]}]);})();
+
+dotLog('p1',LIFT,{min:0.01,max:300,unit:'%',threshold:100,tlabel:'full support',xlab:'Share of body weight lifted (log scale)',label:'Figure 1. Share of body weight lifted by wings or arms',alt:'Dot plot on a log scale for 14 animals. Three fliers sit at 110 to 127 percent. Flightless birds range from 15 percent (ostrich) to 0.02 percent (Hesperornis). Adult T. rex is at 0.074 percent, below every flightless bird except Hesperornis.'});
+legend('fig1',LG3);
+table('t1',['Animal','Group','Share of body weight lifted','Inputs'],LIFT.map(d=>[d.n,GN[d.g],fmt(d.v)+'%',d.a?'assumed':'measured']));
+const DISP=[
+ {n:'Great argus',v:80,g:0,a:1},{n:'Wild turkey',v:34.5,g:0},{n:'Peacock (wings only)',v:20.7,g:0,a:1},{n:'Ostrich',v:20.0,g:2},{n:'Microraptor',v:18.7,g:0},
+ {n:'Emperor penguin',v:4.4,g:2},{n:'Solitaire',v:3.7,g:2,a:1},{n:'Dodo',v:2.0,g:2,a:1},{n:'T. rex hatchling',v:1.2,g:1,a:1},{n:'Emu',v:1.0,g:2,a:1},
+ {n:'T. rex adult',v:0.67,g:1,note:'Full fan of arm feathers assumed'},{n:'Kiwi',v:0.40,g:2,a:1},{n:'Hesperornis',v:0.09,g:2,a:1}];
+dotLog('p6',DISP,{min:0.05,max:200,unit:'%',xlab:'Wing or arm area as a share of body length squared (log scale)',label:'Figure 6. Visibility of wings or arms',alt:'Dot plot on a log scale for 13 animals. Display birds and fliers lie between 19 and 80 percent. Adult T. rex is at 0.67 percent, between the emu at 1.0 and the kiwi at 0.40.'});
+legend('fig6',LG3);
+table('t6',['Animal','Group','Share of length squared','Inputs'],DISP.map(d=>[d.n,GN[d.g],fmt(d.v)+'%',d.a?'assumed':'measured']));
+
+// Figure 2: calculator
+const DEF={m:8400,v:8,A:0.97,CL:1.6,rho:1.225};
+const SL=[['m','Body mass','kg',3000,10000,100],['v','Sprint speed','m/s',4,20,0.5],['A','Feathered arm area, both arms','m²',0.3,5,0.01],['CL','Lift coefficient','',0.8,2.6,0.05],['rho','Air density','kg/m³',1.0,2.0,0.005]];
+const calc=document.getElementById('calc');
+SL.forEach(([k,n,u,a,b,st])=>{const l=document.createElement('label');l.innerHTML='<span><span>'+n+'</span><b id="o_'+k+'"></b></span><input type="range" id="i_'+k+'" min="'+a+'" max="'+b+'" step="'+st+'" value="'+DEF[k]+'" aria-label="'+n+'">';calc.appendChild(l);});
+const p2=document.getElementById('p2');let mk;
+(function(){const W=820,H=64,x0=20,x1=W-20,svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});el('title',{},svg).textContent='Lifted share of body weight on a log axis';
+  const lx=v=>x0+(Math.log10(v)+2)/4*(x1-x0);p2._lx=lx;
+  xaxis(svg,x0,x1,30,[0.01,0.1,1,10].map(v=>[lx(v),v+'%']),null);
+  el('line',{x1:x1,x2:x1,y1:30,y2:35,stroke:'var(--ink)'},svg);txt(svg,'100% (flies)',{x:x1,y:48,'text-anchor':'end','font-size':11.5});
+  mk=el('g',{},svg);mark(mk,0,18,1,false,7);p2.appendChild(svg);})();
+function upd(){const s={};SL.forEach(([k,n,u])=>{s[k]=+document.getElementById('i_'+k).value;document.getElementById('o_'+k).textContent=s[k].toLocaleString()+(u?' '+u:'');});
+  const W=s.m*9.81,q=0.5*s.rho*s.v*s.v*s.CL,share=100*q*s.A/W,need=W/q;
+  document.getElementById('heroV').textContent=fmt(share)+'%';
+  document.getElementById('heroS').textContent='of body weight lifted. Wing area needed for full support: '+Math.round(need).toLocaleString()+' m².';
+  mk.setAttribute('transform','translate('+p2._lx(Math.max(0.01,Math.min(100,share)))+',0)');}
+SL.forEach(([k])=>document.getElementById('i_'+k).addEventListener('input',upd));
+document.getElementById('reset').addEventListener('click',()=>{SL.forEach(([k])=>document.getElementById('i_'+k).value=DEF[k]);upd();});
+upd();
+
+// Figure 3: a, arms drawn at the stated elbow angle; b, the measurements
+(function(){const D=[
+  {n:'Fossil birds, modern type (n = 35)',v:31.3,to:50.2,g:0,note:'Middle value 31.3°, upper quartile 50.2°'},
+  {n:'Fossil reptiles, non-dinosaur (n = 71)',v:137.9,to:111.0,g:0,note:'Middle value 137.9°, lower quartile 111.0°'},
+  {n:'Guanlong',v:79,g:1,note:'IVPP V 14532. Within the range where birds and reptiles overlap'},{n:'Tarbosaurus, juvenile',v:111,g:1},{n:'Nanotyrannus NCSM 40000',v:143,g:1,a:1,lo:120,hi:160,note:'Measured for this paper from one photograph; likely range 120° to 160°'}];
+  const W=820,LW=250,R=40,rowH=28,aH=150,top=aH+34,bottom=top+D.length*rowH,H=bottom+50,x0=LW,x1=W-R,sx=v=>x0+v/180*(x1-x0);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});el('title',{},svg).textContent='Figure 3. Elbow angle preserved in fossil arms';
+  el('desc',{},svg).textContent='Panel a draws three arms with the elbow at 31, 111 and 143 degrees. Panel b plots elbow angles as preserved in fossils: modern-type birds 31 degrees, reptiles outside the dinosaurs 138 degrees, and three tyrannosaur specimens at 79, 111 and 143 degrees.';
+  panel(svg,8,18,'a','What the angle measures');
+  [[31.3,'Fossil birds',0,150],[111,'Tarbosaurus',1,410],[143,'Nanotyrannus',1,650]].forEach(([th,n,g,cx],i)=>{const L=70,a=th*Math.PI/180,E=[cx+ (th<60?35:0),70],S=[E[0]-L,E[1]],F=[E[0]-L*0.9*Math.cos(a),E[1]+L*0.9*Math.sin(a)];
+    const bone=(A,B)=>el('line',{x1:A[0],y1:A[1],x2:B[0],y2:B[1],stroke:COL[g],'stroke-width':8,'stroke-linecap':'round'},svg);bone(S,E);bone(E,F);
+    el('circle',{cx:E[0],cy:E[1],r:5,fill:'var(--paper)',stroke:COL[g],'stroke-width':2},svg);
+    const r=24,A1=[E[0]-r,E[1]],A2=[E[0]-r*Math.cos(a),E[1]+r*Math.sin(a)];
+    el('path',{d:`M${A1[0]} ${A1[1]} A${r} ${r} 0 0 0 ${A2[0]} ${A2[1]}`,fill:'none',stroke:'var(--ink)','stroke-width':1.2},svg);
+    const m=a/2;if(th<60)txt(svg,Math.round(th)+'°',{x:E[0]+10,y:E[1]+26,'font-size':12,'font-weight':600});else txt(svg,Math.round(th)+'°',{x:E[0]-(r+16)*Math.cos(m),y:E[1]+(r+16)*Math.sin(m)+4,'text-anchor':'middle','font-size':12,'font-weight':600});
+    txt(svg,n,{x:cx,y:aH-2,'text-anchor':'middle','font-size':12.5});
+    if(i===0){txt(svg,'upper arm',{x:(S[0]+E[0])/2,y:S[1]-10,'text-anchor':'middle','font-size':11.5});txt(svg,'forearm',{x:F[0]-6,y:F[1]+20,'text-anchor':'middle','font-size':11.5});txt(svg,'elbow',{x:E[0]+10,y:E[1]-2,'font-size':11.5});}});
+  panel(svg,8,aH+26,'b','Angles as preserved');
+  D.forEach((d,i)=>{const y=top+i*rowH+rowH/2,c=COL[d.g],g=el('g',{},svg);
+    txt(g,d.n,{x:x0-12,y:y+4,'text-anchor':'end','font-size':12.5,'font-weight':d.g?600:400});
+    const far=Math.min(sx(d.v),sx(d.to!==undefined?d.to:d.v),sx(d.lo!==undefined?d.lo:d.v));
+    el('line',{x1:x0,x2:far-9,y1:y,y2:y,stroke:'var(--grid)','stroke-width':1,'stroke-dasharray':'1 3'},g);
+    if(d.to!==undefined)el('line',{x1:sx(d.v),x2:sx(d.to),y1:y,y2:y,stroke:c,'stroke-width':2},g);
+    if(d.lo!==undefined){el('line',{x1:sx(d.lo),x2:sx(d.hi),y1:y,y2:y,stroke:c,'stroke-width':2},g);[d.lo,d.hi].forEach(v=>el('line',{x1:sx(v),x2:sx(v),y1:y-5,y2:y+5,stroke:c,'stroke-width':2},g));}
+    mark(g,sx(d.v),y,d.g,d.a);
+    txt(g,d.v+'°',{x:Math.max(sx(d.v),sx(d.to||0),sx(d.hi||0))+12,y:y+4,'font-size':11.5});
+    hov(el('rect',{x:0,y:y-rowH/2,width:W,height:rowH,fill:'transparent'},g),'<b>'+d.n+'</b><br>'+(d.note||d.v+'°'));});
+  const ticks=[];for(let v=0;v<=180;v+=30)ticks.push([sx(v),v+'°']);xaxis(svg,x0,x1,bottom+6,ticks,'Elbow angle as preserved (0° folded shut, 180° straight)');
+  document.getElementById('p3').appendChild(svg);
+  legend('fig3',[{g:0,t:'Reference group (middle value; line to quartile)'},{g:1,t:'Tyrannosaur specimen'},{g:1,open:1,t:'Open: measured from a photograph (line: likely range)'}]);
+  table('t3',['Arm','Elbow angle','Spread shown'],D.map(d=>[d.n,d.v+'°',d.to!==undefined?'to '+d.to+'° (quartile)':d.lo!==undefined?d.lo+'° to '+d.hi+'°':'']));})();
+
+// Figure 4: each row is one skeleton; thigh drawn as the 100% reference, upper arm on the same scale
+(function(){const D=[{n:'Guanlong',v:59,note:'208 mm against 355 mm'},{n:'Dilong',v:53,note:'96 mm against 181 mm'},{n:'Nanotyrannus',v:37,a:1,note:'About 268 mm against 717 mm'},{n:'Gorgosaurus',v:31},{n:'T. rex (FMNH PR 2081)',v:29,note:'385 mm against 1,321 mm'}];
+  const W=820,LW=250,R=60,rowH=40,top=6,bottom=top+D.length*rowH,H=bottom+50,x0=LW,x1=W-R,sx=v=>x0+v/100*(x1-x0);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});el('title',{},svg).textContent='Figure 4. Upper arm length as a share of thigh length';
+  el('desc',{},svg).textContent='Five rows from early to late tyrannosaurs. The upper arm is 59 percent of the thigh in Guanlong, 53 in Dilong, 37 in Nanotyrannus, 31 in Gorgosaurus and 29 in T. rex.';
+  D.forEach((d,i)=>{const y=top+i*rowH+rowH/2,g=el('g',{},svg);
+    txt(g,d.n,{x:x0-12,y:y+4,'text-anchor':'end','font-size':12.5});
+    el('rect',{x:x0,y:y-12,width:sx(100)-x0,height:8,rx:4,fill:'#b5b5b5'},g);
+    el('rect',Object.assign({x:x0+(d.a?1:0),y:y+1,width:sx(d.v)-x0,height:10,rx:5},d.a?{fill:'var(--paper)',stroke:COL[1],'stroke-width':2}:{fill:COL[1]}),g);
+    txt(g,d.v+'%',{x:sx(d.v)+8,y:y+10,'font-size':11.5,'font-weight':600});
+    
+    hov(el('rect',{x:0,y:y-rowH/2,width:W,height:rowH,fill:'transparent'},g),'<b>'+d.n+'</b><br>Upper arm is '+d.v+'% of thigh'+(d.note?'<br>'+d.note:''));});
+  const ticks=[];for(let v=0;v<=100;v+=20)ticks.push([sx(v),v+'%']);xaxis(svg,x0,sx(100),bottom+6,ticks,'Length as a share of the same skeleton\'s thigh bone');
+  document.getElementById('p4').appendChild(svg);
+  legend('fig4',[{bar:'#b5b5b5',t:'Thigh bone (reference)'},{bar:'var(--s2)',t:'Upper arm bone'},{bar:'var(--s2)',open:1,t:'Open: lengths approximate'}]);
+  table('t4',['Animal','Upper arm as share of thigh','Source lengths'],D.map(d=>[d.n,d.v+'%',d.note||'']));})();
+
+// Figure 7: cladogram with tip-aligned tracks. Branch lengths carry no meaning. Ticks on branches are inferred changes.
+(function(){const T=[
+  {n:'Archaeopteryx',it:1,sub:'bird line, about 150 Ma',g:0,v:120,a:1,f:3,sp:0,cov:'vaned feathers',note:'Upper arm longer than the thigh. Value approximate, not rechecked for this version'},
+  {n:'Guanlong',it:1,sub:'about 160 Ma',g:1,v:59,f:3,sp:0,cov:'none preserved',note:'208 mm against 355 mm'},
+  {n:'Dilong',it:1,sub:'about 126 Ma',g:1,v:53,f:3,sp:0,cov:'filaments',note:'96 mm against 181 mm'},
+  {n:'Nanotyrannus',it:1,sub:'about 67 Ma',g:1,v:37,a:1,f:2,sp:1,cov:'none preserved',note:'About 268 mm against 717 mm, not confirmed against the full paper. Placed outside the family of large late tyrannosaurs after Zanno and Napoli (2025); placement disputed'},
+  {n:'Gorgosaurus',it:1,sub:'about 76 Ma',g:1,v:31,f:2,sp:1,cov:'scales'},
+  {n:'Tarbosaurus',it:1,sub:'about 70 Ma',g:1,v:null,f:2,sp:1,cov:'scales',note:'Ratio not compiled for this paper'},
+  {n:'T. rex',it:1,sub:'about 67 Ma',g:1,v:29,f:2,sp:1,cov:'scales; arm unknown',note:'385 mm against 1,321 mm'}];
+  const W=820,top=52,rowH=40,H=top+T.length*rowH+52,svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});
+  el('title',{},svg).textContent='Figure 7. Arm change on the tyrannosaur family tree';
+  el('desc',{},svg).textContent='A branching diagram with Archaeopteryx on the bird line at the top and six tyrannosaurs below, from Guanlong to T. rex. Beside each name: the upper arm as a share of the thigh (about 120, 59, 53, 37, 31, not compiled, 29 percent), the number of working fingers (three for the first three, two for the rest), and the body covering preserved in fossils.';
+  const y=i=>top+i*rowH+rowH/2,tx=200,d=22,X=k=>18+k*d,ln=(x1,y1,x2,y2,dash)=>el('line',Object.assign({x1,y1,x2,y2,stroke:'var(--ink)','stroke-width':1.4,'stroke-linecap':'square'},dash?{'stroke-dasharray':'4 3'}:{}),svg);
+  // nested topology: node k joins tip k (upper child) with the rest (lower child); last node joins tips 5 and 6
+  const ny=[];ny[5]=(y(5)+y(6))/2;for(let k=4;k>=0;k--)ny[k]=(y(k)+ny[k+1])/2;
+  ln(X(0)-12,ny[0],X(0),ny[0]);
+  for(let k=0;k<=5;k++){const lowY=k<5?ny[k+1]:y(6);ln(X(k),y(k),X(k),lowY);ln(X(k),y(k),tx,y(k),k===3);if(k<5)ln(X(k),lowY,X(k+1),lowY);else ln(X(k),y(6),tx,y(6));}
+  const tick=(x,yy,s,below)=>{el('rect',{x:x-2.5,y:yy-7,width:5,height:14,fill:'var(--ink)'},svg);txt(svg,s,{x:x+7,y:yy+(below?16:-7),'font-size':11.5});};
+  tick(X(0)+26,y(0),'wing: vaned arm feathers');
+  el('rect',{x:X(2)+8.5,y:ny[3]-7,width:5,height:14,fill:'var(--ink)'},svg);el('line',{x1:X(2)+11,x2:X(2)+11,y1:ny[3]+7,y2:y(6)-9,stroke:'var(--ink)','stroke-width':0.8},svg);txt(svg,'third finger lost',{x:10,y:y(6)+4,'font-size':11.5});
+  el('path',{d:`M334 ${y(1)-14} H339 V${y(6)+14} H334`,fill:'none',stroke:'var(--ink)','stroke-width':1},svg);txt(svg,'tyrannosaur line',{x:352,y:(y(1)+y(6))/2,'font-size':11.5,transform:`rotate(-90 352 ${(y(1)+y(6))/2})`,'text-anchor':'middle'});
+  // tip labels
+  T.forEach((t,i)=>{const a=txt(svg,t.n,{x:tx+8,y:y(i)+1,'font-size':12.5,'font-weight':i===6?700:400});txt(svg,t.sub,{x:tx+8,y:y(i)+15,'font-size':11.5,fill:'var(--muted)'});});
+  // track 1: ratio
+  const x0=372,x1=590,sx=v=>x0+v/120*(x1-x0);
+  txt(svg,'Upper arm as a share of thigh',{x:x0,y:22,'font-size':12.5,'font-weight':600});
+  txt(svg,'Fingers',{x:612,y:22,'font-size':12.5,'font-weight':600});
+  txt(svg,'Covering found',{x:690,y:22,'font-size':12.5,'font-weight':600});txt(svg,'(anywhere on body)',{x:690,y:37,'font-size':11.5,fill:'var(--muted)'});
+  const xr=sx(100);el('line',{x1:xr,x2:xr,y1:top,y2:top+T.length*rowH,stroke:'var(--ink)','stroke-dasharray':'4 3'},svg);txt(svg,'arm = thigh',{x:xr-5,y:top+rowH*1.5-12,'text-anchor':'end','font-size':11.5});
+  T.forEach((t,i)=>{const yy=y(i);el('line',{x1:x0,x2:x1,y1:yy,y2:yy,stroke:'var(--grid)','stroke-dasharray':'1 3'},svg);
+    if(t.v===null){txt(svg,'not compiled',{x:x0+8,y:yy-6,'font-size':11.5,fill:'var(--muted)'});}
+    else{el('line',{x1:x0,x2:sx(t.v),y1:yy,y2:yy,stroke:COL[t.g],'stroke-width':1.2},svg);const m=mark(svg,sx(t.v),yy,t.g,t.a,5.5);txt(svg,(t.a?'about ':'')+t.v+'%',{x:sx(t.v)+11,y:yy+(t.v===120?-9:4),'font-size':11.5,'font-weight':600,'text-anchor':t.v===120?'middle':'start'});}
+    // track 2: fingers
+    for(let k=0;k<t.f;k++)el('line',{x1:616+k*9,x2:616+k*9,y1:yy-9,y2:yy+7,stroke:'var(--ink)','stroke-width':3,'stroke-linecap':'round'},svg);
+    if(t.sp)el('line',{x1:616+t.f*9,x2:616+t.f*9,y1:yy+1,y2:yy+7,stroke:'var(--grid)','stroke-width':3,'stroke-linecap':'round'},svg);
+    txt(svg,String(t.f),{x:660,y:yy+4,'font-size':11.5,'font-weight':600});
+    txt(svg,t.cov,{x:690,y:yy+4,'font-size':11.5});
+    hov(el('rect',{x:0,y:yy-rowH/2,width:W,height:rowH,fill:'transparent'},svg),'<b><i>'+t.n+'</i></b><br>'+(t.v===null?'Arm ratio not compiled':'Upper arm '+(t.a?'about ':'')+t.v+'% of thigh')+'<br>'+t.f+' working fingers'+(t.sp?', third reduced to a splint':'')+'<br>Covering: '+t.cov+(t.note?'<br>'+t.note:''));});
+  const ticks=[];for(let v=0;v<=120;v+=20)ticks.push([sx(v),v+'%']);xaxis(svg,x0,x1,top+T.length*rowH+6,ticks,null);
+  document.getElementById('p7').appendChild(svg);
+  legend('fig7',[{g:0,open:1,t:'Bird line (approximate)'},{g:1,t:'Tyrannosaur, measured'},{g:1,open:1,t:'Tyrannosaur, lengths approximate'}]);
+  table('t7',['Animal','Age','Upper arm as share of thigh','Working fingers','Covering found'],T.map(t=>['<i>'+t.n+'</i>',t.sub.replace('bird line, ',''),t.v===null?'not compiled':(t.a?'about ':'')+t.v+'%',t.f+(t.sp?' (third a splint)':''),t.cov]));})();
+
+// Figure 8: one arm (MOR 555), three segments to one scale (1 px = 2.5 mm), as mounted and spread as a wing
+(function(){const W=820,H=440,svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});
+  el('title',{},svg).textContent='Figure 8. The arm bones as mounted and rearranged as a wing';
+  el('desc',{},svg).textContent='Left: upper arm 37 cm, forearm 20 cm and second finger 25 cm joined with a bent elbow. Right: the same three segments in a straight line 0.82 m long, with a feather fan behind them of 0.97 square metres for both arms, and a larger dashed outline of 1.34 square metres for feathers as long as the arm.';
+  const B=(a,b,w)=>el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'var(--s2)','stroke-width':w,'stroke-linecap':'round'},svg),J=p=>el('circle',{cx:p[0],cy:p[1],r:6,fill:'var(--paper)',stroke:'var(--ink)','stroke-width':1.5},svg),r=Math.PI/180;
+  panel(svg,10,22,'a','As mounted');
+  const S1=[170,60],E1=[S1[0]-148*Math.sin(20*r),S1[1]+148*Math.cos(20*r)],W1=[E1[0]+80*Math.sin(50*r),E1[1]+80*Math.cos(50*r)],H1=[W1[0]+100*Math.sin(60*r),W1[1]+100*Math.cos(60*r)];
+  B(S1,E1,9);B(E1,W1,7);B(W1,H1,5);J(S1);
+  txt(svg,'shoulder',{x:S1[0]+12,y:S1[1]+4});txt(svg,'upper arm 37 cm',{x:(S1[0]+E1[0])/2+14,y:(S1[1]+E1[1])/2});txt(svg,'elbow',{x:E1[0]-10,y:E1[1]+18,'text-anchor':'end'});txt(svg,'forearm 20 cm',{x:W1[0]+6,y:W1[1]-14});txt(svg,'second finger 25 cm',{x:H1[0]+6,y:H1[1]+20,'text-anchor':'end'});
+  txt(svg,'Total length 0.82 m. Bone order is fixed by',{x:10,y:356});txt(svg,'arms found still joined in the rock.',{x:10,y:372});
+  el('line',{x1:392,x2:392,y1:8,y2:H-8,stroke:'var(--grid)'},svg);
+  panel(svg,404,22,'b','The same bones straightened and spread as a wing');
+  const S2=[420,62],E2=[568,62],W2=[648,62],H2=[748,62],fan=(dep,dash)=>el('path',Object.assign({d:`M${S2[0]} ${S2[1]} L${H2[0]} ${H2[1]} L${H2[0]} ${H2[1]+dep} L${S2[0]} ${S2[1]+dep} Z`,stroke:'var(--s2)','stroke-width':1.2},dash?{fill:'none','stroke-dasharray':'5 4'}:{fill:'#e9e9e9','stroke-dasharray':'5 4'}),svg);
+  fan(328,1);fan(237,0);B(S2,E2,9);B(E2,W2,7);B(W2,H2,5);J(S2);
+  txt(svg,'upper arm',{x:494,y:48,'text-anchor':'middle'});txt(svg,'forearm',{x:608,y:48,'text-anchor':'middle'});txt(svg,'second finger',{x:698,y:48,'text-anchor':'middle'});
+  txt(svg,'Feather fan assumed in the model',{x:432,y:190,'font-weight':600});txt(svg,'0.97 m\u00B2 on both arms: lifts 0.074% of weight',{x:432,y:206});
+  txt(svg,'Feathers as long as the whole arm',{x:432,y:340,'font-weight':600});txt(svg,'1.34 m\u00B2 on both arms: lifts 0.10% of weight',{x:432,y:356});
+  el('line',{x1:420,x2:820,y1:414,y2:414,stroke:'var(--ink)'},svg);[420,820].forEach(x=>el('line',{x1:x,x2:x,y1:409,y2:419,stroke:'var(--ink)'},svg));txt(svg,'1 metre',{x:620,y:432,'text-anchor':'middle'});
+  document.getElementById('p8').appendChild(svg);
+  legend('fig8',[{bar:'var(--s2)',t:'Arm bones (lengths from one skeleton)'},{bar:'var(--s2)',open:1,t:'Dashed outline: feathers, assumed'}]);})();
+
+// Figure 9: a, every scanned species by how it uses its wings; b, projected strength of the T. rex upper arm against bone fill
+(function(){const GRP=[0, 0, 0, 1, 2, 2, 2, 2, 3, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 2, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0],FLS={'Apteryx australis':1,'Dromaius novaehollandiae':1,'Nannopterum harrisi':1,'Spheniscus humboldti':1};
+  const W=820,H=350,svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});
+  el('title',{},svg).textContent='Figure 9. Bone fill by wing use, and what bone fill would mean for the T. rex arm';
+  el('desc',{},svg).textContent='Left: bone fill for 140 bird species in four rows. Flying birds that do not swim have a middle value of 41.8 percent, birds that swim with their wings 58.5, birds that swim with their feet 47.2, and two flightless land birds 55.6. A fifth row shows the T. rex value as an unknown spanning 43 to 100 percent with the model value at 80. Right: a curve of the safe load at the hand rising from 80 kilograms at 43 percent fill to 113 at 80 percent and 117 when solid.';
+  panel(svg,8,20,'a','Measured: 140 bird wing bones');
+  const rows=[['Fly, do not swim',0],['Swim with wings',1],['Swim with feet',2],['Flightless, on land',3]],x0=150,x1=400,top=40,rowH=50,sx=v=>x0+(v-20)/80*(x1-x0),med=a=>{const s=[...a].sort((p,q)=>p-q),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+  rows.forEach(([name,gi],i)=>{const y=top+i*rowH+rowH/2,pts=PTS.map((p,j)=>[p,GRP[j]]).filter(q=>q[1]===gi).map(q=>q[0]);
+    txt(svg,name,{x:x0-10,y:y-2,'text-anchor':'end','font-size':11.5});txt(svg,'n = '+pts.length,{x:x0-10,y:y+12,'text-anchor':'end','font-size':11.5,fill:'var(--muted)'});
+    el('line',{x1:x0,x2:x1,y1:y,y2:y,stroke:'var(--grid)','stroke-dasharray':'1 3'},svg);
+    pts.forEach((p,j)=>{const jit=((j*37)%17-8)*(pts.length>20?1.6:pts.length>5?1.1:0),m=mark(svg,sx(p[2]),y+jit,FLS[p[0]]?2:0,false,pts.length>20?3:4,pts.length>20?0.55:0.9);hov(m,'<b><i>'+p[0]+'</i></b><br>Bone fill '+p[2]+'%');});
+    const mv=med(pts.map(p=>p[2]));el('line',{x1:sx(mv),x2:sx(mv),y1:y-(pts.length>20?24:19),y2:y+19,stroke:'var(--ink)','stroke-width':2},svg);txt(svg,mv.toFixed(1)+'%',{x:sx(mv)+5,y:y-(pts.length>20?21:12),'font-size':11.5,'font-weight':600});});
+  const yT=top+4*rowH+rowH/2;txt(svg,'T. rex upper arm',{x:x0-10,y:yT-2,'text-anchor':'end','font-size':11.5});txt(svg,'not measured',{x:x0-10,y:yT+12,'text-anchor':'end','font-size':11.5,fill:'var(--muted)'});
+  el('line',{x1:sx(43),x2:sx(100),y1:yT,y2:yT,stroke:'var(--s2)','stroke-width':1.4,'stroke-dasharray':'5 4'},svg);mark(svg,sx(80),yT,1,true,5.5);txt(svg,'80% assumed in model',{x:sx(80),y:yT-12,'text-anchor':'middle','font-size':11.5});
+  const tk=[];for(let v=20;v<=100;v+=20)tk.push([sx(v),v+'%']);xaxis(svg,x0,x1,top+5*rowH+4,tk,'Share of cross-section that is bone');
+  // b
+  panel(svg,440,20,'b','Projected: T. rex upper arm');
+  const bx0=490,bx1=800,by0=top+5*rowH+4,by1=52,bx=v=>bx0+(v-20)/80*(bx1-bx0),by=v=>by0-v/120*(by0-by1),load=f=>{const k=Math.sqrt(1-f/100),Z=Math.PI*Math.pow(0.052,3)*(1-Math.pow(k,4))/32;return 75e6*Z/0.9/9.81;};
+  for(let v=0;v<=120;v+=40){el('line',{x1:bx0,x2:bx1,y1:by(v),y2:by(v),stroke:'var(--grid)','stroke-dasharray':'1 3'},svg);txt(svg,String(v),{x:bx0-8,y:by(v)+4,'text-anchor':'end','font-size':11.5});}
+  el('line',{x1:bx0,x2:bx0,y1:by0,y2:by1,stroke:'var(--ink)'},svg);txt(svg,'Safe load at the hand (kg)',{x:bx0-34,y:(by0+by1)/2,'font-size':11.5,'text-anchor':'middle',transform:`rotate(-90 ${bx0-34} ${(by0+by1)/2})`});
+  let d='';for(let f=20;f<=100;f+=1)d+=(f===20?'M':'L')+bx(f).toFixed(1)+' '+by(load(f)).toFixed(1)+' ';el('path',{d,fill:'none',stroke:'var(--s2)','stroke-width':1.6,'stroke-dasharray':'5 4'},svg);
+  [[43.2,'typical bird',16,22],[50,'emu',10,22],[61.2,'kiwi',8,20],[80,'model value',-4,-12],[84.1,'penguin',10,18],[100,'solid',-6,-12]].forEach(([f,s,dx,dy])=>{const m=mark(svg,bx(f),by(load(f)),1,true,5);txt(svg,s,{x:bx(f)+dx,y:by(load(f))+dy,'font-size':11.5,'text-anchor':dy<0?'end':'start'});hov(m,'<b>If bone fill were '+f+'%</b> ('+s+')<br>Safe load at the hand '+Math.round(load(f))+' kg');});
+  txt(svg,'85% more bone, 41% more strength',{x:bx(62),y:by(40),'font-size':11.5,'text-anchor':'middle','font-weight':600});txt(svg,'(typical bird value to model value)',{x:bx(62),y:by(40)+15,'font-size':11.5,'text-anchor':'middle',fill:'var(--muted)'});
+  const tk2=[];for(let v=20;v<=100;v+=20)tk2.push([bx(v),v+'%']);xaxis(svg,bx0,bx1,by0,tk2,'Share of cross-section that is bone');
+  document.getElementById('p9').appendChild(svg);
+  table('t9',['If bone fill were','Bending strength against solid','Safe load at the hand','Bone weight'],[[43.2,'typical bird'],[50,'emu'],[61.2,'kiwi'],[80,'model value'],[84.1,'penguin'],[100,'solid']].map(([f,t])=>{const k=Math.sqrt(1-f/100);return [f+'% ('+t+')',Math.round(100*(1-Math.pow(k,4)))+'%',Math.round(load(f))+' kg',(Math.PI/4*0.052*0.052*f/100*0.385*1900).toFixed(2)+' kg'];}));
+  legend('fig9',[{g:0,t:'Flying bird, measured'},{g:2,t:'Flightless bird, measured'},{g:1,open:1,t:'T. rex, projected (dashed: unknown range)'}]);})();
+
+// Figure 5: a, cross-sections drawn to the stated bone share; b, one specimen per species
+(function(){const FL={'Apteryx australis':'Kiwi','Dromaius novaehollandiae':'Emu','Nannopterum harrisi':'Flightless cormorant','Spheniscus humboldti':'Humboldt penguin'};
+  const LAB={'Puffinus lherminieri':'Shearwater','Uria sp':'Murre','Pelecanoides urinatrix':'Diving petrel','Chaetura pelagica':'Swift','Archilochus colubris':'Hummingbird'};
+  const W=820,aH=150,H=aH+470,x0=62,x1=W-24,y1=aH+44,y0=H-52,sx=v=>x0+v/30*(x1-x0),sy=v=>y0-(v-20)/70*(y0-y1);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});el('title',{},svg).textContent='Figure 5. Upper arm bone build in 140 living birds and T. rex';
+  el('desc',{},svg).textContent='Panel a draws three bone cross-sections with 43, 50 and 80 percent bone. Panel b is a scatter of 140 bird species: most lie between 5 and 11 percent width and 25 to 60 percent bone. Emu and the flightless cormorant lie inside that cloud and the kiwi at its dense edge. A penguin, shearwater, diving petrel and murre lie above 75 percent. T. rex is at about 14.8 percent width and about 80 percent bone.';
+  panel(svg,8,18,'a','What bone fill measures');
+  [[43,'Middle of 140 birds',0,170,0],[50,'Emu',2,410,0],[80,'T. rex (calculated)',1,650,1]].forEach(([f,n,g,cx,dash])=>{const Rr=38,r=Rr*Math.sqrt(1-f/100),cy=72;
+    el('path',{d:`M${cx-Rr} ${cy} a${Rr} ${Rr} 0 1 0 ${2*Rr} 0 a${Rr} ${Rr} 0 1 0 ${-2*Rr} 0 Z M${cx-r} ${cy} a${r} ${r} 0 1 0 ${2*r} 0 a${r} ${r} 0 1 0 ${-2*r} 0 Z`,'fill-rule':'evenodd',fill:COL[g],'fill-opacity':dash?0.55:1,stroke:COL[g],'stroke-width':1.5,'stroke-dasharray':dash?'4 3':''},svg);
+    txt(svg,f+'% bone',{x:cx+Rr+10,y:cy-2,'font-size':12.5,'font-weight':600});txt(svg,n,{x:cx+Rr+10,y:cy+14,'font-size':11.5});});
+  txt(svg,'Dark ring = bone. Pale centre = marrow or air space. Outer size is schematic.',{x:24,y:aH-8,'font-size':11.5});
+  panel(svg,8,aH+26,'b','One scanned specimen per species');
+  const ticksX=[];for(let v=0;v<=30;v+=5)ticksX.push([sx(v),v+'%']);xaxis(svg,x0,x1,y0,ticksX,'Bone width as a share of bone length (stouter to the right)');
+  el('line',{x1:x0,x2:x0,y1:y1,y2:y0,stroke:'var(--ink)'},svg);
+  for(let v=20;v<=90;v+=10){const y=sy(v);el('line',{x1:x0-5,x2:x0,y1:y,y2:y,stroke:'var(--ink)'},svg);txt(svg,v+'%',{x:x0-8,y:y+4,'text-anchor':'end','font-size':11.5});}
+  txt(svg,'Share of cross-section that is bone',{x:16,y:(y0+y1)/2,'text-anchor':'middle','font-size':12.5,transform:`rotate(-90 16 ${(y0+y1)/2})`});
+  el('line',{x1:sx(7.7),x2:sx(7.7),y1:y1,y2:y0,stroke:'var(--muted)','stroke-dasharray':'3 3'},svg);el('line',{x1:x0,x2:x1,y1:sy(43.2),y2:sy(43.2),stroke:'var(--muted)','stroke-dasharray':'3 3'},svg);
+  txt(svg,'dashed: middle of all 140 birds (7.7% wide, 43% bone)',{x:sx(7.7)+8,y:y1+10,'font-size':11.5,fill:'var(--muted)'});
+  const lab=(x,y,s,dx=10,dy=4,anchor='start')=>{const w=s.length*6.3+4,bx=anchor==='end'?x+dx-w+2:x+dx-2;el('rect',{x:bx,y:y+dy-11,width:w,height:14,fill:'var(--paper)','fill-opacity':0.85},svg);return txt(svg,s,{x:x+dx,y:y+dy,'font-size':12,'text-anchor':anchor});};
+  const rows=[];
+  PTS.filter(p=>!FL[p[0]]).forEach(p=>{const c=mark(svg,sx(p[1]),sy(p[2]),0,false,4.2,0.45);hov(c,'<b><i>'+p[0]+'</i></b><br>Flying bird<br>Width '+p[1]+'% of length<br>Bone fill '+p[2]+'%');
+    if(LAB[p[0]]){const n=LAB[p[0]];lab(sx(p[1]),sy(p[2]),n,n=='Hummingbird'?-4:10,n=='Diving petrel'?14:n=='Murre'?-6:n=='Hummingbird'?20:4);rows.push([n+' (<i>'+p[0]+'</i>)','Flying',p[1]+'%',p[2]+'%']);}});
+  PTS.filter(p=>FL[p[0]]).forEach(p=>{const c=mark(svg,sx(p[1]),sy(p[2]),2,false,6);hov(c,'<b>'+FL[p[0]]+'</b> (<i>'+p[0]+'</i>)<br>Flightless bird<br>Width '+p[1]+'% of length<br>Bone fill '+p[2]+'%');
+    const n=FL[p[0]];if(n=='Emu'){el('line',{x1:sx(p[1])+7,y1:sy(p[2])-3,x2:sx(12.6),y2:sy(56.5),stroke:'var(--ink)','stroke-width':0.8},svg);lab(sx(12.6),sy(56.5),n,4,2);}else lab(sx(p[1]),sy(p[2]),n,n=='Flightless cormorant'?-10:10,n=='Kiwi'?-8:4,n=='Flightless cormorant'?'end':'start');rows.push([n+' (<i>'+p[0]+'</i>)','Flightless',p[1]+'%',p[2]+'%']);});
+  const tx=sx(14.8),ty=sy(80);const c=mark(svg,tx,ty,1,true,7);hov(c,'<b>T. rex</b> upper arm bone<br>Width about 14.8% of length (mean of seven specimens, range 13.8% to 15.8%)<br>Bone fill about 80% (calculated from an estimated wall)');
+  lab(tx,ty,'T. rex (bone fill calculated)',14,4);rows.push(['<i>T. rex</i>','Tyrannosaur','about 14.8%','about 80% (calculated)']);
+  document.getElementById('p5').appendChild(svg);
+  legend('fig5',[{g:0,t:'Flying birds (n = 136)'},{g:2,t:'Flightless birds (n = 4)'},{g:1,open:1,t:'T. rex (n = 1; open: bone fill calculated)'}]);
+  table('t5',['Animal','Group','Width as share of length','Bone fill'],rows);})();
+</script>
+</body>
+</html>
