@@ -127,7 +127,8 @@ latest-writing strip.
   to its own page where it has one.
 - **The stat row and Receipts don't repeat each other.** A figure Receipts
   proves (250 lab members) is not also a stat.
-- **"Find me" lists only links the homepage does not already carry.**
+- **"Find me" lists only links the homepage does not already carry.** The
+  weekly letter has its own form just above it (see "The letter").
 - **On `/portfolio/websites/` each site is one card**: screenshot, name, one
   line, link. There is no separate slideshow of the same sites. The archive
   and the reef read the cards (`.er-site`), so keep the order
@@ -226,20 +227,30 @@ Never hand-edit those pages.
   specimen drawn on squared paper above its label. Each experiment page
   carries its own plate beside the title. The palette, type and rounded
   shapes are still the site's; only the drawings are new.
-- **A specimen is drawn from the experiment's own data**, by
-  `scripts/research_plates.py` (inline SVG, no script, no image files). Its
-  form is its category (off-world a radiolarian, n-of-1 a single cell,
-  molecules a ring lattice, instruments a moth, commons a colony, proposals a
-  pod). It carries one part per readout (a spine, a vacuole, a ring, a wing
-  spot, a daughter colony, a pea). It is washed in colour only if its status
-  is one that runs today (`STATUS`), and is an outline otherwise, so a
-  proposal is always an empty pod. The tilt, the curl of a tendril and the
-  length of a wing are seeded from the experiment number so two drawings are
-  not the same picture; they stand for nothing, and the key says so. The hand
-  lens is scenery. Don't draw a specimen by hand, and don't add a mark that
-  implies a measurement (a scale bar, a date) the data does not hold.
-- **A new category needs a form.** The build refuses to write if a category
-  in use has no entry in `FORMS` in `research_plates.py`.
+- **A specimen is a drawing of the experiment's own subject**, at Elliot's
+  call: the Analog Atlas is a habitat dome, Crab Lab a hermit crab carrying
+  a shipping container, eDNA from Bees a bee trailing a strand of DNA.
+  `scripts/research_plates.py` holds one per experiment in `SUBJECTS`, keyed
+  by slug, as inline SVG (no script, no image files), each with the few
+  words that say what is drawn; the experiment's page prints those words
+  under its plate. Only one thing in a drawing is data: it is washed in
+  colour if its status is one that runs today (`STATUS`), and is an outline
+  otherwise. Nothing else is counted or measured, and the key says so. The
+  hand lens is scenery.
+- **A new experiment needs a drawing.** Add a function and a `SUBJECTS`
+  entry for its slug. Until it has one the build prints a note and falls
+  back to the older scheme, the form of its category (`FORMS`: off-world a
+  radiolarian, n-of-1 a single cell, molecules a ring lattice, instruments a
+  moth, commons a colony, proposals a pod) with one part per readout; the
+  build still refuses to write if a category in use has no form. Draw with
+  the helpers and the five classes (`i` ink, `f` fine line, `w` wash, `a`
+  accent wash, `d` dot) so the colour rule keeps working.
+- **What a drawing may not show.** No mark that implies a measurement the
+  data does not hold (a scale bar, a date, a count). Ouroboros and Warspite
+  are drawn as emblems (a snake eating its tail, an enzyme and a plain
+  ring), never a device, a real structure or a route. A real person or
+  someone else's character is not drawn: the Muppet lab is a felt creature
+  of no one's.
 - `/research/#<category>` lands on that habitat's entry in the key without
   scripts, and on the cabinet filtered to it with them.
 
@@ -264,6 +275,27 @@ Never hand-edit those pages.
   the four-face mask), links there, and carries "Book me to DJ", which goes
   to `/contact/`. The contact form has "A DJ set" among its choices for that
   reason.
+
+## The letter (the Substack sign-up form)
+
+One form, `LETTER` in `scripts/build_writing.py`: an email field and a
+Subscribe button. It is a plain GET to
+`https://elliotroth.substack.com/subscribe`, which opens Substack's own page
+in a new tab with the address filled in; the reader presses Subscribe there.
+No script, no embed, no iframe, and this site never receives the address.
+
+- **Three places, all written by the writing generator:** the "Get the next
+  one" band at the foot of `/writing/` (`#subscribe`), the card under every
+  piece, and the homepage's closing band, between the `<!-- letter:form -->`
+  markers (`/#letter`). Change the form in `LETTER` and rebuild.
+- **It replaces the link, it does not join it.** A page with the form has no
+  separate "subscribe on Substack" link, and the homepage's "Find me" no
+  longer lists Substack. One form per page: the field's id is fixed.
+- **The note under it must stay true**: it says the form opens Substack and
+  that the reader finishes there. Don't call it a subscription until
+  Substack has it.
+- **Never on `/feedback/`**, which asks for no address, and not on
+  `/contact/`, whose one ask is work.
 
 ## The library (`/library/`)
 

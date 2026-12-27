@@ -378,12 +378,26 @@ def write(path, text):
         f.write(text)
 
 
+# The sign-up form for the weekly letter. It is a plain GET to Substack's own
+# subscribe page, which opens with the address filled in; the reader presses
+# Subscribe there. No script, no embed, and this site never sees the address.
+# One per page (the field's id), and it replaces a "subscribe on Substack"
+# link rather than sitting beside one.
+LETTER = f'''<form action="{SUBSTACK}/subscribe" class="er-letter" method="get" rel="noopener" target="_blank">
+<label for="er-letter-email">Your email</label>
+<div class="er-letter-row">
+<input autocomplete="email" id="er-letter-email" inputmode="email" name="email" placeholder="you@example.com" required type="email">
+<button class="er-btn" type="submit">Subscribe</button>
+</div>
+<p class="er-letter-note">This opens Substack with your address filled in. Press Subscribe there to finish.</p>
+</form>'''
+
 SUBSCRIBE = f'''<section class="er-section er-zine-sub" id="subscribe">
 <div class="er-wrap er-wrap--read">
 <p class="er-eyebrow">Get the next one</p>
 <p class="er-zine-sub-line">New pieces go up here first. The weekly letter goes out on Substack.</p>
+{LETTER}
 <div class="er-actions">
-<a class="er-btn" href="{SUBSTACK}" rel="noopener" target="_blank">Subscribe on Substack</a>
 <a class="er-btn er-btn--ghost" href="/writing/feed.xml">RSS</a>
 <a class="er-btn er-btn--ghost" href="/writing/">Back to the zine</a>
 </div>
@@ -451,7 +465,8 @@ def piece_page(p, total, prev, nxt):
 <aside class="er-sub-card">
 <p class="er-label"><span>get the next one</span></p>
 <p>New pieces go up here first. The weekly letter goes out on Substack.</p>
-<p class="er-sub-links"><a href="{SUBSTACK}" rel="noopener" target="_blank">subscribe on substack</a> <span aria-hidden="true">&middot;</span> <a href="/writing/feed.xml">rss</a> <span aria-hidden="true">&middot;</span> <a href="/writing/">every entry</a></p>
+{LETTER}
+<p class="er-sub-links"><a href="/writing/feed.xml">rss</a> <span aria-hidden="true">&middot;</span> <a href="/writing/">every entry</a></p>
 </aside>
 </div>
 </section>'''
@@ -950,6 +965,24 @@ def homepage_books(books, pieces):
     write('index.html', text[:i] + block + text[j:])
 
 
+def homepage_letter():
+    """The homepage's sign-up form, between the <!-- letter:form --> markers. No markers, no form."""
+    path = os.path.join(ROOT, 'index.html')
+    text = open(path, encoding='utf-8').read()
+    start, end = '<!-- letter:form -->', '<!-- /letter:form -->'
+    if start not in text:
+        return
+    block = f"""{start}
+<div class="er-elsewhere er-letter-band" id="letter">
+<p class="er-eyebrow">The weekly letter</p>
+<p class="er-letter-line">It goes out on Substack.</p>
+{LETTER}
+</div>
+{end}"""
+    i, j = text.index(start), text.index(end) + len(end)
+    write('index.html', text[:i] + block + text[j:])
+
+
 def main():
     pieces, elsewhere, desk, books = load()
     order = sorted(pieces, key=lambda p: p['no'])
@@ -964,6 +997,7 @@ def main():
     sitemap(pieces)
     homepage_strip(pieces)
     homepage_books(books, pieces)
+    homepage_letter()
     known = {p['slug'] for p in pieces} | {'_src'}
     for d in sorted(os.listdir(OUT)):
         if os.path.isdir(os.path.join(OUT, d)) and d not in known:

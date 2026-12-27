@@ -4484,7 +4484,7 @@ svg.er-plate-art { display: block; width: 100%; height: auto; color: #14100a; ov
 
 .er-key {
   list-style: none;
-  margin: 30px 0 0;
+  margin: 18px 0 0;
   padding: 0;
   display: grid;
   gap: 26px 28px;
@@ -4494,8 +4494,6 @@ svg.er-plate-art { display: block; width: 100%; height: auto; color: #14100a; ov
 @media (min-width: 900px) { .er-key { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .er-section .er-key li { font-size: 0.98rem; line-height: 1.45; color: rgba(20, 16, 10, 0.82); scroll-margin-top: 96px; }
-.er-key .er-plate { margin-bottom: 12px; }
-.er-key .er-plate-art { max-height: 132px; }
 .er-section .er-key b {
   display: block;
   font-family: var(--er-sans);
@@ -4506,22 +4504,25 @@ svg.er-plate-art { display: block; width: 100%; height: auto; color: #14100a; ov
 }
 .er-section .er-key span.er-key-form { display: block; margin-top: 4px; font-size: 0.9rem; color: rgba(20, 16, 10, 0.74); }
 
-.er-section .er-key-marks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 26px;
-  margin: 30px 0 0;
+.er-key-marks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 220px));
+  gap: 18px;
+  margin: 28px 0 0;
+}
+.er-plate--mark { padding: 10px 14px 12px; }
+.er-plate--mark .er-plate-art { max-height: 120px; }
+.er-section .er-plate--mark figcaption {
+  margin-top: 6px;
   font-family: var(--er-sans);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #14100a;
 }
-.er-section .er-key-marks > span { display: inline-flex; align-items: center; gap: 9px; }
-.er-section span.er-key-dot { display: block; width: 18px; height: 18px; border-radius: 50%; border: 1.7px solid #14100a; }
-.er-section span.er-key-dot--on { background: var(--er-acid); }
-.er-section .er-key-note { margin: 12px 0 0; font-size: 0.9rem; color: rgba(20, 16, 10, 0.74); }
+.er-section .er-key-note { margin: 14px 0 0; font-size: 0.9rem; color: rgba(20, 16, 10, 0.74); }
+.er-section .er-key-habitats { margin-top: 40px; }
 
 /* ---- the cabinet: a specimen, then its label ---- */
 .er-exp--plate .er-plate-art { max-height: 150px; }
@@ -4530,9 +4531,7 @@ svg.er-plate-art { display: block; width: 100%; height: auto; color: #14100a; ov
 
 @media (max-width: 600px) {
   .er-exp--plate .er-plate-art { max-height: 124px; }
-  .er-key { gap: 22px 16px; }
-  .er-key .er-plate { padding: 8px; }
-  .er-key .er-plate-art { max-height: 96px; }
+  .er-key { gap: 20px 16px; }
 }
 
 /* ---- one experiment: its plate, beside the label ---- */
@@ -4579,3 +4578,52 @@ svg.er-plate-art { display: block; width: 100%; height: auto; color: #14100a; ov
 
 /* the stat row closes Whoami on the homepage */
 #whoami .er-stats { margin-top: clamp(40px, 5vw, 64px); }
+
+/* ---------------------------------------------------------
+   THE LETTER
+   The sign-up form for the weekly letter: one field and one
+   button, both pills. It sends the reader to Substack's own
+   subscribe page with the address filled in.
+   --------------------------------------------------------- */
+.er-letter { margin: 18px 0 0; max-width: 540px; text-align: left; }
+.er-cta .er-letter { margin-inline: auto; }
+.er-section .er-letter label {
+  display: block;
+  margin: 0 0 8px 20px;
+  font-family: var(--er-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--er-muted);
+}
+.er-letter-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.er-letter input {
+  flex: 1 1 220px;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 13px 20px;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--er-ink);
+  border: 2px solid var(--er-muted); /* 3:1 against the band, for a form field */
+  border-radius: var(--er-pill);
+  font: inherit;
+  font-family: var(--er-sans-body);
+  line-height: 1.4;
+}
+.er-letter input::placeholder { color: var(--er-muted); opacity: 1; }
+.er-letter input:focus { outline: none; border-color: var(--er-acid); box-shadow: var(--er-float-up); }
+.er-letter .er-btn { flex: 0 0 auto; cursor: pointer; }
+.er-section .er-letter-note { margin: 10px 0 0 20px; font-size: 0.9rem; line-height: 1.45; color: var(--er-muted); }
+.er-section .er-letter-line { margin: 0; color: var(--er-muted); }
+.er-zine-sub .er-actions { margin-top: 22px; }
+
+/* on newsprint, under a piece */
+.er-section .er-sub-card .er-letter { margin-top: 12px; }
+.er-section .er-sub-card .er-letter label,
+.er-section .er-sub-card p.er-letter-note { color: rgba(20, 16, 10, 0.74); font-size: 0.74rem; }
+.er-section .er-sub-card p.er-letter-note { font-size: 0.9rem; margin: 10px 0 12px 20px; }
+.er-sub-card .er-letter input { background: #fff; color: #14100a; border-color: rgba(20, 16, 10, 0.6); }
+.er-sub-card .er-letter input::placeholder { color: rgba(20, 16, 10, 0.62); }
+.er-sub-card .er-letter input:focus { border-color: #c4004a; }
