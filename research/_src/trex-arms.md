@@ -10,7 +10,7 @@ links: Open the model > /research/trex-arms/model/ | Read the preprint > /resear
 paper_title: The forelimbs of Tyrannosaurus rex were not wings: a biomechanical and comparative test, with the questions that remain open
 paper_url: /research/trex-arms/paper/
 paper_kind: preprint in draft
-paper_note: Working draft with interactive figures. Not peer reviewed. Put together with AI help. I am not a palaeontologist. Every reference was compared with the claims made from it, and four could be read as abstracts only.
+paper_note: Working draft with interactive figures. Not peer reviewed. Put together with AI help and not yet checked by a specialist. Every reference was compared with the claims made from it, and four could be read as abstracts only.
 ---
 
 ## What it is
