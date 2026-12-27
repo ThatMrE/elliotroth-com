@@ -19,6 +19,10 @@ A question I could not put down: T. rex has tiny arms, and birds are dinosaurs. 
 
 I built a 3D skeleton of a 12 m adult of 8,400 kg, added muscles and made it walk. Then I gave the wing idea its best case. The model assumes a full fan of arm feathers, although no feathers are known from any T. rex arm. You can change every input and watch the numbers move.
 
+![A 3D skeleton of an adult T. rex walking, with red muscles on the bones, small blue feather fans on the arms and a grey figure of a person beside it](/assets/research/trex-arms/model.jpg "The adult in the model, with muscles and the assumed arm feathers in blue. The grey shape is a person 1.8 m tall.")
+
+You can also drive it. Pick any of the 31 animals, from a 12 g manakin to the adult T. rex, and steer it with the arrow keys or the buttons. The page shows the turn rate, the turning circle and the sideways force as you go. The turn limit is my assumption, not a fossil measurement.
+
 ## What the tests say
 
 - Flight. At a sprint, the feathered arms lift about 0.07% of body weight. Flight needs about 1,300 m² of wing. The arms supply about 1 m².

@@ -59,6 +59,16 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 select{font:14.5px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--muted);border-radius:6px;padding:5px 8px;width:100%}
 input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
+.drive{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px}
+.driverow{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:12px 28px;align-items:start}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,92px));gap:8px}
+.pad button{padding:10px 6px;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pad .sp{visibility:hidden}
+.drivenote{font-size:13px;color:var(--muted);margin:0;max-width:60ch}
+.dread{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 20px;margin:0}
+.dread dt{font-size:12.5px;color:var(--muted)}.dread dd{margin:2px 0 0;font-family:var(--mono);font-size:16px;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.driverow{grid-template-columns:1fr}}
 button{font:500 14px var(--body);color:var(--ink);background:transparent;border:1px solid var(--muted);border-radius:6px;padding:6px 12px;cursor:pointer}
 button:hover{border-color:var(--accent);color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -186,6 +196,32 @@ i,em,cite,figcaption i{font-style:normal}
           <button type="button" id="viewArm">Arms</button>
           <button type="button" id="viewLeg">Hind limb</button>
           <button type="button" id="pause">Pause</button>
+        </div>
+      </div>
+      <div class="group drive">
+        <span>Drive an animal</span>
+        <div class="driverow">
+          <div class="group">
+            <label class="chk"><input type="checkbox" id="drive"> Steer it yourself</label>
+            <label class="rng"><span class="row">Animal to drive</span><select id="driveAnimal" aria-label="Animal to drive"></select></label>
+            <div class="pad" role="group" aria-label="Steering buttons">
+              <span class="sp"></span><button type="button" id="dUp" aria-label="Faster">&#9650; Faster</button><span class="sp"></span>
+              <button type="button" id="dL" aria-label="Turn left">&#9664; Left</button><button type="button" id="dStop">Stop</button><button type="button" id="dR" aria-label="Turn right">Right &#9654;</button>
+              <span class="sp"></span><button type="button" id="dDn" aria-label="Slower">&#9660; Slower</button><span class="sp"></span>
+            </div>
+          </div>
+          <div class="group">
+            <dl class="dread">
+              <div><dt>Speed</dt><dd id="dSpeed"></dd></div>
+              <div><dt>Heading</dt><dd id="dHead"></dd></div>
+              <div><dt>Turn rate</dt><dd id="dRate"></dd></div>
+              <div><dt>Turning circle radius</dt><dd id="dCirc"></dd></div>
+              <div><dt>Sideways force</dt><dd id="dSide"></dd></div>
+              <div><dt>Fastest half turn</dt><dd id="dHalf"></dd></div>
+            </dl>
+            <p class="drivenote">Hold a button, or use the arrow keys or W A S D. The animal walks where you point it and the camera follows. Speed stops at the top speed listed for each animal.</p>
+            <p class="drivenote">The stride comes from the same gait equations as the rest of the page. The turn limit is an assumption, not a fossil measurement: the fastest turn falls with the square root of body length, and the sideways force is capped at half of body weight.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -1429,25 +1465,61 @@ function poseLeg(L, phase, g, hipY){
   L.hip.rotation.z = a1; L.knee.rotation.z = a2 - a1; L.ankle.rotation.z = th - a2; L.toes.rotation.z = toe - th;
 }
 let phase = 0, dist = 0, tNow = 0, airY = 0;
+// Driving: the animal moves over a fixed ground and the camera follows. The turn limit is assumed, not measured.
+const D = { on: false, x: 0, z: 0, px: 0, pz: 0, head: 0, om: 0, L: 0, R: 0, U: 0, Dn: 0 };
+const omMax = (st, v) => Math.min(1.2/Math.sqrt(st.L), v > 0.05 ? 0.5*G/v : 9);
+function drive(dt, adv){
+  const st = ST[S.stage], turn = D.L - D.R;
+  if (D.on && dt > 0){
+    if (D.U || D.Dn || (turn && S.speed < 0.3)){
+      const top = st.sprint, v = Math.max(0, Math.min(top, S.speed + (D.U - D.Dn)*top*0.5*dt));
+      $('speed').value = (turn && v < 0.3 && !D.Dn) ? Math.min(top, 0.3 + 0.6*Math.sqrt(K)).toFixed(1) : v.toFixed(1); readControls();
+    }
+    D.om += (turn*omMax(st, S.speed) - D.om)*Math.min(1, dt*4);
+    if (S.speed < 0.05) D.om = 0;
+    D.head += D.om*dt; D.x += adv*Math.cos(D.head)*dt; D.z -= adv*Math.sin(D.head)*dt;
+  } else if (!D.on){ D.x = D.z = D.head = D.om = 0; }
+  const dx = D.x - D.px, dz = D.z - D.pz;
+  if (dx || dz){ camera.position.x += dx; camera.position.z += dz; controls.target.x += dx; controls.target.z += dz; }
+  if (Math.abs(D.x) > 24 || Math.abs(D.z) > 24){ // the grid repeats every metre, so a whole-metre jump back is invisible
+    const jx = -Math.round(D.x), jz = -Math.round(D.z); D.x += jx; D.z += jz;
+    for (const o of [camera, controls.target, person]){ const p = o.position || o; p.x += jx; p.z += jz; }
+  }
+  D.px = D.x; D.pz = D.z;
+  rex.position.x = D.x; rex.position.z = D.z;
+  sun.position.set(D.x + 6, 12, D.z + 7); sun.target.position.set(D.x, 0, D.z); sun.target.updateMatrixWorld();
+  if (D.on){
+    const v = S.speed, deg = ((-D.head*180/Math.PI) % 360 + 360) % 360, r = Math.abs(D.om) > 0.01 ? v/Math.abs(D.om) : 0;
+    $('dSpeed').textContent = v.toFixed(1) + ' m/s (top ' + st.sprint + ')';
+    $('dHead').textContent = Math.round(deg) + '\u00B0';
+    $('dRate').textContent = Math.abs(D.om) < 0.01 ? 'straight' : Math.round(Math.abs(D.om)*180/Math.PI) + '\u00B0/s ' + (D.om > 0 ? 'left' : 'right');
+    $('dCirc').textContent = r ? (r < 10 ? r.toFixed(1) : Math.round(r)) + ' m' : 'none';
+    $('dSide').textContent = Math.round(100*v*Math.abs(D.om)/G) + '% of weight';
+    $('dHalf').textContent = v > 0.05 ? (Math.PI/omMax(st, v)).toFixed(1) + ' s at this speed' : 'standing';
+  }
+}
 function pose(dt){
   const g = gait(S.speed), w = 2*Math.PI*phase, moving = g.f > 0, amp = moving ? Math.min(1, 0.4 + S.speed/4) : 0;
   phase += g.f*dt; tNow += dt;
-  if (moving) dist += (g.travel*g.f/g.beta)*dt;
-  grid.position.x = -(dist % 1);
+  const stNow = ST[S.stage], adv = moving ? g.travel*g.f/g.beta : 0;
+  if (moving && !D.on) dist += adv*dt;
+  grid.position.x = D.on ? 0 : -(dist % 1);
+  drive(dt, adv);
   const yawMax = S.rudder ? rad(balance(ST[S.stage], massNow(), S.speed).turn) : 0, tt = tNow % 2;
-  rex.rotation.y = -yawMax*(tt < 0.5 ? (tt/0.5)*(tt/0.5) : tt < 1.5 ? 1 : 1 - sm(1.5, 2, tt));
-  const stNow = ST[S.stage]; airY += ((S.air ? 0.22*stNow.L : 0) - airY)*Math.min(1, dt*3); rex.position.y = airY;
+  rex.rotation.y = D.head - yawMax*(tt < 0.5 ? (tt/0.5)*(tt/0.5) : tt < 1.5 ? 1 : 1 - sm(1.5, 2, tt));
+  airY += ((S.air ? 0.22*stNow.L : 0) - airY)*Math.min(1, dt*3); rex.position.y = airY;
   const hipY = HIP - Math.min(0.3, 0.06*S.speed) + 0.045*amp*Math.cos(2*w) + (moving ? 0 : 0.012*Math.sin(tNow*1.3));
   carrier.position.y = hipY;
-  pelvis.rotation.set(0.03*amp*Math.sin(w), 0.05*amp*Math.sin(w), 0.02*amp*Math.sin(2*w + 0.6));
+  const lean = Math.max(-0.3, Math.min(0.3, Math.atan(S.speed*D.om/G))), bend = D.om/Math.max(0.2, omMax(stNow, S.speed));
+  pelvis.rotation.set(0.03*amp*Math.sin(w) - lean, 0.05*amp*Math.sin(w), 0.02*amp*Math.sin(2*w + 0.6));
   const gLeg = S.air ? gait(0) : g;
   for (const L of legs) poseLeg(L, S.air ? 0 : phase, gLeg, hipY);
   const idle = Math.sin(tNow*0.8);
-  tail.forEach((v, i) => { v.rotation.y = (0.03*amp*Math.sin(w - 0.2*i - 1.2) + (moving ? 0 : 0.012*idle))*(0.5 + i/38);
+  tail.forEach((v, i) => { v.rotation.y = (0.03*amp*Math.sin(w - 0.2*i - 1.2) + (moving ? 0 : 0.012*idle))*(0.5 + i/38) - 0.012*bend;
     v.rotation.z = tailRest[i] + 0.006*amp*Math.sin(2*w - 0.15*i); });
   dors.forEach((v, i) => { v.rotation.y = -0.008*amp*Math.sin(w); v.rotation.z = dorsRest[i]; });
   cerv.forEach((v, i) => { v.rotation.z = cervRest[i] + 0.012*amp*Math.sin(2*w + 1 + (i > 4 ? Math.PI : 0)) + (moving ? 0 : 0.006*idle*(i < 5 ? 1 : -1));
-    v.rotation.y = 0.01*amp*Math.sin(w + 0.8); });
+    v.rotation.y = 0.01*amp*Math.sin(w + 0.8) + 0.035*bend; });
   skull.rotation.z = -0.3 - 0.02*amp*Math.sin(2*w + 1);
   jaw.rotation.z = -0.1 - 0.05*(0.5 + 0.5*Math.sin(tNow*0.9));
   const fw = 2*Math.PI*Math.min(stNow.flapHz || FLAP_HZ, 4)*tNow;   // drawn at 4 Hz at most so the stroke stays visible
@@ -1482,9 +1554,9 @@ function setLayers(){
   for (const o of boneLayer) o.visible = b; for (const o of muscleLayer) o.visible = m; for (const o of wingLayer) o.visible = wv;
 }
 for (const id of ['showBones', 'showMuscles', 'showWings']) $(id).addEventListener('input', setLayers);
-function view(pos, tgt){ camera.position.set(...pos); controls.target.set(...tgt); controls.update(); }
+function view(pos, tgt){ camera.position.set(pos[0] + D.x, pos[1], pos[2] + D.z); controls.target.set(tgt[0] + D.x, tgt[1], tgt[2] + D.z); controls.update(); }
 $('viewAll').onclick = () => { const v = ST[S.stage].membrane ? 2.6 : 1; view([3.2*K*v, 3.4*K*v + (v > 1 ? 1.2 : 0), 11.5*K*v], [-0.3*K, 2.1*K + (v > 1 ? 0.3 : 0), 0]); };
-$('viewArm').onclick = () => { arms[0].girdle.getWorldPosition(va); view([va.x + 2.2*K, va.y + 0.5*K, 3.6*K], [va.x, va.y - 0.3*K, 0]); };
+$('viewArm').onclick = () => { arms[0].girdle.getWorldPosition(va); view([va.x - D.x + 2.2*K, va.y + 0.5*K, 3.6*K], [va.x - D.x, va.y - 0.3*K, 0]); };
 $('viewLeg').onclick = () => view([1.5*K, 2.2*K, 7*K], [0, 1.7*K, 0]);
 $('pause').onclick = () => { S.playing = !S.playing; $('pause').textContent = S.playing ? 'Pause' : 'Play'; };
 $('pause').textContent = S.playing ? 'Pause' : 'Play';
@@ -1508,11 +1580,32 @@ function hover(){
 function resize(){ const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); }
 new ResizeObserver(resize).observe(stage); resize();
 pose(0); placeMuscles(true); setLayers();
-applyStage = () => { const st = ST[S.stage]; rex.scale.setScalar(K); skull.scale.set(1, st.skull, st.skull);
+applyStage = () => { const st = ST[S.stage]; D.x = D.z = D.px = D.pz = 0; rex.scale.setScalar(K); skull.scale.set(1, st.skull, st.skull);
   for (const A of arms){ A.sh.scale.setScalar(st.arm); A.f3.visible = st.fingers === 3; for (const g of A.mem) g.visible = !!st.membrane; }
   tail[0].scale.setScalar(st.tailScale || 1);
   person.position.set(1 + 1.4*K, 0.9, -(0.6 + 2.2*K)); $('viewAll').onclick(); };
 applyStage(); dimorph(); readControls();
+scene.add(sun.target);
+{ const da = $('driveAnimal'); da.innerHTML = $('growth').innerHTML; da.value = $('growth').value;
+  const setOn = on => { D.on = on; $('drive').checked = on; if (on && !S.playing) $('pause').onclick(); if (!on){ D.L = D.R = D.U = D.Dn = 0; $('viewAll').onclick(); } $('hint').textContent = on ? 'Arrow keys or W A S D to steer. Drag to orbit, scroll to zoom' : 'Drag to orbit, scroll to zoom, hover a part for its name'; };
+  $('drive').addEventListener('change', e => setOn(e.target.checked));
+  da.addEventListener('change', () => { da.blur(); $('growth').value = da.value; $('growth').dispatchEvent(new Event('input', { bubbles: true })); $('growth').dispatchEvent(new Event('change', { bubbles: true })); readControls(); });
+  $('growth').addEventListener('change', () => { da.value = $('growth').value; });
+  const hold = (id, k) => { const b = $(id), set = v => { if (v && !D.on) setOn(true); D[k] = v; b.classList.toggle('on', !!v); };
+    b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); set(1); });
+    for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, () => set(0));
+    b.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); set(1); } });
+    b.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') set(0); });
+    b.addEventListener('blur', () => set(0)); return set; };
+  const sets = { L: hold('dL', 'L'), R: hold('dR', 'R'), U: hold('dUp', 'U'), Dn: hold('dDn', 'Dn') };
+  $('dStop').onclick = () => { if (!D.on) setOn(true); $('speed').value = 0; readControls(); };
+  const keys = { ArrowLeft: 'L', a: 'L', A: 'L', ArrowRight: 'R', d: 'R', D: 'R', ArrowUp: 'U', w: 'U', W: 'U', ArrowDown: 'Dn', s: 'Dn', S: 'Dn' };
+  const typing = e => /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== 'checkbox';
+  addEventListener('keydown', e => { const k = keys[e.key]; if (!k || !D.on || typing(e) || e.metaKey || e.ctrlKey || e.altKey) return; e.preventDefault(); sets[k](1); });
+  addEventListener('keyup', e => { const k = keys[e.key]; if (k) sets[k](0); });
+  addEventListener('blur', () => { for (const k in sets) sets[k](0); });
+  drive(0, 0); for (const id of ['dSpeed', 'dHead', 'dRate', 'dCirc', 'dSide', 'dHalf']) $(id).textContent = 'off';
+}
 const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05);
