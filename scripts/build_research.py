@@ -12,8 +12,8 @@ Run it from the repository root after editing anything in research/_src/:
 It writes research/index.html (a naturalist's field notebook: every experiment
 drawn as a specimen and labelled, filterable by category) and
 research/<slug>/index.html, and replaces the /research/ entries in sitemap.xml.
-The drawings come from research_plates.py, which makes each one from the
-experiment's own category, status and readouts. The shell, Markdown and helpers come from build_writing.py, so
+The drawings come from research_plates.py: each experiment has its own, of the
+thing it is about, washed in colour if its status runs today. The shell, Markdown and helpers come from build_writing.py, so
 the pages match the rest of the site. Standard library only; the output is
 committed and Netlify runs no build.
 
@@ -115,12 +115,9 @@ def readouts(p):
 
 
 def plate(p, cls=''):
-    """The experiment drawn as a specimen: form from category, colour from status, parts from readouts."""
-    return plates.specimen(p['category'], len(p['readouts']) or 1, p['exp'], STATUS[p['status']][1], cls)
-
-
-def form(cat_key):
-    return plates.FORMS[cat_key][1]
+    """The experiment drawn as a specimen: its own subject, in colour if its status runs today."""
+    return plates.specimen(p['category'], len(p['readouts']) or 1, p['exp'], STATUS[p['status']][1], cls,
+                           slug=p['slug'])
 
 
 def shell(title, desc, path, body, script=''):
@@ -164,7 +161,7 @@ def exp_page(p, prev, nxt):
     body = f'''<section class="er-section er-section--tint er-section--first er-exp-head" id="top">
 <div class="er-wrap">
 <nav aria-label="Breadcrumb" class="er-lab-crumb"><a href="/research/">research</a> <span aria-hidden="true">/</span> <a href="/research/#{p['category']}">{esc(p['cat']['label'].lower())}</a></nav>
-<figure class="er-plate er-plate--head">{plate(p)}<figcaption>Plate {p['exp']:02d}. Drawn as {form(p['category'])}. <a href="/research/#key">How to read it</a></figcaption></figure>
+<figure class="er-plate er-plate--head">{plate(p)}<figcaption>Plate {p['exp']:02d}. {esc(plates.caption(p['slug'], p['category']))}. <a href="/research/#key">How to read it</a></figcaption></figure>
 <p class="er-exp-tag"><span>{code(p)}</span><span>{esc(p['cat']['label'].lower())}</span><span>{esc(p['year'])}</span>{status(p)}</p>
 <h1 class="er-h2">{esc(p['title'])}</h1>
 <p class="er-lede">{bw.inline(p['line'])}</p>
@@ -215,12 +212,18 @@ def index_page(cats, exps):
 {readouts(p).replace('<dl', '<span').replace('</dl>', '</span>').replace('<div>', '<span>').replace('</div>', '</span>').replace('<dt>', '<b>').replace('</dt>', '</b>').replace('<dd>', '<i>').replace('</dd>', '</i>')}
 {draft}
 </a>''')
-    # the key: one habitat, one form. The drawing here is the form alone, three parts, no colour.
+    # the key: the habitats, and what the colour means
+    def tally(c):
+        k = sum(1 for p in exps if p['category'] == c['key'])
+        return f'{k} experiment' + ('' if k == 1 else 's')
+
     key = ''.join(
-        f'<li id="{c["key"]}"><span class="er-plate er-plate--key">{plates.specimen(c["key"], 3, 40 + i, False)}</span>'
-        f'<b>{esc(c["label"])}</b> <span>{esc(c["line"])}</span> '
-        f'<span class="er-key-form">Drawn as {form(c["key"])}: one {plates.FORMS[c["key"]][2]} for each readout.</span></li>'
-        for i, c in enumerate(used))
+        f'<li id="{c["key"]}"><b>{esc(c["label"])}</b> <span>{esc(c["line"])}</span> '
+        f'<span class="er-key-form">{tally(c)}</span></li>' for c in used)
+    plain = [p for p in exps if not plates.has_subject(p['slug'])]
+    for p in plain:
+        print(f"  note: {p['slug']} has no drawing of its own in research_plates.py; it shows its habitat's form")
+    fallback = (' A plate without its own drawing yet shows the form of its habitat.' if plain else '')
     drafts = [p for p in exps if p.get('paper_url')]
     papers = ''
     if drafts:
@@ -254,10 +257,14 @@ def index_page(cats, exps):
 <div class="er-wrap">
 <p class="er-eyebrow">The key</p>
 <h2 class="er-h2">How to read a plate.</h2>
-<p class="er-lede">I drew every experiment as a specimen. Its form is the habitat it lives in. It carries one part for each readout on its label. Washed in colour, it runs today. In outline, it does not yet.</p>
+<p class="er-lede">I drew every experiment as a specimen: the thing it is about. Washed in colour, it runs today. In outline, it does not yet.</p>
+<div class="er-key-marks">
+<figure class="er-plate er-plate--mark">{plates.sample(True)}<figcaption>In colour: live today</figcaption></figure>
+<figure class="er-plate er-plate--mark">{plates.sample(False)}<figcaption>In outline: not running yet</figcaption></figure>
+</div>
+<p class="er-key-note">Nothing in a drawing is counted or measured. Only the colour is data.{fallback}</p>
+<p class="er-eyebrow er-key-habitats">The habitats</p>
 <ul class="er-key">{key}</ul>
-<p class="er-key-marks"><span><span class="er-key-dot er-key-dot--on"></span> in colour: live today</span><span><span class="er-key-dot"></span> in outline: not running yet</span></p>
-<p class="er-key-note">The tilt of a drawing, the curl of a tendril and the length of a wing stand for nothing.</p>
 </div>
 </section>
 <section class="er-section" id="bench">

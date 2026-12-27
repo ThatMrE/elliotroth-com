@@ -104,7 +104,15 @@
 <aside class="er-sub-card">
 <p class="er-label"><span>get the next one</span></p>
 <p>New pieces go up here first. The weekly letter goes out on Substack.</p>
-<p class="er-sub-links"><a href="https://elliotroth.substack.com" rel="noopener" target="_blank">subscribe on substack</a> <span aria-hidden="true">&middot;</span> <a href="/writing/feed.xml">rss</a> <span aria-hidden="true">&middot;</span> <a href="/writing/">every entry</a></p>
+<form action="https://elliotroth.substack.com/subscribe" class="er-letter" method="get" rel="noopener" target="_blank">
+<label for="er-letter-email">Your email</label>
+<div class="er-letter-row">
+<input autocomplete="email" id="er-letter-email" inputmode="email" name="email" placeholder="you@example.com" required type="email">
+<button class="er-btn" type="submit">Subscribe</button>
+</div>
+<p class="er-letter-note">This opens Substack with your address filled in. Press Subscribe there to finish.</p>
+</form>
+<p class="er-sub-links"><a href="/writing/feed.xml">rss</a> <span aria-hidden="true">&middot;</span> <a href="/writing/">every entry</a></p>
 </aside>
 </div>
 </section>
