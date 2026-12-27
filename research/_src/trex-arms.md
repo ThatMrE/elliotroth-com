@@ -7,7 +7,7 @@ year: 2026
 line: Were the tiny arms of T. rex small wings? I built the skeleton, gave the idea its best case and ran five tests. The answer is no, and the page says what would change it.
 readouts: share of weight the arms could lift = 0.07% | wing area needed = 1,300 m² | bird species compared = 140 | references read = 31 | open questions = 7 | feathers known from a T. rex arm = 0
 links: Open the model > /research/trex-arms/model/ | Read the preprint > /research/trex-arms/paper/
-paper_title: The forelimbs of Tyrannosaurus rex were not wings: a biomechanical and comparative test, with the questions that remain open
+paper_title: The arms of Tyrannosaurus rex were not wings
 paper_url: /research/trex-arms/paper/
 paper_kind: preprint in draft
 paper_note: Working draft with interactive figures. Not peer reviewed. Put together with AI help and not yet checked by a specialist. Every reference was compared with the claims made from it, and four could be read as abstracts only.

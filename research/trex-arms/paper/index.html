@@ -24,8 +24,8 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
-.page{max-width:860px;margin:0 auto;padding:36px 22px 80px}
-.col{max-width:700px;margin:0 auto}
+.page{max-width:940px;margin:0 auto;padding:36px 22px 80px}
+.col{max-width:660px;margin:0 auto}
 .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:0 0 14px;text-wrap:balance}
 h2{font-family:var(--display);font-weight:700;font-size:25px;line-height:1.15;margin:44px 0 10px;text-wrap:balance}
@@ -40,7 +40,8 @@ nav.toc{font-family:var(--ui);font-size:14px;display:flex;flex-wrap:wrap;gap:6px
 nav.toc a{text-decoration:none}
 /* Figures are print-style plates: white paper and fixed inks in both themes, so the palette reads the same on screen and in print. */
 figure{margin:26px 0;--paper:#ffffff;--ink:#191919;--muted:#5a5a5a;--line:#dcdad2;--grid:#9a9a9a;--s1:#041840;--s2:#993052;--s3:#BD820E;color-scheme:light;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px 16px 12px}
-figure h4{font-family:var(--ui);font-weight:600;font-size:15px;margin:0 0 2px}
+figure h4{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+.mh{font-family:var(--ui);font-weight:600;font-size:14.5px;margin:16px 0 2px}
 figure .sub{font-family:var(--ui);font-size:13px;color:var(--muted);margin:0 0 10px}
 figcaption{font-family:var(--ui);font-size:13px;color:var(--muted);margin-top:10px;line-height:1.5}
 figcaption b{color:var(--ink)}
@@ -84,165 +85,71 @@ i,em,cite,figcaption i{font-style:normal}
 <div class="tip" id="tip"></div>
 <div class="page">
 <div class="col">
-  <p class="kicker">Preprint, not peer reviewed. Version 1, December 2026</p>
-  <h1>The forelimbs of <i>Tyrannosaurus rex</i> were not wings: a biomechanical and comparative test, with the questions that remain open</h1>
-  <p class="meta">Author: Elliot Roth</p>
-  <p class="meta">Companion interactive model: <a href="/research/trex-arms/model/">T. rex arm wing test</a></p>
-  <p class="status">Read this as a working paper. The calculations are simple and deliberately generous to the wing idea. Several inputs are assumptions, and each is labelled. Literature was read partly as abstracts. The analysis and text were prepared with the help of an AI assistant (Claude) and have not been checked by a specialist.</p>
-
+  <p class="kicker">Preprint, not peer reviewed. Version 2, December 2026</p>
+  <h1>The arms of <i>Tyrannosaurus rex</i> were not wings</h1>
+  <p class="meta">Elliot Roth. Interactive model: <a href="/research/trex-arms/model/">T. rex arm wing test</a></p>
+  <p class="status">Working paper. Assumed inputs are marked. Made with AI help (Claude) and not yet checked by a specialist.</p>
   <div class="abstract">
     <h2>Abstract</h2>
-    <p>The arms of <i>Tyrannosaurus rex</i> are built from the same bones as a bird's wing, which invites the question of whether they were small wings. We split that question into five meanings and test each. (1) Flight or gliding: at a sprint, fully feathered arms would lift about 0.07% of body weight. About 1,300 m² of wing would be needed against roughly 1 m² available. Pushing every input in favour of wings at once reaches about 4%. The upper arm bone would be overloaded about 11 times, and flight feathers could not be made strong enough or fitted on the forearm. (2) Balance: the arms could tilt the body by about 0.006°. (3) A withered wing: tyrannosaur ancestors had long grasping arms, not wings. Three joined tyrannosaur arms are preserved with the elbow at 79° to 143°, above the 31° typical of fossil birds. One of the three falls where birds and reptiles overlap. (4) Display: the arms would cover 0.67% of body length squared, below an emu. They grow more slowly than the body, the opposite of most display structures. Bones cannot exclude display. (5) Shared ancestry with wings: true. We conclude the arms were not wings in any working sense. We list seven open questions, each with a fossil test that could change part of this conclusion. Preserved skin from the arm is the most important.</p>
+    <p>The arms of <i>T. rex</i> have the same bones as a bird's wing. Were they small wings? I tested four versions of the idea and gave the wing every advantage. <b>Flight:</b> fully feathered arms lift 0.07% of body weight at a sprint, and about 4% with every input pushed at once. <b>Balance:</b> they tilt the body 0.006°. <b>Withered wing:</b> the ancestors had long grasping arms, not wings. <b>Display:</b> the arms are smaller than an emu's wings and grow more slowly than the body, but bones cannot rule display out. The arms were not wings in any working sense. Skin from the arm is the fossil most likely to change that.</p>
   </div>
-
 </div>
 <figure id="fig0" class="viz">
   <h4>Graphical abstract</h4>
   <div class="plot" id="p0"></div>
-  <figcaption><b>a</b>, Side view of the model animal with the arm highlighted. The body outline is schematic. The arm is drawn to scale. <b>b</b>, Each symbol is one model animal (n = 14) at its top speed. Filled symbols use measured wing area and body mass. Open symbols use assumed values. The tyrannosaur values assume a full fan of arm feathers, which no fossil shows. <b>c</b>, The two squares share one scale. What the bones cannot settle is display, because no skin is known from the arm.</figcaption>
+  <figcaption><b>a</b>, The model animal with the arm highlighted. The body outline is schematic and the arm is to scale. <b>b</b>, One symbol per model animal (n = 14) at top speed. Filled: measured. Open: assumed. <b>c</b>, Both squares share one scale.</figcaption>
 </figure>
 <div class="col">
-  <nav class="toc"><a href="#intro">1 Introduction</a><a href="#methods">2 Methods</a><a href="#results">3 Results</a><a href="#discussion">4 Discussion</a><a href="#open">5 Open questions</a><a href="#limits">6 Limitations</a><a href="#refs">References</a></nav>
+  <nav class="toc"><a href="#answer">Answer</a><a href="#evidence">Evidence</a><a href="#open">Open questions</a><a href="#methods">Methods</a><a href="#limits">Limits</a><a href="#appendix">Appendix</a><a href="#refs">References</a></nav>
 
-  <h2 id="intro">1. Introduction</h2>
-  <p>Birds are living theropod dinosaurs, and tyrannosaurs are close relatives of the line that led to them. The upper arm bone, the two forearm bones and the fingers of <i>T. rex</i> match, bone for bone, the skeleton inside a bird's wing. Some relatives of <i>T. rex</i> carried simple feathers. It is therefore reasonable to ask whether the famously small arms were small wings.</p>
-  <p>The question hides five different claims, and they need different evidence:</p>
+  <h2 id="answer">The answer</h2>
   <div class="tablewrap"><table>
-    <thead><tr><th>Meaning</th><th>What it would require</th></tr></thead>
+    <thead><tr><th>"Wing" could mean</th><th>Verdict</th><th>Why</th><th>Figure</th></tr></thead>
     <tbody>
-      <tr><td>A. A limb that flies or glides</td><td>Enough lift, a bone and feathers that survive the load, a shoulder that can make the stroke</td></tr>
-      <tr><td>B. A limb that helps balance or turning</td><td>Enough force to change the body's motion</td></tr>
-      <tr><td>C. A withered wing</td><td>Ancestors that had working wings</td></tr>
-      <tr><td>D. A display structure</td><td>Visibility, and the growth pattern of a signal</td></tr>
-      <tr><td>E. The same limb as a wing by descent</td><td>Matching bones in related animals</td></tr>
+      <tr><td>It flies or glides</td><td><span class="pill no">Rejected</span></td><td>Lifts 0.07% of body weight. The bone would be overloaded 11 times</td><td>1, 2, 3</td></tr>
+      <tr><td>It helps balance or turning</td><td><span class="pill no">Rejected</span></td><td>Tilts the body 0.006° at a sprint</td><td>Model</td></tr>
+      <tr><td>It is a withered wing</td><td><span class="pill no">Rejected</span></td><td>No winged ancestor. The arm halved and kept a working hand</td><td>4, 5, 6</td></tr>
+      <tr><td>It is a display structure</td><td><span class="pill q">Unlikely, not excluded</span></td><td>Very small, and grows more slowly than the body. No skin is known from the arm</td><td>7</td></tr>
+      <tr><td>It is the same limb as a wing by descent</td><td><span class="pill yes">Accepted</span></td><td>The bones match a bird's wing one for one</td><td>6</td></tr>
     </tbody>
   </table></div>
-  <p>We test A to D and treat E as established. Throughout, the wing idea is given its best case. The arms are assumed to carry a full fan of feathers, although no feathers are known from any <i>T. rex</i> arm.</p>
+  <p>Every test assumes a full fan of arm feathers. No feathers are known from any <i>T. rex</i> arm.</p>
 
-  <h2 id="methods">2. Methods</h2>
-  <h3>2.1 Model animal</h3>
-  <p>The model is a rigged three-dimensional skeleton scaled to a 12 m adult of 8,400 kg. Arm reach is set from measured bones (upper arm 385 mm in the specimen FMNH PR 2081). Other tyrannosaurs, growth stages, early birds and living birds are produced by rescaling, with arm length taken from measured specimens where these exist. The model is available at the link above.</p>
-  <h3>2.2 Lift</h3>
-  <p>Lift = ½ × air density × speed² × lift coefficient × wing area. We use air density 1.225 kg/m³, a lift coefficient of 1.6 (high for a real wing). The adult has a sprint speed of 8 m/s. Wing area is the combined area of both feathered arms (0.97 m² for the adult). The result is given as a share of body weight.</p>
-  <h3>2.3 Bone and feather strength</h3>
-  <p>The upper arm bone is treated as a hollow round tube fixed at the shoulder, with body weight shared between the two hands. Bending stress is compared with a bone strength of 150 MPa and a safety factor of 2. Adult width is 52 mm, from an average measured circumference of 163 mm in seven specimens (Larson 2008, Table 8.5). For feathers, each arm is given 26 flight feathers in the pattern of <i>Archaeopteryx</i>. Each feather is a solid keratin rod (200 MPa), which is the strongest possible shaft.</p>
-  <h3>2.4 Elbow angle</h3>
-  <p>Flying birds have a fold of skin with a muscle and tendon along the front of the wing that stops the elbow from straightening fully. Fossil skeletons buried with joints still connected preserve this limit (Uno and Hirasawa 2023). That study measured 35 fossil skeletons of modern-type birds and 71 fossil reptiles outside the dinosaurs. We took their published values for two tyrannosaurs. We added one measurement of our own, from a public photograph of the <i>Nanotyrannus</i> skeleton NCSM 40000 (Zanno and Napoli 2025). The authors caution that one specimen records one posture, so their conclusions are drawn for groups, not single animals.</p>
-  <h3>2.5 Bone cross-sections</h3>
-  <p>For 140 living bird species we used CT measurements of the upper arm bone at mid-shaft (Alfieri et al. 2025, supplementary data). The measurements are bone length, total cross-section area, and the share of that area filled by bone. Width is expressed as the diameter of a circle of equal area. The <i>T. rex</i> point uses the measured width and a wall thickness estimate, so its bone fill (about 80%) is calculated, not scanned.</p>
-  <h3>2.6 Display</h3>
-  <p>Visibility is scored as wing or arm area divided by body length squared. Growth is taken from the trend of arm length against body size within tyrannosaur growth series.</p>
-
-  <h3>2.7 Family tree and rearranged arm</h3>
-  <p>The family tree uses the branching order of Brusatte and Carr (2016), with one skeleton per animal. That study left <i>Nanotyrannus</i> out as a juvenile <i>T. rex</i>. Its placement here, outside the family of large late tyrannosaurs, follows Zanno and Napoli (2025) and is disputed by other authors. Arm lengths, finger counts and preserved body covering are placed beside each name. For the rearranged arm, we used three lengths from a mounted skeleton based mainly on the specimen MOR 555 (Padian 2022): upper arm 37 cm, forearm 20 cm, second finger 25 cm. We laid them in a straight line and gave them a feather fan of the same form as in 2.1. Lift was recalculated from the new area with the equation in 2.2.</p>
-  <h3>2.8 Figures</h3>
-  <p>Figures follow the conventions of the Iris scientific visualization skills (Steenwyk, github.com/JLSteenwyk/iris). Each panel has one job. A drawing of what was measured sits beside the data where that helps. Every individual record is shown. Measured values (filled symbols) are kept apart from assumed or calculated ones (open symbols). The graphical abstract follows the Iris graphical-abstract guidance: one observation shown in context, on its true scale, with its main qualification. Groups keep one colour and one shape in every figure. They use the Iris <code>deep_three</code> palette (navy circle, rose diamond, gold square). No distinction rests on colour alone. That palette is an Iris design. Iris builds on the colour-blind-friendly palettes of ggpubfigs (Steenwyk and Rokas 2021), which are not used here. The figures are drawn in the browser as vector graphics from the values listed under each one. They were not rendered with the Iris Python or R templates, and no reader study was run.</p>
-
-  <h2 id="results">3. Results</h2>
-  <h3>3.1 The arms cannot produce useful lift</h3>
-  <p>An adult's feathered arms lift 0.074% of its weight at a full sprint. Supporting the body would need about 1,300 m² of wing, more than a thousand times what is there. Animals that do fly or glide sit at or above 100% on the same calculation (Figure 1). The hatchling, the most favourable growth stage, reaches 0.8%.</p>
+  <h2 id="evidence">Evidence</h2>
+  <h3>1. The arms cannot lift the animal</h3>
+  <p>Carrying the body needs about 1,300 m² of wing. The arms offer about 1 m². The hatchling, the best case, reaches 0.8%.</p>
 </div>
-
 <figure id="fig1" class="viz">
-  <h4>Figure 1. Share of body weight the wings or arms can lift</h4>
+  <h4>Figure 1. The arms lift 0.07% of body weight. Animals that fly reach 100%</h4>
   <p class="sub">At each animal's top running, gliding or swimming speed. Logarithmic scale: each step is ten times the last.</p>
   <div class="plot" id="p1"></div>
   <details class="tv"><summary>Show as table</summary><div id="t1"></div></details>
-  <figcaption>Each symbol is one model animal (n = 14), placed at its top running, gliding or swimming speed. Colour and shape give the group. Filled symbols use a measured wing area and body mass. Open symbols use an assumed wing area or body size. The dashed line marks full support of body weight. All tyrannosaur values assume a full fan of arm feathers, which no fossil shows. The penguin value is for air. In water its flippers produce a force near body weight.</figcaption>
+  <figcaption>One symbol per model animal (n = 14) at its top speed. Filled: measured wing area and body mass. Open: assumed. Dashed line: full support of body weight. Tyrannosaur values assume a full fan of arm feathers, which no fossil shows. The penguin value is for air.</figcaption>
 </figure>
-
-<div class="col">
-  <p>The result does not depend on fine choices. Figure 2 lets every input be changed. Doubling speed, tripling arm area, halving body mass, and raising both air density and the lift coefficient by half, all together, gives about 4%.</p>
-</div>
-
 <figure id="fig2" class="viz">
-  <h4>Figure 2. Try to make the arms fly</h4>
-  <p class="sub">Move any input. The starting values are those used in this paper.</p>
+  <h4>Figure 2. No input makes the arms fly</h4>
+  <p class="sub">Move any input. The starting values are the ones used in this paper.</p>
   <div class="calc" id="calc"></div>
   <div class="hero" id="heroV">0.074%</div>
   <p class="herosub" id="heroS">of body weight lifted. Wing area needed for full support: 1,314 m².</p>
   <div class="plot" id="p2"></div>
   <button class="reset" id="reset">Reset to paper values</button>
-  <figcaption>The diamond shows the lifted share on a log axis from 0.01% to 100%. Starting values are those used in this paper. No combination within published ranges for mass and speed comes near the right-hand end.</figcaption>
-</figure>
-
-<div class="col">
-  <h3>3.2 The bone and the feathers would fail</h3>
-  <p>If the arms did carry the body, the upper arm bone would be loaded to about 11 times its safe limit. Its safe load at the hand is about 1.3% of body weight (roughly 110 kg). Each of the 26 flight feathers would have to carry about the weight of two adult people on a shaft several centimetres thick. The 14 forearm shafts laid side by side would need more than twice the length of the forearm. For comparison, the same calculation gives <i>Archaeopteryx</i> a shaft under a millimetre thick, close to its fossils.</p>
-  <h3>3.3 The joints are not wing joints</h3>
-  <p>The shoulder socket faces down and back, so the arm cannot be raised above the back for a flight stroke. The elbow gives a further test (Figure 3). Fossil skeletons of modern-type birds are preserved with the elbow at a middle value of 31° (n = 35). Fossil reptiles without the wing fold lie at 138° (n = 71). Maniraptoran dinosaurs, the group that includes birds, stay under 110° (Uno and Hirasawa 2023). Three tyrannosaur arms preserved with joints connected lie at 79°, 111° and about 143°. All three are above the bird value. The evidence is suggestive, not decisive. The bird and reptile samples overlap between about 32° and 92°, so 79° could belong to either. The 111° value sits at the study's cut-off for the absence of a wing fold. Only the third value, measured here from a photograph, lies clearly in the reptile range.</p>
-</div>
-
-<figure id="fig3" class="viz">
-  <h4>Figure 3. Elbow angle preserved in fossil arms with joints connected</h4>
-  <p class="sub">A small angle means a folded, wing-like arm. A large angle means a nearly straight arm.</p>
-  <div class="plot" id="p3"></div>
-  <details class="tv"><summary>Show as table</summary><div id="t3"></div></details>
-  <figcaption><b>a</b>, Arms drawn with the elbow at the stated angle. Bone lengths are schematic. <b>b</b>, Reference groups show the middle value, with a line to the quartile nearest the other group (Uno and Hirasawa 2023). Both reference groups are fossil skeletons, not living animals. Each tyrannosaur symbol is one specimen (n = 3). The <i>Nanotyrannus</i> value was measured for this paper from one slanted photograph with the forearm partly buried. Its line is a likely range, not a statistical interval.</figcaption>
-</figure>
-
-<div class="col">
-  <h3>3.4 The ancestors had grasping arms, and the arm shrank from there</h3>
-  <p>A withered wing needs winged ancestors. The earliest well-known tyrannosaur relatives, <i>Guanlong</i> and <i>Dilong</i>, had long arms with three clawed, grasping fingers. <i>Dilong</i> preserves simple hair-like filaments, not vaned feathers (Bell et al. 2017). No body covering is preserved in <i>Guanlong</i>. The upper arm then shortened against the thigh through the family (Figure 4). One published rule calls a structure vestigial on two conditions (Senter 2010). It is reduced to a third or less against neighbouring bones, when compared with three successive related groups. It has also lost its form at the far end. The arm as a whole does not qualify: it roughly halved, and it kept two working clawed fingers. Only the third finger, reduced to a splint, meets the rule. Not all authors agree: one study of claw mechanics refers to the <i>T. rex</i> arm as a functional vestigial structure (Qin et al. 2023).</p>
-</div>
-
-<figure id="fig4" class="viz">
-  <h4>Figure 4. Upper arm length as a share of thigh length</h4>
-  <p class="sub">Early relatives at the top, <i>T. rex</i> at the bottom. One skeleton per animal.</p>
-  <div class="plot" id="p4"></div>
-  <details class="tv"><summary>Show as table</summary><div id="t4"></div></details>
-  <figcaption>Each row is one skeleton, early relatives at the top. The grey bar is the thigh bone, set to 100%. The coloured bar is the upper arm bone of the same skeleton on the same scale. The arm shortened by about half relative to the leg, starting from a grasping arm. Open bar: <i>Nanotyrannus</i> lengths are approximate.</figcaption>
-</figure>
-
-<div class="col">
-  <h3>3.5 Bone build: dense like a hard-working limb, with a correction</h3>
-  <p>We expected withered wings to have slender, hollow bones. The data do not support that (Figure 5). Measured against bone length, the emu sits in the middle of the flying birds and the kiwi near their dense, slender edge. The source study does find both unusually slender once body size is taken into account (Alfieri et al. 2025). What stands out instead is a small group with very dense bone: a penguin, a shearwater, a diving petrel and a murre. All four drive their wings through water. The <i>T. rex</i> upper arm, at about 80% bone (a calculated value), lies with that group. Only the Humboldt penguin (84%) and a shearwater (81%) are denser. The emu, kiwi and flightless cormorant are far lower (50% to 61%).</p>
-  <p>This supports a limb that carried high forces. It does not by itself separate "wing" from "arm", and thick-walled limb bones may simply be normal for a large land dinosaur. Other evidence points the same way: healed injuries in the shoulder girdle and strong muscle scars. Variation between individuals in upper arm girth (about 8%, n = 7) is similar to that of the thigh bone (about 8%, n = 17). Both values are calculated from Larson 2008, Table 8.5. The source study reads the dense bone of the diving birds mainly as ballast against buoyancy.</p>
-</div>
-
-<figure id="fig5" class="viz">
-  <h4>Figure 5. Upper arm bone build in 140 living birds and <i>T. rex</i></h4>
-  <p class="sub">Across: how stout the bone is (width as a share of length). Up: how much of the cross-section is bone.</p>
-  <div class="plot" id="p5"></div>
-  <details class="tv"><summary>Show labelled points as table</summary><div id="t5"></div></details>
-  <figcaption><b>a</b>, Cross-sections drawn so that the dark ring covers the stated share of the section. <b>b</b>, Each symbol is one scanned specimen of one species (n = 140 birds, Alfieri et al. 2025). Dashed lines mark the middle values for all 140 birds. Emu and the flightless cormorant sit among flying birds, and the kiwi at their dense edge. The stout birds at far right are hummingbirds and a swift. For <i>T. rex</i> the width is the mean of seven specimens, each measured as girth against its own length (Larson 2008). The bone fill is calculated from an estimated wall, so its symbol is open. Hover any point for the species.</figcaption>
-</figure>
-
-<div class="col">
-  <h3>3.6 Display: small, and growing the wrong way</h3>
-  <p>Birds that display with their wings present large surfaces (Figure 6). A feathered <i>T. rex</i> arm would cover 0.67% of body length squared, below the emu. Display structures usually grow faster than the body and appear at maturity. Tyrannosaur arms grow more slowly than the body (a trend of −0.126 across growth series), so juveniles have the relatively longest arms. There is no known change in arm form at maturity, and no reliable difference between the sexes.</p>
-  <p>One caution runs the other way. In the club-winged manakin, males have a solid forearm bone more than three times the usual volume (Bostwick et al. 2012, two males scanned). The authors attribute it to mate choice for wing-made sound. A heavy arm bone is therefore not proof of grasping. In that bird, though, the heavy bone sits in a wing still used for normal flight, with enlarged feathers attached to it.</p>
-</div>
-
-<figure id="fig6" class="viz">
-  <h4>Figure 6. How visible the wings or arms are</h4>
-  <p class="sub">Wing or arm area as a share of body length squared. Logarithmic scale.</p>
-  <div class="plot" id="p6"></div>
-  <details class="tv"><summary>Show as table</summary><div id="t6"></div></details>
-  <figcaption>Each symbol is one model animal (n = 13). Filled symbols use a measured wing area. Open symbols use an assumed area. Display wings lie between about 20% and 80%. The peacock value counts wings only. Its fanned train adds two to three times its body length squared. The <i>T. rex</i> value assumes a full fan of arm feathers.</figcaption>
-</figure>
-
-<div class="col">
-  <h3>3.7 The arm on the family tree</h3>
-  <p>Placing the arm on the family tree shows the order of events (Figure 7). Wings, meaning arms with vaned feathers, appear on the bird line, which split from the tyrannosaur line before either had them. On the tyrannosaur line the arm starts at more than half the length of the thigh with three working fingers. It then shortens and loses the third finger. At no point on that line does a fossil show a wing.</p>
-</div>
-<figure id="fig7" class="viz">
-  <h4>Figure 7. Arm change on the tyrannosaur family tree</h4>
-  <div class="plot" id="p7"></div>
-  <figcaption>Each row is one animal, represented by one skeleton (n = 7). The branching order of the tyrannosaurs other than <i>Nanotyrannus</i> follows Brusatte and Carr (2016). The dashed <i>Nanotyrannus</i> branch follows Zanno and Napoli (2025), whose placement is disputed. Branch lengths carry no meaning, and ages are approximate. Solid bars on branches are inferred changes, not observations. Filled symbols are measured lengths. Open symbols are approximate. Finger marks show working fingers in black and a splint in grey. "Covering found" lists what fossils of that animal preserve anywhere on the body. No large late tyrannosaur preserves skin from the arm (Bell et al. 2017).</figcaption>
-  <details class="tv"><summary>Show as table</summary><div id="t7"></div></details>
+  <figcaption>The diamond is the lifted share on a log axis from 0.01% to 100%.</figcaption>
 </figure>
 <div class="col">
-  <h3>3.8 Rearranging the arm bones as a wing</h3>
-  <p>Restorations of this arm have been wrong before. An early museum mount gave <i>T. rex</i> three fingers by analogy with <i>Allosaurus</i>. A <i>Gorgosaurus</i> described in 1914 and later a complete <i>T. rex</i> arm then showed two (American Museum of Natural History, Smithsonian Magazine). So it is fair to ask whether a different arrangement of the same bones would make a wing. The order of the bones cannot change, because arms are known with the joints still connected. The pose can. Figure 8 lays the three segments of one arm out straight and spreads a feather fan behind them.</p>
+  <p>Doubling speed, tripling arm area, halving body mass, and raising air density and the lift coefficient by half, all together, gives about 4%.</p>
+  <h3>2. The bone and the feathers would break</h3>
+  <p>Carrying the body would load the upper arm bone to about 11 times its safe limit. The hand can safely take about 110 kg, or 1.3% of body weight. That holds for any wall thickness (80 to 117 kg, Figure A2). Each flight feather would need a shaft several centimetres thick. The 14 forearm shafts, side by side, need more than twice the length of the forearm.</p>
+  <h3>3. A different pose does not help</h3>
+  <p>The order of the bones is fixed, because arms are known with the joints still connected. The pose is not. Lift depends on wing area, and bone length caps the area. To carry the body, each arm bone would need to be about 37 times longer.</p>
 </div>
 <figure id="fig8" class="viz">
-  <h4>Figure 8. The arm bones as mounted and rearranged as a wing</h4>
+  <h4>Figure 3. Straightened into a wing, the arm still lifts 0.1% to 0.2%</h4>
   <div class="plot" id="p8"></div>
-  <figcaption><b>a</b>, Upper arm, forearm and second finger of a mounted skeleton based mainly on the specimen MOR 555. They are drawn to one scale with the elbow bent as in a mounted skeleton. Lengths are approximate values from a mounted skeleton (Padian 2022). <b>b</b>, The same three segments in a straight line. The shaded fan is the feather area assumed throughout this paper. The larger dashed outline assumes feathers as long as the whole arm. Bone shapes are schematic. No feathers are known from any <i>T. rex</i> arm.</figcaption>
+  <figcaption><b>a</b>, Upper arm, forearm and second finger, to one scale, bent as in a mounted skeleton based mainly on MOR 555 (lengths approximate, Padian 2022). <b>b</b>, The same bones in a straight line. Shaded fan: the feather area assumed in this paper. Dashed outline: feathers as long as the whole arm. Bone shapes are schematic.</figcaption>
 </figure>
 <div class="col">
-  <div class="tablewrap"><table>
+<div class="tablewrap"><table>
     <thead><tr><th>Arrangement</th><th class="num">Wing area, both sides</th><th class="num">Share of body weight lifted at a sprint</th></tr></thead>
     <tbody>
       <tr><td>Feather fan assumed in this paper</td><td class="num">0.97 m²</td><td class="num">0.074%</td></tr>
@@ -252,9 +159,128 @@ i,em,cite,figcaption i{font-style:normal}
       <tr><td>Needed to carry the body</td><td class="num">1,314 m²</td><td class="num">100%</td></tr>
     </tbody>
   </table></div>
-  <p>Pose barely matters. Lift depends on wing area, and area is capped by bone length. The best arrangement of the real arm bones lifts about a fifth of one percent of body weight. Even the longest bones in the skeleton would lift about 1.5%. To carry the body, each arm bone would need to be about 37 times longer. The proportions are also unlike a wing. The upper arm is the longest segment (45% of the total). A wing carries its flight feathers on the forearm and hand.</p>
-  <h3>3.9 Does the rearranged arm help any other idea?</h3>
-  <p>The same rearrangement was checked against the other proposed uses. The values in the third column are scaled from the model results by wing area and were not rerun.</p>
+  <h3>4. The joints are not wing joints</h3>
+  <p>The shoulder socket faces down and back, so the arm cannot rise above the back for a flight stroke. Three tyrannosaur elbows are preserved at 79°, 111° and about 143°. Fossil birds sit near 31° (Uno and Hirasawa 2023). This is the weakest test here. Birds and reptiles overlap between 32° and 92°, and 111° is the study's cut-off. Only the 143° value is clearly outside the bird range, and I measured it from one photograph.</p>
+</div>
+<figure id="fig3" class="viz">
+  <h4>Figure 4. Three tyrannosaur elbows are straighter than a bird's</h4>
+  <p class="sub">A small angle means a folded, wing-like arm. A large angle means a nearly straight arm.</p>
+  <div class="plot" id="p3"></div>
+  <details class="tv"><summary>Show as table</summary><div id="t3"></div></details>
+  <figcaption><b>a</b>, Arms drawn at the stated angle. Bone lengths are schematic. <b>b</b>, Reference groups are fossil skeletons: middle value, with a line to the quartile nearest the other group (Uno and Hirasawa 2023). Each tyrannosaur symbol is one specimen (n = 3). The <i>Nanotyrannus</i> value was measured for this paper from one slanted photograph. Its line is a likely range, not a statistical interval.</figcaption>
+</figure>
+<div class="col">
+  <h3>5. The ancestors had grasping arms, not wings</h3>
+  <p>A withered wing needs winged ancestors. <i>Guanlong</i> and <i>Dilong</i>, the earliest well-known relatives, had long arms with three clawed fingers. <i>Dilong</i> preserves hair-like filaments, not vaned feathers (Bell et al. 2017). The arm then roughly halved against the thigh and kept two working fingers. By one published rule (Senter 2010) only the third finger, now a splint, counts as vestigial. Not all authors agree: one study calls the <i>T. rex</i> arm a functional vestigial structure (Qin et al. 2023).</p>
+</div>
+<figure id="fig4" class="viz">
+  <h4>Figure 5. The arm halved against the thigh, starting from a grasping arm</h4>
+  <p class="sub">Upper arm length as a share of thigh length. Early relatives at the top. One skeleton per animal.</p>
+  <div class="plot" id="p4"></div>
+  <details class="tv"><summary>Show as table</summary><div id="t4"></div></details>
+  <figcaption>Grey bar: thigh bone, set to 100%. Coloured bar: upper arm bone of the same skeleton. Open bar: <i>Nanotyrannus</i> lengths are approximate.</figcaption>
+</figure>
+<figure id="fig7" class="viz">
+  <h4>Figure 6. Wings appear on the bird line, after it split from the tyrannosaurs</h4>
+  <div class="plot" id="p7"></div>
+  <figcaption>Each row is one animal, represented by one skeleton (n = 7). The branching order of the tyrannosaurs other than <i>Nanotyrannus</i> follows Brusatte and Carr (2016). The dashed <i>Nanotyrannus</i> branch follows Zanno and Napoli (2025), whose placement is disputed. Branch lengths carry no meaning, and ages are approximate. Solid bars on branches are inferred changes, not observations. Filled symbols are measured lengths. Open symbols are approximate. Finger marks show working fingers in black and a splint in grey. "Covering found" lists what fossils of that animal preserve anywhere on the body. No large late tyrannosaur preserves skin from the arm (Bell et al. 2017).</figcaption>
+  <details class="tv"><summary>Show as table</summary><div id="t7"></div></details>
+</figure>
+<div class="col">
+  <h3>6. Too small for display, and growing the wrong way</h3>
+  <p>A feathered <i>T. rex</i> arm covers 0.67% of body length squared. Wings used for display cover 20% to 80%. Display structures usually grow faster than the body. Tyrannosaur arms grow more slowly (a trend of −0.126 across growth series), so juveniles have the relatively longest arms. No reliable difference between the sexes is known. Bones cannot settle this one. Skin could.</p>
+</div>
+<figure id="fig6" class="viz">
+  <h4>Figure 7. As a display surface, the arm is smaller than an emu's wing</h4>
+  <p class="sub">Wing or arm area as a share of body length squared. Logarithmic scale.</p>
+  <div class="plot" id="p6"></div>
+  <details class="tv"><summary>Show as table</summary><div id="t6"></div></details>
+  <figcaption>One symbol per model animal (n = 13). Filled: measured wing area. Open: assumed. Display wings lie between about 20% and 80%. The peacock value counts wings only. The <i>T. rex</i> value assumes a full fan of arm feathers.</figcaption>
+</figure>
+<div class="col">
+  <h2 id="open">Open questions</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Question</th><th>Test</th><th>What would change the answer</th></tr></thead>
+    <tbody>
+      <tr><td>1. Was the arm feathered?</td><td>Search arm blocks for skin, including the <i>Nanotyrannus</i> specimen still partly in rock</td><td>Vaned feathers would reopen display. Scales would close it</td></tr>
+      <tr><td>2. What did a hatchling's arm look like?</td><td>New embryo or hatchling finds</td><td>Much larger, feathered arms would reopen balance in juveniles</td></tr>
+      <tr><td>3. Is the straight elbow general?</td><td>Measure every joined tyrannosaur arm from the fossil</td><td>A tightly folded elbow would point to a wing-type skin fold</td></tr>
+      <tr><td>4. How dense is the arm bone?</td><td>CT scan or thin section of a <i>T. rex</i> upper arm bone</td><td>A thin wall would weaken the hard-working-limb reading (Appendix A)</td></tr>
+      <tr><td>5. Did the arm stop growing early?</td><td>Compare yearly growth rings in an arm bone and a leg bone of one animal</td><td>Arm rings that stop first: the arm stopped early. Rings that stop together: the body outgrew it (Appendix E)</td></tr>
+      <tr><td>6. Are there display marks on the forearm?</td><td>Look for ridges or feather anchor bumps on forearm bones</td><td>Anchor structures would support display</td></tr>
+      <tr><td>7. Did any early tyrannosaur have wing feathers?</td><td>New feathered fossils from the Jurassic and Early Cretaceous</td><td>Vaned arm feathers in an early relative would reopen the withered wing</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="methods">Methods in brief</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Test</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>Model animal</td><td>A rigged 3D skeleton, 12 m and 8,400 kg. Arm reach from measured bones. Other animals by rescaling</td></tr>
+      <tr><td>Lift</td><td>½ × air density × speed² × lift coefficient × wing area. Sprint 8 m/s, lift coefficient 1.6, both arms 0.97 m²</td></tr>
+      <tr><td>Bone and feathers</td><td>Upper arm bone as a round tube 52 mm wide, strength 150 MPa, safety factor 2. Feathers as solid keratin rods</td></tr>
+      <tr><td>Elbow</td><td>Published angles for fossils with joints connected (Uno and Hirasawa 2023), plus one photograph measured here</td></tr>
+      <tr><td>Display</td><td>Wing or arm area divided by body length squared. Growth trend from tyrannosaur growth series</td></tr>
+      <tr><td>Family tree</td><td>Branching order of Brusatte and Carr (2016). <i>Nanotyrannus</i> placed after Zanno and Napoli (2025), which is disputed</td></tr>
+    </tbody>
+  </table></div>
+  <p>Full methods are in Appendix G. All calculations run in the <a href="/research/trex-arms/model/">interactive model</a>, and the plotted values are listed under each figure.</p>
+
+  <h2 id="limits">Limits</h2>
+  <ul>
+    <li>The calculations are first-order estimates, not flow or finite-element simulations.</li>
+    <li>The feathered arm area is assumed.</li>
+    <li>The elbow test has three specimens, and only one is clearly outside the bird range.</li>
+    <li>The <i>Nanotyrannus</i> bone lengths, finger count and placement were not checked against the full paper.</li>
+    <li>Four references were read as abstracts only. The full list is in Appendix H.</li>
+  </ul>
+
+  <h2 id="appendix">Appendix</h2>
+  <p>This material does not bear directly on whether the arms were wings. It covers what the arms may have been for, how dense the bone was, and how other animals reuse reduced limbs.</p>
+
+  <h3 id="appA">A. What the arm bone says about use</h3>
+  <p>What the arms were for is a separate question, and this paper does not settle it. The dense bone, muscle scars and healed injuries point to a limb that worked hard over a short reach. In the model the adult hand reaches 42% of the way to the snout tip, which limits any role in feeding.</p>
+  <p>I expected withered wings to have slender, hollow bones. The data do not show that (Figure A1). Measured against bone length, the emu sits in the middle of the flying birds and the kiwi near their dense, slender edge. The source study does find both unusually slender once body size is taken into account (Alfieri et al. 2025). What stands out instead is a small group with very dense bone: a penguin, a shearwater, a diving petrel and a murre. All four drive their wings through water. The <i>T. rex</i> upper arm, at about 80% bone (a calculated value), lies with that group. Only the Humboldt penguin (84%) and a shearwater (81%) are denser. The emu, kiwi and flightless cormorant are far lower (50% to 61%).</p>
+  <p>This supports a limb that carried high forces. It does not by itself separate "wing" from "arm", and thick-walled limb bones may simply be normal for a large land dinosaur. Other evidence points the same way: healed injuries in the shoulder girdle and strong muscle scars. Variation between individuals in upper arm girth (about 8%, n = 7) is similar to that of the thigh bone (about 8%, n = 17). Both values are calculated from Larson 2008, Table 8.5. The source study reads the dense bone of the diving birds mainly as ballast against buoyancy.</p>
+</div>
+<figure id="fig5" class="viz">
+  <h4>Figure A1. Upper arm bone build in 140 living birds and <i>T. rex</i></h4>
+  <p class="sub">Across: how stout the bone is (width as a share of length). Up: how much of the cross-section is bone.</p>
+  <div class="plot" id="p5"></div>
+  <details class="tv"><summary>Show labelled points as table</summary><div id="t5"></div></details>
+  <figcaption><b>a</b>, Cross-sections drawn so that the dark ring covers the stated share of the section. <b>b</b>, Each symbol is one scanned specimen of one species (n = 140 birds, Alfieri et al. 2025). Dashed lines mark the middle values for all 140 birds. Emu and the flightless cormorant sit among flying birds, and the kiwi at their dense edge. The stout birds at far right are hummingbirds and a swift. For <i>T. rex</i> the width is the mean of seven specimens, each measured as girth against its own length (Larson 2008). The bone fill is calculated from an estimated wall, so its symbol is open. Hover any point for the species.</figcaption>
+</figure>
+<div class="col">
+  <p>A heavy arm bone is not proof of grasping. In the club-winged manakin, males have a solid forearm bone more than three times the usual volume (Bostwick et al. 2012, two males scanned). The authors attribute it to mate choice for wing-made sound. In that bird, though, the heavy bone sits in a wing still used for normal flight, with enlarged feathers attached to it.</p>
+
+  <h3 id="appB">B. Bone density: measured values, projections and other dinosaurs</h3>
+  <p>The bird scans can be sorted by how each species uses its wings (Figure A2a). Birds that swim with their wings have denser wing bones than all other birds (middle value 58.5% against 42.2%, one-sided Mann-Whitney test, p = 0.00002, n = 9 and 131). Birds that swim with their feet do not differ from ordinary fliers (47.2% against 41.8%, p = 0.22). Dense bone therefore goes with using the wing in water, not with living on water. Only two species reach 80%: a shearwater and a penguin.</p>
+  <p>For <i>T. rex</i> only the outside of the upper arm bone is measured (52 mm across, 385 mm long). This makes it stouter than 97% of the bird bones. Its wall thickness is unknown. Figure A2b therefore projects the bending strength of the bone across every possible bone fill.</p>
+</div>
+<figure id="fig9" class="viz">
+  <h4>Figure A2. Bone fill by wing use, and what bone fill would mean for the <i>T. rex</i> arm</h4>
+  <div class="plot" id="p9"></div>
+  <figcaption><b>a</b>, Each symbol is one scanned species (n = 140), grouped by the wing use recorded in the source study. Vertical bars mark the middle value of each row. Points are spread vertically only to separate them. The bottom row is not a measurement. The dashed line spans the possible range for <i>T. rex</i> and the open symbol is the value assumed in the model. <b>b</b>, Projected safe load at the hand for a tube 52 mm across, for any bone fill. All points are calculations, so all are open. Assumed: bone strength 150 MPa, safety factor 2, arm length 0.9 m.</figcaption>
+  <details class="tv"><summary>Show as table</summary><div id="t9"></div></details>
+</figure>
+<div class="col">
+  <p>Filling the bone barely helps. Going from the typical bird value (43%) to the model value (80%) uses 85% more bone and adds 41% to the safe load. Most bending strength comes from the outer wall. Hollowing the bone would also barely save weight: about 0.6 kg per arm on an animal of 8,400 kg. This assumes a bone density of 1,900 kg per cubic metre. A flying bird gains from a light wing bone. <i>T. rex</i> would gain nothing measurable. A thick-walled arm bone is therefore best read as the absence of pressure to be light, not as an adaptation for diving or flight.</p>
+  <p>The wing verdict does not depend on the unknown wall. Across the whole range the hand could safely carry 80 to 117 kg, between 1.0% and 1.4% of body weight.</p>
+  <p>The densest wing bones in Figure A1 belong to birds that swim with their wings. That raises the question of whether dense bone marks a diver among dinosaurs too. One study compared thigh and rib bone density across living and extinct animals and found dense bone in two fish-eating dinosaurs (Fabbri et al. 2022).</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Dinosaur</th><th>Bone density reported</th><th>Reading</th></tr></thead>
+    <tbody>
+      <tr><td><i>Spinosaurus</i></td><td>Dense</td><td>Foraged underwater (Fabbri et al. 2022)</td></tr>
+      <tr><td><i>Baryonyx</i></td><td>Dense</td><td>Foraged underwater (Fabbri et al. 2022)</td></tr>
+      <tr><td><i>Suchomimus</i>, a close relative of both</td><td>Not dense</td><td>Did not dive (Fabbri et al. 2022)</td></tr>
+      <tr><td><i>T. rex</i> and other land predators</td><td>Not dense: open marrow cavity in the thigh bone (Fabbri et al. 2022)</td><td>Land animal</td></tr>
+      <tr><td>Sauropods</td><td>Dense thigh bones, with spongy bone filling the marrow cavity; ribs not affected (Fabbri et al. 2022)</td><td>Weight-bearing, not diving</td></tr>
+    </tbody>
+  </table></div>
+  <p>A reanalysis found problems with the data, the lifestyle categories and the statistical method. It concluded that the diving result does not hold (Myhrvold et al. 2024). Dense bone also has two causes: ballast for diving and support for great weight (Fabbri et al. 2022, Myhrvold et al. 2024). The second is the better fit for <i>T. rex</i>. Nothing in its skeleton or diet suggests an aquatic life, and the arm would be as useless a paddle as it is a wing. The arm's 80% bone fill is also a calculated value, not a measurement. A scan of a tyrannosaur arm bone would show which kind of dense bone it is.</p>
+
+  <h3 id="appC">C. Does the straightened arm help any other idea?</h3>
+  <p>The straightened arm of Figure 3 was checked against the other proposed uses. The values in the third column are scaled from the model results by wing area and were not rerun.</p>
   <div class="tablewrap"><table>
     <thead><tr><th>Proposed use</th><th>Arm as mounted</th><th>Spread as a wing</th><th>Effect</th></tr></thead>
     <tbody>
@@ -266,22 +292,9 @@ i,em,cite,figcaption i{font-style:normal}
       <tr><td>Striking or slashing</td><td>Short swing close to the body</td><td>Longest reach, 0.82 m</td><td><span class="pill q">Longer reach, weakest bone position</span></td></tr>
     </tbody>
   </table></div>
-  <p>Display gains the most and still falls short. The spread arm moves from below an emu (1.0%) to about a dodo (2.0%). Birds that display with their wings sit between about 20% and 80% (Figure 6). Grasping gets worse for two reasons: the hand points away from a partner or the mouth. A straight arm is also the weakest position for the bone, because a load at the hand bends the upper arm most. Whether the animal could hold this pose at all is doubtful and was not tested here.</p>
+  <p>Display gains the most and still falls short. The spread arm moves from below an emu (1.0%) to about a dodo (2.0%). Birds that display with their wings sit between about 20% and 80% (Figure 7). Grasping gets worse for two reasons: the hand points away from a partner or the mouth. A straight arm is also the weakest position for the bone, because a load at the hand bends the upper arm most. Whether the animal could hold this pose at all is doubtful and was not tested here.</p>
 
-  <h3>3.10 Dense bone in other dinosaurs: diving or carrying weight</h3>
-  <p>The densest wing bones in Figure 5 belong to birds that swim with their wings. That raises the question of whether dense bone marks a diver among dinosaurs too. One study compared thigh and rib bone density across living and extinct animals and found dense bone in two fish-eating dinosaurs (Fabbri et al. 2022).</p>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Dinosaur</th><th>Bone density reported</th><th>Reading</th></tr></thead>
-    <tbody>
-      <tr><td><i>Spinosaurus</i></td><td>Dense</td><td>Foraged underwater (Fabbri et al. 2022)</td></tr>
-      <tr><td><i>Baryonyx</i></td><td>Dense</td><td>Foraged underwater (Fabbri et al. 2022)</td></tr>
-      <tr><td><i>Suchomimus</i>, a close relative of both</td><td>Not dense</td><td>Did not dive (Fabbri et al. 2022)</td></tr>
-      <tr><td><i>T. rex</i> and other land predators</td><td>Not dense: open marrow cavity in the thigh bone (Fabbri et al. 2022)</td><td>Land animal</td></tr>
-      <tr><td>Sauropods</td><td>Dense thigh bones, with spongy bone filling the marrow cavity; ribs not affected (Fabbri et al. 2022)</td><td>Weight-bearing, not diving</td></tr>
-    </tbody>
-  </table></div>
-  <p>Two cautions apply. A reanalysis found problems with the data, the lifestyle categories and the statistical method. It concluded that the diving result does not hold (Myhrvold et al. 2024). And dense bone has two causes: ballast for diving and support for great weight (Fabbri et al. 2022, Myhrvold et al. 2024). The second is the better fit for <i>T. rex</i>. Nothing in its skeleton or diet suggests an aquatic life, and the arm would be as useless a paddle as it is a wing. The arm's 80% bone fill is also a calculated value, not a measurement. A scan of a tyrannosaur arm bone would show which kind of dense bone it is.</p>
-  <h3>3.11 Reduced limbs are usually reused</h3>
+  <h3 id="appD">D. Reduced limbs are usually reused</h3>
   <p>A reduced limb is rarely a useless one. Living and extinct animals put shrunken limbs to new uses, which fall into four groups: mating, fighting, moving in a new medium, and signalling.</p>
   <div class="tablewrap"><table>
     <thead><tr><th>Animal</th><th>Reduced part</th><th>New use</th><th>Basis</th></tr></thead>
@@ -296,73 +309,51 @@ i,em,cite,figcaption i{font-style:normal}
     </tbody>
   </table></div>
   <p>The whale case shows how such a use can be tested. Hip bones that looked like leftovers turned out to be larger in species with more intense competition for mates. A rib used as a control showed no such pattern (Dines et al. 2014). The same design, comparing arm robustness with a marker of mating behaviour across species, cannot yet be run for tyrannosaurs. Too few arms are known, and sex cannot be told from most skeletons.</p>
-  <p>Two points from these studies bear on <i>T. rex</i>. In abelisaurs, the other group of large predators with tiny arms, reduction also began at the far end of the limb (Pol and Rauhut 2012, from one early skeleton, and Burch 2017). This is the same direction seen on the tyrannosaur line in 3.4 and 3.7. And the abelisaur arm, which is more reduced than that of <i>T. rex</i>, still kept many separate muscles for the wrist and fingers (Burch 2017). A small arm with strong muscle scars is therefore a repeated pattern in large predatory dinosaurs, and in neither group does it involve a wing.</p>
+  <p>In abelisaurs, the other group of large predators with tiny arms, reduction also began at the far end of the limb (Pol and Rauhut 2012, from one early skeleton, and Burch 2017). This is the same direction seen on the tyrannosaur line (Figures 5 and 6). The abelisaur arm, which is more reduced than that of <i>T. rex</i>, still kept many separate muscles for the wrist and fingers (Burch 2017). A small arm with strong muscle scars is therefore a repeated pattern in large predatory dinosaurs, and in neither group does it involve a wing.</p>
 
-  <h3>3.12 Bone density: measured values and projections</h3>
-  <p>The bird scans can be sorted by how each species uses its wings (Figure 9a). Birds that swim with their wings have denser wing bones than all other birds (middle value 58.5% against 42.2%, one-sided Mann-Whitney test, p = 0.00002, n = 9 and 131). Birds that swim with their feet do not differ from ordinary fliers (47.2% against 41.8%, p = 0.22). Dense bone therefore goes with using the wing in water, not with living on water. Only two species reach 80%: a shearwater and a penguin.</p>
-  <p>For <i>T. rex</i> only the outside of the upper arm bone is measured (52 mm across, 385 mm long). This makes it stouter than 97% of the bird bones. Its wall thickness is unknown. Figure 9b therefore projects the bending strength of the bone across every possible bone fill.</p>
-</div>
-<figure id="fig9" class="viz">
-  <h4>Figure 9. Bone fill by wing use, and what bone fill would mean for the <i>T. rex</i> arm</h4>
-  <div class="plot" id="p9"></div>
-  <figcaption><b>a</b>, Each symbol is one scanned species (n = 140), grouped by the wing use recorded in the source study. Vertical bars mark the middle value of each row. Points are spread vertically only to separate them. The bottom row is not a measurement. The dashed line spans the possible range for <i>T. rex</i> and the open symbol is the value assumed in the model. <b>b</b>, Projected safe load at the hand for a tube 52 mm across, for any bone fill. All points are calculations, so all are open. Assumed: bone strength 150 MPa, safety factor 2, arm length 0.9 m.</figcaption>
-  <details class="tv"><summary>Show as table</summary><div id="t9"></div></details>
-</figure>
-<div class="col">
-  <p>Two results follow. First, filling the bone barely helps. Going from the typical bird value (43%) to the model value (80%) uses 85% more bone and adds 41% to the safe load. Most bending strength comes from the outer wall. Second, hollowing the bone would barely save weight: about 0.6 kg per arm on an animal of 8,400 kg. This assumes a bone density of 1,900 kg per cubic metre. A flying bird gains from a light wing bone. <i>T. rex</i> would gain nothing measurable. A thick-walled arm bone is therefore best read as the absence of pressure to be light, not as an adaptation for diving or flight.</p>
-  <p>The wing verdict does not depend on the unknown wall. Across the whole range the hand could safely carry 80 to 117 kg, between 1.0% and 1.4% of body weight.</p>
-
-  <h2 id="discussion">4. Discussion</h2>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Meaning of "wing"</th><th>Verdict</th><th>Main evidence</th></tr></thead>
-    <tbody>
-      <tr><td>A. Flies or glides</td><td><span class="pill no">Rejected</span></td><td>Lift 0.07% of weight; bone overloaded 11 times; feathers cannot be built; shoulder cannot make the stroke</td></tr>
-      <tr><td>B. Balance or turning</td><td><span class="pill no">Rejected</span></td><td>Tilt of 0.006° at a sprint; fails at every growth stage modelled</td></tr>
-      <tr><td>C. Withered wing</td><td><span class="pill no">Rejected</span></td><td>No winged ancestor; arm halved, not reduced to a third; working hand retained; elbows not folded</td></tr>
-      <tr><td>D. Display</td><td><span class="pill q">Unlikely, not excluded</span></td><td>Very small; grows more slowly than the body; ordinary variation. No skin or colour evidence either way</td></tr>
-      <tr><td>E. Same limb as a wing by descent</td><td><span class="pill yes">Accepted</span></td><td>Matching bones; shared ancestry with birds</td></tr>
-    </tbody>
-  </table></div>
-  <p>The rejections of A and B rest on physics and joint shape. They fail by factors of ten to a thousand and do not depend on feathers, family trees or rare fossils. The rejection of C rests on the fossil record of early tyrannosaurs, which is thinner. It would be reopened by a single early relative with vaned arm feathers.</p>
-  <p>Two arguments often made against wings should be dropped. A clawed, unfused hand and the absence of feather anchor bumps on the forearm are both shared with <i>Archaeopteryx</i>, which had wings. Neither carries weight here.</p>
-  <p>What the arms were for is a separate question and is not settled by this paper. The dense bone, muscle scars and healed injuries point to a limb that worked hard over a short reach. In the companion model the adult hand reaches 42% of the way to the snout tip, which limits any role in feeding.</p>
+  <h3 id="appE">E. How an arm can shrink without a wing stage</h3>
   <p>Studies of living birds suggest how such an arm could arise without any wing stage. Flightless birds shrink their wings in more than one way. In the emu the limb bud starts to grow late. The result is a very small wing with a single finger (Young et al. 2019, Farlie et al. 2017, de Bakker et al. 2013). In the ostrich the wing grows at a rate normal for flying birds and keeps three fingers, but the body outgrows it (Faux and Field 2017). The same has been proposed for steamer ducks, which are heavier with relatively short wings (Faux and Field 2017, Campagna et al. 2019). The Galapagos cormorant keeps every bone and finger, but its wing stops growing early (Burga et al. 2017). Faux and Field group it with the emu. Across flightless birds the DNA changes involved lie mostly in regulatory regions, not in the genes themselves (Sackton et al. 2019). The <i>T. rex</i> arm is complete and well formed and falls behind the body during growth. That fits the ostrich pattern or the cormorant pattern better than the emu one, and growth rings could tell those two apart (open question 5). This is an analogy only. No tyrannosaur DNA exists.</p>
 
-  <h2 id="open">5. Open questions</h2>
-  <p>Each row gives a test and the result that would change part of the conclusion.</p>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Question</th><th>Why it is open</th><th>Test</th><th>Result that would change the conclusion</th></tr></thead>
-    <tbody>
-      <tr><td>1. Was the arm feathered?</td><td>Skin is known from the neck, hips and tail of <i>T. rex</i>, none from the arm</td><td>Search prepared and unprepared arm blocks for skin, including the <i>Nanotyrannus</i> specimen still partly in rock</td><td>Vaned feathers on the arm would reopen display (D). Scales would close it further</td></tr>
-      <tr><td>2. What did a hatchling's arm look like?</td><td>No hatchling arm is known. Its length here is projected from a growth trend</td><td>New embryo or hatchling finds</td><td>Proportionally much larger, feathered arms would reopen a juvenile balance role (B)</td></tr>
-      <tr><td>3. Is the straight elbow general?</td><td>Three specimens, one measured from a photograph</td><td>Measure every tyrannosaur arm preserved with joints connected, from the fossil</td><td>A tightly folded elbow would be evidence for a wing-type skin fold</td></tr>
-      <tr><td>4. How dense is the arm bone really?</td><td>Bone fill is calculated from an estimated wall</td><td>CT scan or thin section of a <i>T. rex</i> upper arm bone, and of other large theropods for comparison</td><td>A thin wall would weaken the hard-working-limb reading</td></tr>
-      <tr><td>5. Did the arm stop growing early?</td><td>The growth-pattern idea in Section 4 is untested</td><td>Compare yearly growth rings in an arm bone and a leg bone of one individual</td><td>Arm rings stopping before leg rings would point to an arm that stopped early (cormorant pattern). Rings stopping together would point to an arm simply outgrown (ostrich pattern)</td></tr>
-      <tr><td>6. Are there marks of display on the forearm?</td><td>The manakin shows display can reshape a forearm bone</td><td>Examine forearm bones for ridges or anchor bumps; compare arm variation with skull-ornament variation</td><td>Anchor structures would support display (D)</td></tr>
-      <tr><td>7. Did any early tyrannosaur have wing feathers?</td><td>Filaments are known; vaned arm feathers are not</td><td>New feathered specimens from the Jurassic and Early Cretaceous</td><td>Vaned arm feathers in an early relative would reopen the withered-wing reading (C)</td></tr>
-    </tbody>
-  </table></div>
+  <h3 id="appF">F. Two arguments against wings that should be dropped</h3>
+  <p>A clawed, unfused hand and the absence of feather anchor bumps on the forearm are both shared with <i>Archaeopteryx</i>, which had wings. Neither carries weight here.</p>
+  <p>The rejections of flight and balance rest on physics and joint shape. They fail by factors of ten to a thousand. The rejection of the withered wing rests on the fossil record of early tyrannosaurs, which is thinner. A single early relative with vaned arm feathers would reopen it.</p>
 
-  <h2 id="limits">6. Limitations</h2>
+  <h3 id="appG">G. Full methods</h3>
+  <p class="mh">Model animal</p>
+  <p>The model is a rigged three-dimensional skeleton scaled to a 12 m adult of 8,400 kg. Arm reach is set from measured bones (upper arm 385 mm in the specimen FMNH PR 2081). Other tyrannosaurs, growth stages, early birds and living birds are produced by rescaling, with arm length taken from measured specimens where these exist. The model is available at the link above.</p>
+  <p class="mh">Lift</p>
+  <p>Lift = ½ × air density × speed² × lift coefficient × wing area. I use air density 1.225 kg/m³, a lift coefficient of 1.6 (high for a real wing). The adult has a sprint speed of 8 m/s. Wing area is the combined area of both feathered arms (0.97 m² for the adult). The result is given as a share of body weight.</p>
+  <p class="mh">Bone and feather strength</p>
+  <p>The upper arm bone is treated as a hollow round tube fixed at the shoulder, with body weight shared between the two hands. Bending stress is compared with a bone strength of 150 MPa and a safety factor of 2. Adult width is 52 mm, from an average measured circumference of 163 mm in seven specimens (Larson 2008, Table 8.5). For feathers, each arm is given 26 flight feathers in the pattern of <i>Archaeopteryx</i>. Each feather is a solid keratin rod (200 MPa), which is the strongest possible shaft.</p>
+  <p class="mh">Elbow angle</p>
+  <p>Flying birds have a fold of skin with a muscle and tendon along the front of the wing that stops the elbow from straightening fully. Fossil skeletons buried with joints still connected preserve this limit (Uno and Hirasawa 2023). That study measured 35 fossil skeletons of modern-type birds and 71 fossil reptiles outside the dinosaurs. I took their published values for two tyrannosaurs. I added one measurement of my own, from a public photograph of the <i>Nanotyrannus</i> skeleton NCSM 40000 (Zanno and Napoli 2025). The authors caution that one specimen records one posture, so their conclusions are drawn for groups, not single animals.</p>
+  <p class="mh">Bone cross-sections</p>
+  <p>For 140 living bird species I used CT measurements of the upper arm bone at mid-shaft (Alfieri et al. 2025, supplementary data). The measurements are bone length, total cross-section area, and the share of that area filled by bone. Width is expressed as the diameter of a circle of equal area. The <i>T. rex</i> point uses the measured width and a wall thickness estimate, so its bone fill (about 80%) is calculated, not scanned.</p>
+  <p class="mh">Display</p>
+  <p>Visibility is scored as wing or arm area divided by body length squared. Growth is taken from the trend of arm length against body size within tyrannosaur growth series.</p>
+
+  <p class="mh">Family tree and rearranged arm</p>
+  <p>The family tree uses the branching order of Brusatte and Carr (2016), with one skeleton per animal. That study left <i>Nanotyrannus</i> out as a juvenile <i>T. rex</i>. Its placement here, outside the family of large late tyrannosaurs, follows Zanno and Napoli (2025) and is disputed by other authors. Arm lengths, finger counts and preserved body covering are placed beside each name. For the rearranged arm, I used three lengths from a mounted skeleton based mainly on the specimen MOR 555 (Padian 2022): upper arm 37 cm, forearm 20 cm, second finger 25 cm. I laid them in a straight line and gave them a feather fan of the same form as on the model animal. Lift was recalculated from the new area with the lift equation above.</p>
+  <p class="mh">Figures</p>
+  <p>Figures follow the conventions of the Iris scientific visualization skills (Steenwyk, github.com/JLSteenwyk/iris). Each panel has one job. A drawing of what was measured sits beside the data where that helps. Every individual record is shown. Measured values (filled symbols) are kept apart from assumed or calculated ones (open symbols). The graphical abstract follows the Iris graphical-abstract guidance: one observation shown in context, on its true scale, with its main qualification. Groups keep one colour and one shape in every figure. They use the Iris <code>deep_three</code> palette (navy circle, rose diamond, gold square). No distinction rests on colour alone. That palette is an Iris design. Iris builds on the colour-blind-friendly palettes of ggpubfigs (Steenwyk and Rokas 2021), which are not used here. The figures are drawn in the browser as vector graphics from the values listed under each one. They were not rendered with the Iris Python or R templates, and no reader study was run.</p>
+
+  <h3 id="appH">H. All limitations</h3>
   <ul>
     <li>The lift, bone and feather calculations are first-order estimates, not flow or finite-element simulations.</li>
     <li>Feathered arm area is assumed. No feathers are known from a <i>T. rex</i> arm.</li>
     <li>Several comparison birds use assumed wing areas, masses or bone sizes (dodo, solitaire, <i>Hesperornis</i>, great argus, kiwi). For <i>Hesperornis</i> the wing was a rudimentary upper arm bone held against the body (Marsh 1880), so its values are upper bounds. They are marked in the figures.</li>
     <li>One specimen per species in the bird bone data and in the arm-to-thigh comparison.</li>
     <li>The <i>Nanotyrannus</i> elbow angle comes from a single oblique photograph.</li>
-    <li>Thick limb bone walls may be general in large land dinosaurs. We did not test other theropod arms or legs.</li>
+    <li>Thick limb bone walls may be general in large land dinosaurs. I did not test other theropod arms or legs.</li>
     <li>The shoulder socket direction, the muscle scar reading and the published ranges for body mass and speed were taken as generally reported. They were not rechecked against primary sources for this paper.</li>
-    <li>The <i>Archaeopteryx</i> arm ratio and the ages in Figure 7 were not checked against original sources. The <i>Nanotyrannus</i> placement was checked against the abstract of Zanno and Napoli (2025) only. Its bone lengths, finger count and state of preparation were not confirmed against the full paper. A publisher correction to that paper was not read.</li>
+    <li>The <i>Archaeopteryx</i> arm ratio and the ages in Figure 6 were not checked against original sources. The <i>Nanotyrannus</i> placement was checked against the abstract of Zanno and Napoli (2025) only. Its bone lengths, finger count and state of preparation were not confirmed against the full paper. A publisher correction to that paper was not read.</li>
     <li>The elbow test rests on three specimens. One lies where birds and reptiles overlap and one sits at the published cut-off, so only the photograph-based value is clearly outside the bird range.</li>
     <li>Reference check. Every reference was compared with the claims made from it. Twenty-four were read in full text. Fabbri et al. (2022) was read as the accepted manuscript, Alfieri et al. (2025) and Sackton et al. (2019) as their preprint versions, and Campagna et al. (2019), de Bakker et al. (2013), Senter (2010) and Zanno and Napoli (2025) as abstracts only. The two web pages on the history of the mount were not checked against primary papers.</li>
-    <li>In 3.12 the wing-swimming group has nine species and the flightless land group two. Wing use follows the source study's table, matched by genus. Every <i>T. rex</i> value in Figure 9 is a projection.</li>
-    <li>The dense bone comparison in 3.10 rests on one disputed study (Fabbri et al. 2022). No density values were extracted. The use of abelisaur arms is unknown. Display is a suggestion only.</li>
+    <li>In Appendix B the wing-swimming group has nine species and the flightless land group two. Wing use follows the source study's table, matched by genus. Every <i>T. rex</i> value in Figure A2 is a projection.</li>
+    <li>The dense bone comparison in Appendix B rests on one disputed study (Fabbri et al. 2022). No density values were extracted. The use of abelisaur arms is unknown. Display is a suggestion only.</li>
     <li>The rearranged arm uses approximate segment lengths from one mounted skeleton. Whether the shoulder and elbow allow that pose was not tested. The leg length in the area table is an approximate value.</li>
     <li>The genetic comparison is by analogy with living birds and cannot be tested directly.</li>
   </ul>
-
-  <h2>Data and code</h2>
-  <p>All calculations run in the companion model, where every input can be changed: <a href="/research/trex-arms/model/">T. rex arm wing test</a>. The values plotted here are listed under each figure.</p>
 
   <h2 id="refs">References</h2>
   <ol class="refs">
@@ -505,7 +496,7 @@ const DISP=[
  {n:'Great argus',v:80,g:0,a:1},{n:'Wild turkey',v:34.5,g:0},{n:'Peacock (wings only)',v:20.7,g:0,a:1},{n:'Ostrich',v:20.0,g:2},{n:'Microraptor',v:18.7,g:0},
  {n:'Emperor penguin',v:4.4,g:2},{n:'Solitaire',v:3.7,g:2,a:1},{n:'Dodo',v:2.0,g:2,a:1},{n:'T. rex hatchling',v:1.2,g:1,a:1},{n:'Emu',v:1.0,g:2,a:1},
  {n:'T. rex adult',v:0.67,g:1,note:'Full fan of arm feathers assumed'},{n:'Kiwi',v:0.40,g:2,a:1},{n:'Hesperornis',v:0.09,g:2,a:1}];
-dotLog('p6',DISP,{min:0.05,max:200,unit:'%',xlab:'Wing or arm area as a share of body length squared (log scale)',label:'Figure 6. Visibility of wings or arms',alt:'Dot plot on a log scale for 13 animals. Display birds and fliers lie between 19 and 80 percent. Adult T. rex is at 0.67 percent, between the emu at 1.0 and the kiwi at 0.40.'});
+dotLog('p6',DISP,{min:0.05,max:200,unit:'%',xlab:'Wing or arm area as a share of body length squared (log scale)',label:'Figure 7. Visibility of wings or arms',alt:'Dot plot on a log scale for 13 animals. Display birds and fliers lie between 19 and 80 percent. Adult T. rex is at 0.67 percent, between the emu at 1.0 and the kiwi at 0.40.'});
 legend('fig6',LG3);
 table('t6',['Animal','Group','Share of length squared','Inputs'],DISP.map(d=>[d.n,GN[d.g],fmt(d.v)+'%',d.a?'assumed':'measured']));
 
@@ -529,13 +520,13 @@ SL.forEach(([k])=>document.getElementById('i_'+k).addEventListener('input',upd))
 document.getElementById('reset').addEventListener('click',()=>{SL.forEach(([k])=>document.getElementById('i_'+k).value=DEF[k]);upd();});
 upd();
 
-// Figure 3: a, arms drawn at the stated elbow angle; b, the measurements
+// Figure 4: a, arms drawn at the stated elbow angle; b, the measurements
 (function(){const D=[
   {n:'Fossil birds, modern type (n = 35)',v:31.3,to:50.2,g:0,note:'Middle value 31.3°, upper quartile 50.2°'},
   {n:'Fossil reptiles, non-dinosaur (n = 71)',v:137.9,to:111.0,g:0,note:'Middle value 137.9°, lower quartile 111.0°'},
   {n:'Guanlong',v:79,g:1,note:'IVPP V 14532. Within the range where birds and reptiles overlap'},{n:'Tarbosaurus, juvenile',v:111,g:1},{n:'Nanotyrannus NCSM 40000',v:143,g:1,a:1,lo:120,hi:160,note:'Measured for this paper from one photograph; likely range 120° to 160°'}];
   const W=820,LW=250,R=40,rowH=28,aH=150,top=aH+34,bottom=top+D.length*rowH,H=bottom+50,x0=LW,x1=W-R,sx=v=>x0+v/180*(x1-x0);
-  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});el('title',{},svg).textContent='Figure 3. Elbow angle preserved in fossil arms';
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});el('title',{},svg).textContent='Figure 4. Elbow angle preserved in fossil arms';
   el('desc',{},svg).textContent='Panel a draws three arms with the elbow at 31, 111 and 143 degrees. Panel b plots elbow angles as preserved in fossils: modern-type birds 31 degrees, reptiles outside the dinosaurs 138 degrees, and three tyrannosaur specimens at 79, 111 and 143 degrees.';
   panel(svg,8,18,'a','What the angle measures');
   [[31.3,'Fossil birds',0,150],[111,'Tarbosaurus',1,410],[143,'Nanotyrannus',1,650]].forEach(([th,n,g,cx],i)=>{const L=70,a=th*Math.PI/180,E=[cx+ (th<60?35:0),70],S=[E[0]-L,E[1]],F=[E[0]-L*0.9*Math.cos(a),E[1]+L*0.9*Math.sin(a)];
@@ -561,10 +552,10 @@ upd();
   legend('fig3',[{g:0,t:'Reference group (middle value; line to quartile)'},{g:1,t:'Tyrannosaur specimen'},{g:1,open:1,t:'Open: measured from a photograph (line: likely range)'}]);
   table('t3',['Arm','Elbow angle','Spread shown'],D.map(d=>[d.n,d.v+'°',d.to!==undefined?'to '+d.to+'° (quartile)':d.lo!==undefined?d.lo+'° to '+d.hi+'°':'']));})();
 
-// Figure 4: each row is one skeleton; thigh drawn as the 100% reference, upper arm on the same scale
+// Figure 5: each row is one skeleton; thigh drawn as the 100% reference, upper arm on the same scale
 (function(){const D=[{n:'Guanlong',v:59,note:'208 mm against 355 mm'},{n:'Dilong',v:53,note:'96 mm against 181 mm'},{n:'Nanotyrannus',v:37,a:1,note:'About 268 mm against 717 mm'},{n:'Gorgosaurus',v:31},{n:'T. rex (FMNH PR 2081)',v:29,note:'385 mm against 1,321 mm'}];
   const W=820,LW=250,R=60,rowH=40,top=6,bottom=top+D.length*rowH,H=bottom+50,x0=LW,x1=W-R,sx=v=>x0+v/100*(x1-x0);
-  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});el('title',{},svg).textContent='Figure 4. Upper arm length as a share of thigh length';
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});el('title',{},svg).textContent='Figure 5. Upper arm length as a share of thigh length';
   el('desc',{},svg).textContent='Five rows from early to late tyrannosaurs. The upper arm is 59 percent of the thigh in Guanlong, 53 in Dilong, 37 in Nanotyrannus, 31 in Gorgosaurus and 29 in T. rex.';
   D.forEach((d,i)=>{const y=top+i*rowH+rowH/2,g=el('g',{},svg);
     txt(g,d.n,{x:x0-12,y:y+4,'text-anchor':'end','font-size':12.5});
@@ -578,7 +569,7 @@ upd();
   legend('fig4',[{bar:'#b5b5b5',t:'Thigh bone (reference)'},{bar:'var(--s2)',t:'Upper arm bone'},{bar:'var(--s2)',open:1,t:'Open: lengths approximate'}]);
   table('t4',['Animal','Upper arm as share of thigh','Source lengths'],D.map(d=>[d.n,d.v+'%',d.note||'']));})();
 
-// Figure 7: cladogram with tip-aligned tracks. Branch lengths carry no meaning. Ticks on branches are inferred changes.
+// Figure 6: cladogram with tip-aligned tracks. Branch lengths carry no meaning. Ticks on branches are inferred changes.
 (function(){const T=[
   {n:'Archaeopteryx',it:1,sub:'bird line, about 150 Ma',g:0,v:120,a:1,f:3,sp:0,cov:'vaned feathers',note:'Upper arm longer than the thigh. Value approximate, not rechecked for this version'},
   {n:'Guanlong',it:1,sub:'about 160 Ma',g:1,v:59,f:3,sp:0,cov:'none preserved',note:'208 mm against 355 mm'},
@@ -588,7 +579,7 @@ upd();
   {n:'Tarbosaurus',it:1,sub:'about 70 Ma',g:1,v:null,f:2,sp:1,cov:'scales',note:'Ratio not compiled for this paper'},
   {n:'T. rex',it:1,sub:'about 67 Ma',g:1,v:29,f:2,sp:1,cov:'scales; arm unknown',note:'385 mm against 1,321 mm'}];
   const W=820,top=52,rowH=40,H=top+T.length*rowH+52,svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});
-  el('title',{},svg).textContent='Figure 7. Arm change on the tyrannosaur family tree';
+  el('title',{},svg).textContent='Figure 6. Arm change on the tyrannosaur family tree';
   el('desc',{},svg).textContent='A branching diagram with Archaeopteryx on the bird line at the top and six tyrannosaurs below, from Guanlong to T. rex. Beside each name: the upper arm as a share of the thigh (about 120, 59, 53, 37, 31, not compiled, 29 percent), the number of working fingers (three for the first three, two for the rest), and the body covering preserved in fossils.';
   const y=i=>top+i*rowH+rowH/2,tx=200,d=22,X=k=>18+k*d,ln=(x1,y1,x2,y2,dash)=>el('line',Object.assign({x1,y1,x2,y2,stroke:'var(--ink)','stroke-width':1.4,'stroke-linecap':'square'},dash?{'stroke-dasharray':'4 3'}:{}),svg);
   // nested topology: node k joins tip k (upper child) with the rest (lower child); last node joins tips 5 and 6
@@ -621,9 +612,9 @@ upd();
   legend('fig7',[{g:0,open:1,t:'Bird line (approximate)'},{g:1,t:'Tyrannosaur, measured'},{g:1,open:1,t:'Tyrannosaur, lengths approximate'}]);
   table('t7',['Animal','Age','Upper arm as share of thigh','Working fingers','Covering found'],T.map(t=>['<i>'+t.n+'</i>',t.sub.replace('bird line, ',''),t.v===null?'not compiled':(t.a?'about ':'')+t.v+'%',t.f+(t.sp?' (third a splint)':''),t.cov]));})();
 
-// Figure 8: one arm (MOR 555), three segments to one scale (1 px = 2.5 mm), as mounted and spread as a wing
+// Figure 3: one arm (MOR 555), three segments to one scale (1 px = 2.5 mm), as mounted and spread as a wing
 (function(){const W=820,H=440,svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});
-  el('title',{},svg).textContent='Figure 8. The arm bones as mounted and rearranged as a wing';
+  el('title',{},svg).textContent='Figure 3. The arm bones as mounted and rearranged as a wing';
   el('desc',{},svg).textContent='Left: upper arm 37 cm, forearm 20 cm and second finger 25 cm joined with a bent elbow. Right: the same three segments in a straight line 0.82 m long, with a feather fan behind them of 0.97 square metres for both arms, and a larger dashed outline of 1.34 square metres for feathers as long as the arm.';
   const B=(a,b,w)=>el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'var(--s2)','stroke-width':w,'stroke-linecap':'round'},svg),J=p=>el('circle',{cx:p[0],cy:p[1],r:6,fill:'var(--paper)',stroke:'var(--ink)','stroke-width':1.5},svg),r=Math.PI/180;
   panel(svg,10,22,'a','As mounted');
@@ -642,10 +633,10 @@ upd();
   document.getElementById('p8').appendChild(svg);
   legend('fig8',[{bar:'var(--s2)',t:'Arm bones (lengths from one skeleton)'},{bar:'var(--s2)',open:1,t:'Dashed outline: feathers, assumed'}]);})();
 
-// Figure 9: a, every scanned species by how it uses its wings; b, projected strength of the T. rex upper arm against bone fill
+// Figure A2: a, every scanned species by how it uses its wings; b, projected strength of the T. rex upper arm against bone fill
 (function(){const GRP=[0, 0, 0, 1, 2, 2, 2, 2, 3, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 2, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0],FLS={'Apteryx australis':1,'Dromaius novaehollandiae':1,'Nannopterum harrisi':1,'Spheniscus humboldti':1};
   const W=820,H=350,svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});
-  el('title',{},svg).textContent='Figure 9. Bone fill by wing use, and what bone fill would mean for the T. rex arm';
+  el('title',{},svg).textContent='Figure A2. Bone fill by wing use, and what bone fill would mean for the T. rex arm';
   el('desc',{},svg).textContent='Left: bone fill for 140 bird species in four rows. Flying birds that do not swim have a middle value of 41.8 percent, birds that swim with their wings 58.5, birds that swim with their feet 47.2, and two flightless land birds 55.6. A fifth row shows the T. rex value as an unknown spanning 43 to 100 percent with the model value at 80. Right: a curve of the safe load at the hand rising from 80 kilograms at 43 percent fill to 113 at 80 percent and 117 when solid.';
   panel(svg,8,20,'a','Measured: 140 bird wing bones');
   const rows=[['Fly, do not swim',0],['Swim with wings',1],['Swim with feet',2],['Flightless, on land',3]],x0=150,x1=400,top=40,rowH=50,sx=v=>x0+(v-20)/80*(x1-x0),med=a=>{const s=[...a].sort((p,q)=>p-q),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;};
@@ -670,11 +661,11 @@ upd();
   table('t9',['If bone fill were','Bending strength against solid','Safe load at the hand','Bone weight'],[[43.2,'typical bird'],[50,'emu'],[61.2,'kiwi'],[80,'model value'],[84.1,'penguin'],[100,'solid']].map(([f,t])=>{const k=Math.sqrt(1-f/100);return [f+'% ('+t+')',Math.round(100*(1-Math.pow(k,4)))+'%',Math.round(load(f))+' kg',(Math.PI/4*0.052*0.052*f/100*0.385*1900).toFixed(2)+' kg'];}));
   legend('fig9',[{g:0,t:'Flying bird, measured'},{g:2,t:'Flightless bird, measured'},{g:1,open:1,t:'T. rex, projected (dashed: unknown range)'}]);})();
 
-// Figure 5: a, cross-sections drawn to the stated bone share; b, one specimen per species
+// Figure A1: a, cross-sections drawn to the stated bone share; b, one specimen per species
 (function(){const FL={'Apteryx australis':'Kiwi','Dromaius novaehollandiae':'Emu','Nannopterum harrisi':'Flightless cormorant','Spheniscus humboldti':'Humboldt penguin'};
   const LAB={'Puffinus lherminieri':'Shearwater','Uria sp':'Murre','Pelecanoides urinatrix':'Diving petrel','Chaetura pelagica':'Swift','Archilochus colubris':'Hummingbird'};
   const W=820,aH=150,H=aH+470,x0=62,x1=W-24,y1=aH+44,y0=H-52,sx=v=>x0+v/30*(x1-x0),sy=v=>y0-(v-20)/70*(y0-y1);
-  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});el('title',{},svg).textContent='Figure 5. Upper arm bone build in 140 living birds and T. rex';
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});el('title',{},svg).textContent='Figure A1. Upper arm bone build in 140 living birds and T. rex';
   el('desc',{},svg).textContent='Panel a draws three bone cross-sections with 43, 50 and 80 percent bone. Panel b is a scatter of 140 bird species: most lie between 5 and 11 percent width and 25 to 60 percent bone. Emu and the flightless cormorant lie inside that cloud and the kiwi at its dense edge. A penguin, shearwater, diving petrel and murre lie above 75 percent. T. rex is at about 14.8 percent width and about 80 percent bone.';
   panel(svg,8,18,'a','What bone fill measures');
   [[43,'Middle of 140 birds',0,170,0],[50,'Emu',2,410,0],[80,'T. rex (calculated)',1,650,1]].forEach(([f,n,g,cx,dash])=>{const Rr=38,r=Rr*Math.sqrt(1-f/100),cy=72;
