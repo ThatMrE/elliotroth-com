@@ -364,6 +364,57 @@ img, video { max-width: 100%; }
   }
 }
 
+/* ---- cross-document view transitions ----
+   Both pages opt in. The header stays put; the rest of the page
+   crossfades. Shared titles and plates are named in the generators
+   and, on the page being left, by er-view.js. */
+@view-transition {
+  navigation: auto;
+}
+
+.er-top { view-transition-name: er-header; }
+
+::view-transition-group(*) {
+  animation-duration: 0.22s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-group(er-header) {
+  z-index: 100;
+  animation-duration: 0.18s;
+  animation-timing-function: ease;
+}
+
+::view-transition-old(root) {
+  animation: 0.16s ease-out both er-vt-fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 0.2s ease-in both er-vt-fade-in;
+}
+
+@keyframes er-vt-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes er-vt-fade-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  .er-top { view-transition-name: none; }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 @media (max-width: 980px) {
   .er-section--first { padding-top: clamp(36px, 8vw, 64px); }
 }
