@@ -161,9 +161,9 @@ def exp_page(p, prev, nxt):
     body = f'''<section class="er-section er-section--tint er-section--first er-exp-head" id="top">
 <div class="er-wrap">
 <nav aria-label="Breadcrumb" class="er-lab-crumb"><a href="/research/">research</a> <span aria-hidden="true">/</span> <a href="/research/#{p['category']}">{esc(p['cat']['label'].lower())}</a></nav>
-<figure class="er-plate er-plate--head">{plate(p)}<figcaption>Plate {p['exp']:02d}. {esc(plates.caption(p['slug'], p['category']))}. <a href="/research/#key">How to read it</a></figcaption></figure>
+<figure class="er-plate er-plate--head" style="view-transition-name: {bw.vt('plate', p['slug'])}">{plate(p)}<figcaption>Plate {p['exp']:02d}. {esc(plates.caption(p['slug'], p['category']))}. <a href="/research/#key">How to read it</a></figcaption></figure>
 <p class="er-exp-tag"><span>{code(p)}</span><span>{esc(p['cat']['label'].lower())}</span><span>{esc(p['year'])}</span>{status(p)}</p>
-<h1 class="er-h2">{esc(p['title'])}</h1>
+<h1 class="er-h2" style="view-transition-name: {bw.vt('exp', p['slug'])}">{esc(p['title'])}</h1>
 <p class="er-lede">{bw.inline(p['line'])}</p>
 {readouts(p)}
 <div class="er-actions">{actions}</div>

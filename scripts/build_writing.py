@@ -38,6 +38,12 @@ SRC = os.path.join(ROOT, 'writing', '_src')
 OUT = os.path.join(ROOT, 'writing')
 SITE = 'https://elliotroth.com'
 SUBSTACK = 'https://elliotroth.substack.com'
+
+
+def vt(kind, slug):
+    """A view-transition-name unique to this piece or experiment."""
+    safe = re.sub(r'[^A-Za-z0-9_-]', '-', slug)
+    return f'er-{kind}-{safe}'
 WPM = 230
 
 SHELVES = {  # key: (label, one line for the index)
@@ -451,7 +457,7 @@ def piece_page(p, total, prev, nxt):
 <nav aria-label="Breadcrumb" class="er-zine-crumb"><a href="/writing/">the zine</a> <span aria-hidden="true">/</span> <a href="/writing/#{p['shelf']}">{shelf.lower()}</a></nav>
 <header class="er-specimen-card">
 <p class="er-label"><span>entry {num(p['no'])} <span class="er-zine-of">of {total + 1}</span></span><span>class: {shelf.lower()}</span></p>
-<h1 class="er-specimen-title">{esc(p['title'])}</h1>
+<h1 class="er-specimen-title" style="view-transition-name: {vt('writing', p['slug'])}">{esc(p['title'])}</h1>
 {dek}
 <p class="er-label"><span>observed {long_date(p['date']).lower()}</span><span>{length}</span></p>
 </header>
