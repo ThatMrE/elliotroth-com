@@ -251,6 +251,11 @@ Never hand-edit those pages.
   ring), never a device, a real structure or a route. A real person or
   someone else's character is not drawn: the Muppet lab is a felt creature
   of no one's.
+- **US Rail to 2050's map** (`research/us-rail/map/`) is a whole-page app with
+  its own look, like the Lineage Map's. It reads `map-data.json` beside it and
+  uses this site's D3 and Source Sans 3. `stations.csv` is the station list
+  behind the counts. If the counts change, change them in
+  `research/_src/us-rail.md` too.
 - `/research/#<category>` lands on that habitat's entry in the key without
   scripts, and on the cabinet filtered to it with them.
 

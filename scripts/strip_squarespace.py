@@ -260,7 +260,8 @@ def sprite_from(text):
 # <main> and drops its stylesheet, which broke the Lineage Map on 21 Dec 2026.
 # The map's page comes from the Family-tree repo (`node build.mjs --site`).
 APPS = ('research/lineage-map/map/index.html',
-        'research/fly-chopsticks/play/index.html')
+        'research/fly-chopsticks/play/index.html',
+        'research/us-rail/map/index.html')
 
 
 def convert(path, sprite):
