@@ -825,6 +825,24 @@ def s_trex():
     return o
 
 
+def s_redcar():
+    """24: an electric streetcar under its wire."""
+    o = [path('M14 22C70 30 170 30 226 22', 'f'), path('M30 24V134M210 24V134', 'f')]
+    o.append(path('M112 46L136 27', 'i'))
+    o.append(wash('M50 58Q52 46 66 46H174Q188 46 190 58Z', 'a'))
+    o.append(wash('M44 58H196Q200 58 200 64V108Q200 114 194 114H46Q40 114 40 108V64Q40 58 44 58Z'))
+    o.append(path(''.join(f'M{x} 66h16v20h-16Z' for x in (66, 88, 110, 132, 154)), 'i'))
+    o.append(path('M46 66H58V108H46ZM182 66H194V108H182Z', 'i'))
+    o.append(path('M62 92H178M62 97H178', 'f'))
+    o.append(circle(204, 98, 3.4, 'a') + circle(204, 98, 3.4, 'i'))
+    for x in (68, 90, 150, 172):
+        o.append(wcircle(x, 120, 8, 'a'))
+        o.append(circle(x, 120, 1.8, 'd'))
+    o.append(path('M14 129H226', 'i'))
+    o.append(path(''.join(f'M{x} 134h9' for x in range(18, 220, 17)), 'f'))
+    return o
+
+
 SUBJECTS = {
     'analog-atlas': (s_dome, 'A habitat dome under a crescent moon'),
     'ouroboros': (s_ouroboros, 'A snake with its tail in its mouth'),
@@ -849,6 +867,7 @@ SUBJECTS = {
     'muppet-genetics': (s_felt, 'A felt creature beside a Punnett square'),
     'fly-chopsticks': (s_fly, 'A fly slipping between two chopsticks'),
     'trex-arms': (s_trex, 'A T. rex in profile, its small arm ringed'),
+    'us-rail': (s_redcar, 'An electric streetcar under its wire'),
 }
 
 
