@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .cache/
+.claude/skills/harness/
+.claude/skills/other-models/
